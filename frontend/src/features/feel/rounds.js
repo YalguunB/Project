@@ -3,8 +3,9 @@
 /* ---------- the game: one section per round ---------- */
 const ROUND_BODY = {
   1: () => `<div class="arches" role="radiogroup" aria-label="Window view">
-    ${WIN.map(w => `<label class="opt arch"><input type="radio" name="window" value="${w.id}" ${touched.has(1) && S.window === w.id ? 'checked' : ''}><span class="face"><span class="pic" data-liquid>${scene(w.id)}</span><span class="txt"><span class="nm"><i></i>${w.name}</span><span class="small muted">${w.sub}</span></span></span></label>`).join('')}
-    </div>`,
+    ${WIN.map(w => `<label class="opt arch"><input type="radio" name="window" value="${w.id}" ${touched.has(1) && S.window === w.id ? 'checked' : ''}><span class="face"><span class="pic">${winPic(w, 520)}</span><span class="txt"><span class="nm"><i></i>${w.name}</span><span class="small muted">${w.sub}</span></span></span></label>`).join('')}
+    </div>
+    <p class="fine muted photo-credit">Photos from <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>: ${WIN.map(w => `<a href="https://www.pexels.com/photo/${w.page}/" target="_blank" rel="noopener">${w.by || w.name}</a>`).join(', ')}.</p>`,
   2: () => { const L = energyLevel();
     return `<div class="energy-read ${touched.has(2) ? '' : 'unset'}"><div class="num" id="enNum">${S.energy}%</div><p class="title" id="enWord">${energyWord(S.energy)}</p><p class="small muted" id="enHint">Plans about ${L.per} stops a day</p></div>
       <div class="battery" id="battery" role="slider" tabindex="0" aria-label="Energy level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${S.energy}" aria-valuetext="${S.energy} percent, ${energyWord(S.energy)}" style="--p:${S.energy / 100}"><div class="charge"></div><div class="knob" aria-hidden="true"><b></b><b></b></div></div>

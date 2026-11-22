@@ -10,6 +10,9 @@
     "setup": "node backend/scripts/setup.mjs",
     "deploy": "wrangler deploy",
     "db:local": "wrangler d1 execute moodtrip-db --local --file=db/schema.sql",
+    "places:sql": "node backend/scripts/import-places.mjs --sql db/places.sql",
+    "places:local": "npm run places:sql && wrangler d1 execute moodtrip-db --local --file=db/places.sql",
+    "places:remote": "npm run places:sql && wrangler d1 execute moodtrip-db --remote --file=db/places.sql",
     "seed:local": "sh db/seed/one-trip-traveler.sh http://localhost:8787",
     "logs": "wrangler tail"
   },

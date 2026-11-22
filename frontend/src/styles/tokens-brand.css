@@ -6,15 +6,15 @@
    Keep visuals/gl.js MOODS in step with these.
    =================================================================== */
 @layer brand {
-:root {                         /* parchment and terracotta */
-  --brand-bg: var(--sand-50);
-  --brand-surface: var(--sand-100);
-  --brand-ink: var(--sand-900);
-  --brand-muted: var(--sand-700);
-  --brand-accent: var(--sand-500);
+:root {                         /* before the game: neutral grey and white, so the first color the traveler sees comes from their feeling */
+  --brand-bg: var(--stone-50);
+  --brand-surface: var(--white);
+  --brand-ink: var(--stone-900);
+  --brand-muted: var(--stone-700);
+  --brand-accent: var(--stone-800);
   --brand-accent-ink: var(--white);
-  --brand-glow: var(--sand-400);
-  --brand-line: var(--sand-200);
+  --brand-glow: var(--stone-400);
+  --brand-line: var(--stone-200);
   --brand-ok: var(--leaf-700);
   --brand-warn: var(--rust-600);
   --scheme: light;

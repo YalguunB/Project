@@ -5,7 +5,7 @@ VIEWS.intro = () => `
     <div class="hero">
       <p class="label accent" data-fade>The core concept</p>
       <h1 class="display-xxl" id="h1" tabindex="-1" data-split>Plan your trip around <em>how you feel.</em></h1>
-      <p class="body-l muted lead" data-fade>Travel sites start with “where to?” and “what dates?”. People travel to feel something: rested, inspired, free. MoodTrip reads your mood and energy in a one-minute game, then shapes your matches, your month and a plan that moves at your pace.</p>
+      <p class="body-l muted lead" data-fade>Most travel sites ask “where to?”. MoodTrip asks how you want to feel, then a one-minute game finds your places and a plan at your pace.</p>
       <div class="row" data-fade>
         <button class="btn btn-primary" data-act="start" data-cursor="Play">Start the feeling game</button>
         <button class="btn btn-ghost" data-act="skip">Skip the game</button>
@@ -34,16 +34,14 @@ VIEWS.intro = () => `
   </section>`;
 VIEWS.game = () => `<section class="game" aria-labelledby="h1">
     <header class="game-head">
-      <p class="label accent" data-fade>The feeling game</p>
-      <h1 class="display-l" id="h1" tabindex="-1" data-split>Tell us how you want to <em>feel.</em></h1>
-      <p class="body-l muted" data-fade>Five quick rounds on one page. Answer in any order and jump around with the steps below. The traveler changes with every answer, and anything you skip gets a sensible default.</p>
-      <div class="row" data-fade><button class="btn btn-ghost btn-sm" type="button" data-act="skip">Skip the game</button><button class="btn btn-ghost btn-sm" type="button" id="gStartOver" data-act="restart" ${touched.size ? '' : 'hidden'}>Start over</button></div>
+      <h1 id="h1" tabindex="-1">The feeling game: tell us how you want to feel.</h1>
     </header>
     <nav class="gp" id="gp" aria-label="Game progress"><div class="gp-in">
+      <p class="gp-title label accent">The feeling game</p>
       <ol class="gp-steps">${ROUNDS.map(r => `<li><button class="gp-step" type="button" data-act="goround" data-n="${r.n}"><span class="gp-n" aria-hidden="true"><b class="no">${r.n}</b>${CHECK}</span><span class="gp-l">${r.key}</span></button></li>`).join('')}</ol>
       <div class="gp-bar" id="gpBar" role="progressbar" aria-label="Rounds answered" aria-valuemin="0" aria-valuemax="5" aria-valuenow="${touched.size}"><i></i></div>
       <p class="gp-count" id="gpCount"></p>
-      <button class="btn btn-primary btn-sm gp-go" id="gpGo" type="button" data-act="next" hidden>Reveal my card</button>
+      <div class="gp-acts">${soundBtn()}<button class="btn btn-ghost btn-sm" type="button" id="gStartOver" data-act="restart" ${touched.size ? '' : 'hidden'}>Start over</button><button class="btn btn-ghost btn-sm" type="button" data-act="skip">Skip the game</button><button class="btn btn-primary btn-sm gp-go" id="gpGo" type="button" data-act="next" hidden>Reveal my card</button></div>
     </div></nav>
     ${ROUNDS.map(r => roundSection(r)).join('')}
     <footer class="gfoot">
@@ -54,7 +52,7 @@ VIEWS.game = () => `<section class="game" aria-labelledby="h1">
 VIEWS.card = () => { const A = archetype(), snd = SOUND.find(s => s.id === S.sound);
     return `<section class="reveal" aria-labelledby="h1">
     <article class="postcard" data-tilt data-rot="-1.4" data-pop>
-      <div class="pic" data-liquid>${scene(A.w.id)}<span class="stamp">MoodTrip · feeling card</span></div>
+      <div class="pic">${winPic(A.w, 900)}<span class="stamp">MoodTrip · feeling card</span></div>
       <div class="pc-body">
         <p class="label muted">Your feeling</p>
         <h1 class="display-l" id="h1" tabindex="-1">${A.name}</h1>

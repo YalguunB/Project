@@ -7,3 +7,4 @@ Thumbs.db
 .dev.vars
 .wrangler/
 backend/spots.json
+db/places.sql

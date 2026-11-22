@@ -575,21 +575,13 @@ html.gl .bg {
   gap: var(--space-5);
   padding-top: var(--space-4);
 }
-.game-head {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-4);
-  text-align: center;
-  margin-inline: auto;
-  max-width: 900px;
-  & .body-l {
-    max-width: 620px;
-    color: var(--text-a80);
-  }
-  & .row {
-    justify-content: center;
-  }
+.game-head {                     /* the page title stays for screen readers; the sticky bar below is the visible header */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 h2:focus {
   outline: none;
@@ -793,6 +785,92 @@ h2:focus {
     color: var(--text-a80);
   }
 }
+/* game look: each round is a card on the page, the steps read like levels */
+.gp-step {
+  min-height: 44px;
+  background: var(--surface-a70);
+  &[aria-current="step"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+    box-shadow: 0 6px 18px -8px var(--accent);
+  }
+  &[aria-current="step"] .gp-n {
+    background: var(--accent-text);
+    color: var(--accent);
+  }
+}
+.gp-bar {
+  height: 8px;
+}
+.gp-title {
+  grid-area: title;
+  white-space: nowrap;
+}
+.gp-acts {
+  grid-area: acts;
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  & .btn {
+    min-height: 38px;
+    white-space: nowrap;
+  }
+  & [hidden] {
+    display: none;
+  }
+}
+.gp-acts .gp-go {
+  grid-area: auto;
+}
+@media (min-width:861px) {
+  .gp-count {
+    display: none;            /* the top bar already shows "0 of 5 answered" */
+  }
+  .gp-in {
+    grid-template-columns: auto minmax(0,1fr) auto;
+    grid-template-areas: "title steps acts" "bar bar bar";
+    padding-block: 12px 10px;
+  }
+}
+@media (max-width:860px) {
+  .gp-title {
+    display: none;
+  }
+  .gp-in {
+    grid-template-columns: minmax(0,1fr) auto;
+    grid-template-areas: "steps steps" "bar acts";
+  }
+  .gp-acts .btn:not(.gp-go) {
+    padding: 0 var(--space-3);
+  }
+  .gp-count {
+    display: none;
+  }
+}
+.gr {
+  min-height: calc(100svh - 120px);
+  padding-block: var(--space-5);
+}
+.gr-in {
+  max-width: 1240px;
+  margin-inline: auto;
+}
+.gr-head {
+  & .display-m {
+    font-size: clamp(28px,3vw,42px);
+  }
+}
+.gr-lbl {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--text-a10);
+  color: var(--text);
+}
+#gr1 {
+  justify-content: flex-start;
+}
+
 html.in-game body::before {
   content: "";
   position: fixed;
@@ -819,10 +897,11 @@ html.in-game body::before {
   min-height: calc(100svh - 190px);
   padding-bottom: var(--space-5);
   & .display-xxl {
-    max-width: 11.5em;
+    max-width: 14em;
+    font-size: clamp(38px,5.6vw,76px);
   }
   & .lead {
-    max-width: 50ch;
+    max-width: 52ch;
     color: var(--text-a80);
   }
 }
@@ -993,7 +1072,7 @@ html.in-game body::before {
 .arches {
   display: grid;
   grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: var(--space-6);
+  gap: var(--space-5) var(--space-5);
   width: 100%;
   max-width: 1160px;
 }
@@ -1002,10 +1081,8 @@ html.in-game body::before {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
-    padding: 10px 10px 20px;
-    background: var(--surface-a78);
-    -webkit-backdrop-filter: blur(var(--blur-16));
-    backdrop-filter: blur(var(--blur-16));
+    padding: 6px 6px 14px;
+    background: transparent;
     border: 3px solid transparent;
     border-radius: 50% 50% 24px 24px/36% 36% 24px 24px;
     transition: border-color var(--duration-250),transform var(--duration-450) var(--ease-out),box-shadow var(--duration-250);
@@ -1032,6 +1109,25 @@ html.in-game body::before {
     height: 100%;
     transition: transform var(--duration-900) var(--ease-out);
   }
+}
+.photo-credit {
+  text-align: center;
+  font-size: 12px;
+  & a {
+    color: inherit;
+  }
+}
+.pic img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--duration-900) var(--ease-out);
+}
+.arch:hover .pic img {
+  transform: scale(1.07);
 }
 .arch:hover .pic svg, .dcard:hover .pic svg {
   transform: scale(1.07);
@@ -4013,8 +4109,11 @@ html.pl-open body {
   }
   .gp-in {
     grid-template-columns: minmax(200px,340px) minmax(60px,1fr) auto;
-    grid-template-areas: "steps bar count";
+    grid-template-areas: "steps bar acts";
     padding-block: 6px;
+  }
+  .gp-title {
+    display: none;
   }
   .gp-step {
     padding: 0;
@@ -4254,4 +4353,221 @@ html.pl-open body {
   min-height: 44px;
   color: var(--text);
   font: 600 14px/1 var(--font-body);
+}
+
+/* ---------- After "Save plan": confetti, the boarding pass, and the countdown on the home page ---------- */
+.confetti {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+}
+.sheet.sheet-pass {
+  max-width: 760px;
+}
+.pass-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.pass {
+  display: grid;
+  grid-template-columns: 34% minmax(0,1fr) 120px;
+  min-height: 250px;
+  border-radius: var(--radius-large);
+  overflow: hidden;
+  background: var(--page);
+  border: var(--border);
+  box-shadow: 0 24px 50px -30px var(--accent);
+}
+.pass-pic {
+  position: relative;
+  min-height: 180px;
+  & img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+.pass-stamp {
+  position: absolute;
+  top: 18px;
+  right: 14px;
+  padding: 4px 12px;
+  border: 3px solid #fff;
+  border-radius: 8px;
+  color: #fff;
+  font: 800 18px/1 var(--font-body);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transform: rotate(-12deg);
+  text-shadow: 0 1px 6px rgba(0,0,0,.35);
+  box-shadow: 0 1px 6px rgba(0,0,0,.2);
+}
+.pass-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding: var(--space-5);
+}
+.pass-route {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  & small {
+    display: block;
+    color: var(--muted);
+    font: 600 11px/1 var(--font-body);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  & b {
+    font: 700 40px/1.05 var(--font-display);
+    letter-spacing: -.03em;
+  }
+}
+.pass-plane {
+  flex: 1;
+  text-align: center;
+  color: var(--accent);
+  font-size: 24px;
+  border-bottom: 2px dashed var(--border-color);
+  line-height: 1.6;
+}
+.pass-grid {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: var(--space-3) var(--space-4);
+  & dt {
+    color: var(--muted);
+    font: 600 11px/1.2 var(--font-body);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  & dd {
+    font: 600 15px/1.3 var(--font-body);
+  }
+}
+.pass-stub {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-3);
+  background: var(--accent);
+  color: var(--accent-text);
+  border-left: 2px dashed color-mix(in srgb,var(--accent-text) 50%,transparent);
+  & b {
+    font: 700 28px/1 var(--font-display);
+  }
+  & span {
+    font: 600 14px/1 var(--font-body);
+  }
+}
+.pass-bars {
+  display: block;
+  width: 70px;
+  height: 64px;
+  background: repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px,currentColor 5px 9px,transparent 9px 12px);
+  opacity: .9;
+}
+.pass-when {
+  display: grid;
+  grid-template-columns: auto minmax(0,220px) minmax(0,1fr);
+  align-items: center;
+  gap: var(--space-2) var(--space-4);
+  & label {
+    font-weight: 600;
+  }
+  & input {
+    min-height: 42px;
+    padding: 0 var(--space-3);
+    border-radius: var(--radius-small);
+    border: var(--border);
+    background: var(--page);
+    color: var(--text);
+    font: inherit;
+  }
+}
+.pass-count {
+  color: var(--accent);
+  font-weight: 600;
+}
+.pass-acts {
+  flex-wrap: wrap;
+}
+@media (max-width:620px) {
+  .pass {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .pass-pic {
+    min-height: 150px;
+  }
+  .pass-stub {
+    flex-direction: row;
+    border-left: 0;
+    border-top: 2px dashed color-mix(in srgb,var(--accent-text) 50%,transparent);
+    padding: var(--space-3) var(--space-5);
+  }
+  .pass-bars {
+    height: 32px;
+  }
+  .pass-when {
+    grid-template-columns: minmax(0,1fr);
+  }
+}
+.nudge-count {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-5);
+  & .cd-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+}
+.cd-num {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  height: 96px;
+  border-radius: var(--radius-large);
+  background: var(--accent);
+  color: var(--accent-text);
+  text-align: center;
+  & b {
+    font: 700 40px/1 var(--font-display);
+    letter-spacing: -.03em;
+  }
+  & span {
+    margin-top: -14px;
+    font: 600 12px/1 var(--font-body);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+}
+
+/* the speaker button in the game bar */
+.snd-btn {
+  width: 38px;
+  padding: 0;
+  justify-content: center;
+  &[aria-pressed="false"] {
+    color: var(--muted);
+  }
+}
+.sr-only-t {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }

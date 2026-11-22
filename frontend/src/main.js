@@ -34,6 +34,7 @@
   'src/visuals/traveler.js',
   'src/visuals/gl.js',
   'src/visuals/fx.js',
+  'src/visuals/sfx.js',
   'src/core/constants.js',
   'src/core/registry.js',
   'src/i18n/mn.js',
@@ -67,6 +68,7 @@
   'src/features/budget/index.js',
   'src/features/matches/index.js',
   'src/features/planner/index.js',
+  'src/features/planner/celebrate.js',
   'src/features/field/index.js',
   'src/features/place/index.js',
   'src/features/reviews/index.js',
@@ -74,6 +76,7 @@
   'src/features/account/index.js',
   'src/features/plans/index.js',
   'src/core/events.js',
+  'src/features/feel/sounds.js',
   'src/features/planner/drag.js',
   'src/core/backend-sync.js',
   'src/core/boot.js'

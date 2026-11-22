@@ -37,3 +37,21 @@ CREATE TABLE IF NOT EXISTS sessions (  -- a signed-in browser: a hash of its tok
   expires INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS sessions_by_id ON sessions (id);
+
+CREATE TABLE IF NOT EXISTS places (   -- every stop a trip can use: MoodTrip's own hand-written ones and open data (OpenTripMap / OpenStreetMap)
+  id       TEXT PRIMARY KEY,          -- 'mt:<dest>:<stop title>' or 'otm:<OpenTripMap xid>'
+  dest     TEXT    NOT NULL,          -- hoian | kyoto | lisbon | oaxaca | reykjavik
+  title    TEXT    NOT NULL,          -- the stop as the planner shows it, or the place's own name
+  venue    TEXT,                      -- the specific named venue, when there is one
+  category TEXT,                      -- Relax | Food | Nature | Culture | Hands-on | Nightlife | Shopping | Views | Water | Transit
+  about    TEXT,
+  tip      TEXT,
+  time     TEXT,                      -- usual time spent, e.g. '1–1.5 h'
+  lat      REAL,
+  lng      REAL,
+  google_id TEXT,                     -- Google Place ID (an identifier only; Google content is never stored)
+  feelings TEXT    NOT NULL DEFAULT '', -- comma-separated feelings this place suits: rested,inspired,free,close,alive,lighter,curious,proud
+  source   TEXT    NOT NULL,          -- moodtrip | opentripmap
+  updated  INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS places_by_dest ON places (dest, source);

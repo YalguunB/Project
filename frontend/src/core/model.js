@@ -3,12 +3,18 @@
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTH_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
-const WIN = [
-  { id:'sea',      name:'Sea-facing',    sub:'Salt air, slow mornings',    mood:'tide',   noun:'tide',  trait:'Salt air',    word:'salty' },
-  { id:'mountain', name:'Mountain',      sub:'Thin air, big views',        mood:'ember',  noun:'ridge', trait:'Thin air',    word:'high-air' },
-  { id:'city',     name:'City at night', sub:'Neon, noise, late dinners',  mood:'dusk',   noun:'neon',  trait:'Night lights',word:'neon-lit' },
-  { id:'forest',   name:'Forest edge',   sub:'Birdsong, green quiet',      mood:'forest', noun:'moss',  trait:'Green quiet', word:'green' }
+const WIN = [                     /* photo: a Pexels photo id (free to use), shown from images.pexels.com; by/page credit the photographer */
+  { id:'sea',      name:'Sea-facing',    sub:'Salt air, slow mornings',    mood:'tide',   noun:'tide',  trait:'Salt air',    word:'salty', photo:106132, by:'', page:'photo-of-sea-on-sunrise-106132' },
+  { id:'mountain', name:'Mountain',      sub:'Thin air, big views',        mood:'ember',  noun:'ridge', trait:'Thin air',    word:'high-air', photo:2835436, by:'Francesco Ungaro', page:'photo-of-snow-capped-mountains-during-dawn-2835436' },
+  { id:'city',     name:'City at night', sub:'Neon, noise, late dinners',  mood:'dusk',   noun:'neon',  trait:'Night lights',word:'neon-lit', photo:11340705, by:'Céline', page:'city-during-nighttime-11340705' },
+  { id:'forest',   name:'Forest edge',   sub:'Birdsong, green quiet',      mood:'forest', noun:'moss',  trait:'Green quiet', word:'green', photo:1494639, by:'Ray Bilcliff', page:'trees-in-the-forest-1494639' },
+  { id:'lake',     name:'Lakeside cabin', sub:'Still water, woodsmoke',  mood:'calm',   noun:'lake',  trait:'Still water', word:'lakeside', photo:28971101, by:'Ahmet Yüksek', page:'tranquil-cabin-by-autumn-lake-in-styria-28971101' },
+  { id:'desert',   name:'Desert dunes',  sub:'Wide sky, warm sand',        mood:'sun',    noun:'dune',  trait:'Wide horizon',word:'sun-baked', photo:18672830, by:'', page:'sand-dunes-in-the-desert-18672830' },
+  { id:'snow',     name:'Snowy north',   sub:'Crisp air, northern lights', mood:'plum',   noun:'frost', trait:'Crisp air',   word:'snow-lit', photo:1933320, by:'stein egil liland', page:'northern-lights-1933320' },
+  { id:'fields',   name:'Countryside',   sub:'Vineyards, long lunches',    mood:'rose',   noun:'meadow',trait:'Open fields', word:'country', photo:20543241, by:'Wolfgang Weiser', page:'vineyard-in-countryside-20543241' }
 ];
+const winPhoto = (w, width = 640) => `https://images.pexels.com/photos/${w.photo}/pexels-photo-${w.photo}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${width}&h=${Math.round(width * 1.15)}`;
+const winPic = (w, width) => `<img src="${winPhoto(w, width)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
 const BAG = [
   { id:'journal',   name:'Journal',     hint:'Quiet hours' },
   { id:'swim',      name:'Swimsuit',    hint:'Salt & sun' },
@@ -42,7 +48,7 @@ const STYLE = [
 ];
 
 /* ----- Five made-up destinations. Prices and best months are illustrative. -----
-   win:   affinity 0-100 for [sea, mountain, city, forest]
+   win:   affinity 0-100 for [sea, mountain, city, forest, lake, desert, snow, fields]
    feel:  affinity for [rested, inspired, free, close, alive, lighter, curious, proud]
    sound: affinity for [lofi, brass, rain, synth]
    bag:   affinity for [journal, swim, paperback, camera, shoes, phones, sketch, party]
@@ -52,7 +58,7 @@ const STYLE = [
           [part of day (a morning, m midday, p afternoon, e evening), title, comfortable cost]. */
 const DEST = [
   { id:'hoian', name:'Hoi An', country:'Vietnam', scene:'hoian', blurb:'Lantern-lit river town',
-    win:[90,10,40,55], energy:32, feel:[95,60,70,70,35,80,60,30], sound:[90,40,80,30], bag:[80,95,90,70,30,50,80,35],
+    win:[90,10,40,55,60,10,0,80], energy:32, feel:[95,60,70,70,35,80,60,30], sound:[90,40,80,30], bag:[80,95,90,70,30,50,80,35],
     cost:{ stay:[28,105,240], food:[14,45,95], trans:[4,9,22] },
     months:[60,88,95,90,66,25,22,22,20,18,20,55],
     days:[
@@ -66,7 +72,7 @@ const DEST = [
       ['Last light',[['a','Final coffee by the river',6],['p','Airport transfer',12],['a','Last stroll through the Old Town',0],['a','Souvenir silk & lanterns',22]]]
     ] },
   { id:'lisbon', name:'Lisbon', country:'Portugal', scene:'lisbon', blurb:'Hillside tiles, trams and the Tagus',
-    win:[75,15,80,25], energy:50, feel:[70,75,75,85,60,70,75,45], sound:[65,60,45,55], bag:[60,80,60,85,40,70,70,60],
+    win:[75,15,80,25,30,25,5,55], energy:50, feel:[70,75,75,85,60,70,75,45], sound:[65,60,45,55], bag:[60,80,60,85,40,70,70,60],
     cost:{ stay:[38,130,290], food:[20,55,110], trans:[5,11,25] },
     months:[25,32,70,72,88,90,70,62,92,85,45,28],
     days:[
@@ -80,7 +86,7 @@ const DEST = [
       ['Last light',[['a','Final bica at a standing bar',2],['p','Airport transfer',15],['a','Last walk along the Tagus',0],['a','Tins & tiles to take home',20]]]
     ] },
   { id:'oaxaca', name:'Oaxaca', country:'Mexico', scene:'oaxaca', blurb:'Mezcal, markets and painted walls',
-    win:[18,55,75,45], energy:62, feel:[50,88,72,68,88,62,92,58], sound:[38,95,42,48], bag:[58,28,52,85,50,58,92,75],
+    win:[18,55,75,45,20,70,5,60], energy:62, feel:[50,88,72,68,88,62,92,58], sound:[38,95,42,48], bag:[58,28,52,85,50,58,92,75],
     cost:{ stay:[24,80,210], food:[13,38,85], trans:[4,8,20] },
     months:[80,85,82,70,45,30,40,40,40,60,90,85],
     days:[
@@ -94,7 +100,7 @@ const DEST = [
       ['Last light',[['a','Final cup of Oaxacan chocolate',4],['p','Airport colectivo',8],['a','Last Zócalo loop',0],['a','Mezcal & chocolate gifts',25]]]
     ] },
   { id:'kyoto', name:'Kyoto', country:'Japan', scene:'kyoto', blurb:'Temple gardens and tea-house lanes',
-    win:[5,40,60,90], energy:40, feel:[80,90,50,60,40,75,85,70], sound:[75,25,90,35], bag:[85,10,80,90,60,40,95,15],
+    win:[5,40,60,90,65,5,35,55], energy:40, feel:[80,90,50,60,40,75,85,70], sound:[75,25,90,35], bag:[85,10,80,90,60,40,95,15],
     cost:{ stay:[34,150,340], food:[22,60,130], trans:[7,14,30] },
     months:[40,45,70,95,78,35,30,25,50,80,96,45],
     days:[
@@ -108,7 +114,7 @@ const DEST = [
       ['Last light',[['a','Final matcha at a tea house',6],['p','Airport transfer',22],['a','Last look at the river',0],['a','Tea & sweets to bring home',25]]]
     ] },
   { id:'reykjavik', name:'Reykjavik', country:'Iceland', scene:'reykjavik', blurb:'Hot pools, harbour light and long skies',
-    win:[55,95,35,60], energy:58, feel:[60,80,85,50,75,75,70,85], sound:[55,35,60,85], bag:[60,40,55,90,95,60,45,30],
+    win:[55,95,35,60,70,15,98,30], energy:58, feel:[60,80,85,50,75,75,70,85], sound:[55,35,60,85], bag:[60,40,55,90,95,60,45,30],
     cost:{ stay:[60,190,380], food:[32,75,140], trans:[8,16,40] },
     months:[40,45,50,55,70,92,95,90,65,45,30,42],
     days:[

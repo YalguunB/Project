@@ -1,7 +1,7 @@
 "use strict";
 /* ============ GL: Three.js scene behind the UI (the traveler, shader backdrop, dust, satellites, feeling field) ============ */
 const MOODS = {
-  start:  { bg:'#F2EBDD', surface:'#FBF7EF', ink:'#2F261D', accent:'#A3502C', accentInk:'#FFFFFF', glow:'#E2B47E', orb:['#EBCB9F','#A9653A','#D6A46C'] },
+  start:  { bg:'#F4F4F2', surface:'#FFFFFF', ink:'#1C1C1B', accent:'#2E2E2C', accentInk:'#FFFFFF', glow:'#CFCFCB', orb:['#EBCB9F','#A9653A','#D6A46C'] },
   tide:   { bg:'#E1E7DF', surface:'#F4F6F0', ink:'#1C2E2B', accent:'#356660', accentInk:'#FFFFFF', glow:'#9CB9AE', orb:['#D3E0D8','#5A857C','#9CB9AE'] },
   dusk:   { bg:'#241B14', surface:'#34291F', ink:'#F3E9DA', accent:'#E0A96E', accentInk:'#20170F', glow:'#8C5A33', orb:['#8C5A33','#3B2A1E','#E0A96E'] },
   ember:  { bg:'#EFDCC6', surface:'#FBF3EA', ink:'#3A2216', accent:'#9C3F1C', accentInk:'#FFFFFF', glow:'#DB9566', orb:['#F0C9A4','#B05A30','#DB9566'] },
@@ -166,7 +166,8 @@ const GL = (() => {
   const perf = { t:0, n:0, q:1.75 };
   let bagIds = [], energy = .35, scrollY = 0, activeUntil = 0, hidden = false;
 
-  const WIN_FX = { sea:{ freq:1, amp:.17, speed:.32, ridge:0 }, mountain:{ freq:1.5, amp:.27, speed:.1, ridge:.95 }, city:{ freq:2.1, amp:.15, speed:.85, ridge:.3 }, forest:{ freq:1.3, amp:.2, speed:.2, ridge:.4 } };
+  const WIN_FX = { sea:{ freq:1, amp:.17, speed:.32, ridge:0 }, mountain:{ freq:1.5, amp:.27, speed:.1, ridge:.95 }, city:{ freq:2.1, amp:.15, speed:.85, ridge:.3 }, forest:{ freq:1.3, amp:.2, speed:.2, ridge:.4 },
+                   lake:{ freq:.8, amp:.12, speed:.18, ridge:.2 }, desert:{ freq:.9, amp:.22, speed:.25, ridge:.1 }, snow:{ freq:1.6, amp:.2, speed:.12, ridge:.8 }, fields:{ freq:1.1, amp:.18, speed:.3, ridge:.15 } };
   const SOUND_FX = { lofi:{ pulse:.035, rate:1.7, sharp:1, ripple:0 }, brass:{ pulse:.1, rate:4.4, sharp:5, ripple:0 }, rain:{ pulse:.012, rate:2.2, sharp:1, ripple:1 }, synth:{ pulse:.06, rate:2.9, sharp:2, ripple:0 } };
   const FEEL_FX = { rested:{ amp:.8, speed:.75, gloss:.5 }, inspired:{ amp:1.1, speed:1.1, gloss:1.3 }, free:{ amp:1, speed:1.4, gloss:.9 }, close:{ amp:.9, speed:.8, gloss:.7 },
                     alive:{ amp:1.25, speed:1.5, gloss:1.1 }, lighter:{ amp:.75, speed:1.1, gloss:1 }, curious:{ amp:1, speed:1, freq:1.35, gloss:.9 }, proud:{ amp:1.05, speed:.9, gloss:1.1, scale:1.1 } };

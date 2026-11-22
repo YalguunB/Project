@@ -36,6 +36,7 @@ function cleanProfile(v){
     const ids = new Set(catalog(d).map(c => c.id));
     return { dest:d.id, month:n(t.month, 0, 11, 0), year:n(t.year, 2020, 2100, new Date().getFullYear()), nights:n(t.nights, 1, 30, 7),
              saved:n(t.saved, 0, now + 6e4, now), went:t.went === true ? true : t.went === false ? false : null,
+             ...(t.day ? { day:n(t.day, 1, 31, 1) } : {}),
              pids:[...new Set((Array.isArray(t.pids) ? t.pids : []).filter(p => ids.has(p)))].slice(0, 60), snooze:n(t.snooze, 0, now + 365 * DAY_MS, 0) };
   }).filter(Boolean);
   return { v:1, first:n(v.first, 0, now + 6e4, now), last:n(v.last, 0, now + 6e4, now), visits:n(v.visits, 0, 1e6, 0), trips };
@@ -43,8 +44,8 @@ function cleanProfile(v){
 const freshProfile = () => ({ v:1, first:Date.now(), last:0, visits:0, trips:[] });
 
 /* ---------- reading the profile ---------- */
-const tripStart = t => new Date(t.year, t.month, 1).getTime();
-const tripOver = t => Date.now() >= new Date(t.year, t.month + 1, 1).getTime() + t.nights * DAY_MS;   // we know the month, not the day
+const tripStart = t => new Date(t.year, t.month, t.day || 1).getTime();
+const tripOver = t => Date.now() >= (t.day ? tripStart(t) : new Date(t.year, t.month + 1, 1).getTime()) + t.nights * DAY_MS;   // without the day, we only know the month
 const tripsTaken = p => p ? p.trips.filter(t => t.went === true) : [];
 function segmentOf(p){
   const n = tripsTaken(p).length;
@@ -93,7 +94,7 @@ function recordTrip(trip){
   const now = new Date(), year = trip.month >= now.getMonth() ? now.getFullYear() : now.getFullYear() + 1;
   const t = { dest:d.id, month:trip.month, year, nights:trip.nights, saved:Date.now(), went:null, pids:planPids(d, trip.plan), snooze:0 };
   const i = profile.trips.findIndex(x => sameTrip(x, t) && x.went === null);
-  if (i >= 0) profile.trips[i] = t; else profile.trips = [...profile.trips, t].slice(-30);
+  if (i >= 0){ if (profile.trips[i].day) t.day = profile.trips[i].day; profile.trips[i] = t; } else profile.trips = [...profile.trips, t].slice(-30);
   return persistProfile();
 }
 function markWent(trip, went){

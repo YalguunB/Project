@@ -9,13 +9,15 @@ import { placesService } from './services/places.js';
 import { documentsRoutes, syncRoutes } from './routes/documents.js';
 import { accountsRoutes } from './routes/accounts.js';
 import { placesRoutes } from './routes/places.js';
+import { placesRepo } from './repositories/places.js';
+import { placesDbRoutes } from './routes/places-db.js';
 import { loadAllowedPlaceIds } from './allowlist.js';
 
 const HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://images.pexels.com https://tiles.openfreemap.org; connect-src 'self' https://tiles.openfreemap.org; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 };
 
 export function createApp({ config, db }) {
@@ -35,6 +37,7 @@ export function createApp({ config, db }) {
   api.use('/db', documentsRoutes(docs));
   api.use('/sync', syncRoutes(docs));
   api.use('/auth', accountsRoutes(auth));
+  api.use('/', placesDbRoutes(placesRepo(db)));
   api.use('/', placesRoutes(places));
   api.use((req, res) => res.status(404).set('cache-control', 'no-store').json({ error: 'not_found' }));
   app.use('/api', api);

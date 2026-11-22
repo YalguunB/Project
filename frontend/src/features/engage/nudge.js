@@ -39,7 +39,8 @@ function nudgeHTML(){
   }
   else if (ask && ask.kind === 'upcoming'){
     const t = ask.trip, d = destById(t.dest), crowd = pickedThisWeek(d.id), busy = mlevel(d.months[t.month]) === 2;
-    title = `${d.name} ${whenText(t)}`;
+    const left = t.day ? Math.ceil((tripStart(t) - Date.now()) / DAY_MS) : null;
+    title = left != null && left > 0 ? `${d.name} in ${left} ${plural(left, 'day', 'days')}` : left === 0 ? `${d.name}: today is the day!` : `${d.name} ${whenText(t)}`;
     body = [busy ? `${MONTH_FULL[t.month]} is one of the best and busiest months there, so stays tend to fill early.` : '',
             crowd >= 2 ? `${crowd} other travelers picked ${d.name} in the field this week.` : '',
             seg === 'new' ? 'First trip planned with us? Your plan, budget and best-time notes are saved, so come back to them anytime.' : ''].filter(Boolean).join(' ')
@@ -58,6 +59,8 @@ function nudgeHTML(){
     body = 'The feeling game takes about a minute, and nothing gets booked here, so plan freely.';
   }
   else return '';                                       // a first visit: the page itself is the welcome
+  const cd = ask && ask.kind === 'upcoming' && ask.trip.day ? Math.ceil((tripStart(ask.trip) - Date.now()) / DAY_MS) : null;
+  if (cd != null && cd > 0) return `<aside class="nudge nudge-count nudge-${seg}" data-seg="${seg}"><div class="cd-num" aria-hidden="true"><b>${cd}</b><span>${plural(cd, 'day', 'days')}</span></div><div class="cd-body"><p class="label accent">Countdown · ${esc(destById(ask.trip.dest).name)}</p><p class="title">${esc(title)}</p><p class="small muted">${esc(body)}</p>${btns ? `<div class="row">${btns}</div>` : ''}</div></aside>`;
   return `<aside class="nudge nudge-${seg}" data-seg="${seg}"><p class="label accent">${esc(label)}</p><p class="title">${esc(title)}</p><p class="small muted">${esc(body)}</p>${btns ? `<div class="row">${btns}</div>` : ''}</aside>`;
 }
 function paintEngage(){

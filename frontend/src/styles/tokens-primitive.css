@@ -21,6 +21,13 @@
 :root {
   /* color ramps (lightest 50 → darkest 900) */
   --white: #FFFFFF;
+  /* neutral greys: the page before the game, before any feeling has colored it */
+  --stone-50: #F4F4F2;
+  --stone-200: #E3E3E0;
+  --stone-400: #CFCFCB;
+  --stone-700: #5A5A57;
+  --stone-800: #2E2E2C;
+  --stone-900: #1C1C1B;
   /* MoodTrip is earthy: parchment and terracotta, lagoon stone, night umber, fired clay, olive grove.
      Every mood's text, muted text, accent and button pairs pass WCAG AA (body text 7:1 or more). */
   --sand-50: #F2EBDD;

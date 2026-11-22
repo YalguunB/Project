@@ -8,6 +8,7 @@
    GET|PUT|DELETE /api/db/profile/<id>       a private profile (visits, trips taken), readable and writable only by its owner
    GET  /api/sync?<collection>=<tag>&...     every shared collection that changed since its tag, in one request
    POST /api/auth/signup|login|logout, GET /api/auth/me   accounts: a username and password linked to a traveler id
+   GET  /api/places[?dest=<id>&feel=<feeling>]  MoodTrip's places from D1 (filled by `npm run places:remote`)
    GET  /api/health                          which parts are configured
 
    Bindings: DB (D1), secret GOOGLE_PLACES_API_KEY (optional), secret ADMIN_TOKEN (optional, for moderation), var PLACES_BASE. */
@@ -58,6 +59,7 @@ export default {
     if (!path.startsWith('/api/')) return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status:404 });
     const t = timer(env);
     try {
+      if (path === '/api/places') return timed(await placesList(env, url, t), t);
       if (path === '/api/place') return timed(await place(request, env, url, t), t);
       if (path === '/api/photo') return timed(await photo(request, env, url, t), t);
       if (path.startsWith('/api/db/')) return timed(await store(request, env, url, t), t);
@@ -70,6 +72,25 @@ export default {
     }
   }
 };
+
+/* ---------------------------------------------------------------- places (D1) ---------------------------------------------------------------- */
+/* The same answers as backend/src/routes/places-db.js. The rows come from `npm run places:remote`. */
+const PLACE_KEY_RE = /^[a-z]{2,20}$/;
+async function placesList(env, url, t) {
+  if (!env.DB) return json({ error:'no_database' }, 503);
+  await ensureSchema(env);
+  const dest = url.searchParams.get('dest') || '', feel = url.searchParams.get('feel') || '';
+  const cache = { 'cache-control':'public, max-age=300' };
+  if (!dest) {
+    const r = await t.q('SELECT dest, COUNT(*) AS n FROM places GROUP BY dest ORDER BY dest').all();
+    return json({ destinations: r.results }, 200, cache);
+  }
+  if (!PLACE_KEY_RE.test(dest) || (feel && !PLACE_KEY_RE.test(feel))) return json({ error:'bad_request' }, 400);
+  const r = await t.q(`SELECT * FROM places WHERE dest = ? AND (? = '' OR ',' || feelings || ',' LIKE '%,' || ? || ',%')
+                       ORDER BY source = 'moodtrip' DESC, title LIMIT 500`, dest, feel, feel).all();
+  const places = r.results.map(p => ({ ...p, feelings: p.feelings ? p.feelings.split(',') : [] }));
+  return json({ dest, feel: feel || null, places }, 200, cache);
+}
 
 /* ---------------------------------------------------------------- Google Places ---------------------------------------------------------------- */
 const placesBase = env => (env.PLACES_BASE || 'https://places.googleapis.com/v1').replace(/\/+$/, '');

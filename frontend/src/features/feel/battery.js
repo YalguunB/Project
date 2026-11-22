@@ -15,7 +15,7 @@ function paintEnergy(){
 }
 function bindBattery(){
   const b = $('#battery'); if (!b) return;
-  const set = v => { S.energy = clamp(Math.round(v), 0, 100); touch(2); paintEnergy(); };
+  const set = v => { S.energy = clamp(Math.round(v), 0, 100); touch(2); paintEnergy(); SFX.battery(S.energy); };
   const fromPointer = e => { const r = b.getBoundingClientRect(), inner = r.width - 8 - 20; set((e.clientX - r.left - 4 - 10) / inner * 100); };
   /* mouse and pen set the level at once. A finger first has to show it means to drag sideways (or tap),
      so a swipe that starts on the battery still scrolls the page instead of changing the answer. */

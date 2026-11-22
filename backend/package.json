@@ -6,7 +6,8 @@
   "description": "MoodTrip backend: serves the frontend and the /api (shared documents, Google Places proxy).",
   "scripts": {
     "start": "node server.js",
-    "dev": "node --watch server.js"
+    "dev": "node --watch server.js",
+    "import-places": "node scripts/import-places.mjs"
   },
   "dependencies": {
     "express": "^4.21.2"

@@ -29,6 +29,7 @@ ACT.save = async () => {
     try { localStorage.setItem(SAVE_KEY, JSON.stringify(trip)); where.push('this browser'); } catch (e) {}
     const c = cleanTrip(trip); if (c && where.length){ saved = c; recordTrip(trip); }
     if (dbErr && dbErr.code === 'plans_full'){ toast(BE.explain(dbErr)); return; }
+    if (where.length){ celebrate(where.includes('your account') ? 'in your account' : 'in this browser'); if (dbErr) toast('The shared database could not be reached.'); return; }
     toast(where.length ? `Plan saved to ${where.join(' and ')}.${dbErr ? ' The shared database could not be reached.' : BE.account ? ' Find it in My plans.' : BE.canAccount ? ' Sign in to keep it in your account.' : ''}` : dbErr ? BE.explain(dbErr) : 'This browser blocks saving here. Your plan is still on screen.');
   };
 ACT.resume = () => { if (!saved) return; restoreTrip(saved); go('planner'); };

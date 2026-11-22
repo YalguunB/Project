@@ -14,7 +14,7 @@ function paintAccountBtn(){
 }
 function openSheetWith(html){
   sheetFor = null; sheetOpener = document.activeElement;
-  $('#shBody').innerHTML = html;
+  $('#shBody').innerHTML = html; $('.sheet').classList.remove('sheet-pass');
   const wrap = $('#sheet'); wrap.hidden = false;
   if (FX.on && !FX.reduced){ gsap.fromTo('.sheet-bd', { opacity:0 }, { opacity:1, duration:.3 }); gsap.fromTo('.sheet', { y:50, opacity:0, scale:.97 }, { y:0, opacity:1, scale:1, duration:.55, ease:'power4.out' }); }
   FX.bind(wrap);

@@ -36,7 +36,7 @@ function paintGame(){
 }
 function touch(n){
   if (touched.has(n)) return;
-  touched.add(n); paintGame();
+  touched.add(n); paintGame(); if (touched.size === 5) setTimeout(() => SFX.allDone(), 700);
   say(`Round ${n} answered. ${touched.size} of 5 done.`);
 }
 /* the round in view drives the orb: its spot, whether the bag satellites show */
