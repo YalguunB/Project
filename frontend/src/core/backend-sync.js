@@ -19,6 +19,7 @@ BE.on(() => {
 BE.init().then(async ok => {
   updateFieldCount();
   await loadProfile();                       // works without the database too (this browser only)
+  avatarOnIdentity();
   if (!ok) return;
   const t = cleanTrip(await BE.loadTrip());
   if (t){ saved = t; const slot = $('#resumeSlot'); if (slot){ slot.innerHTML = resumeBtn(); FX.bind(slot); } }
@@ -36,6 +37,7 @@ async function importBrowserPlan(){
 BE.onIdentity(async () => {
   S.planId = null;
   await loadProfile();
+  avatarOnIdentity();
   const t = cleanTrip(await BE.loadTrip()); if (t) saved = t;
   const slot = $('#resumeSlot'); if (slot){ slot.innerHTML = resumeBtn(); FX.bind(slot); }
   await importBrowserPlan();

@@ -42,6 +42,7 @@ function accountMenuHTML(){
   return `<div><p class="label accent">Your account</p><h2 class="heading" id="shTitle" translate="no">@${esc(a.name)}</h2>
     <p class="small muted" style="margin-top:8px">Your plans, reviews and comments are saved to this account.</p></div>
     <div class="menu-list">
+      <button type="button" class="menu-item" data-act="creator"><b>My explorer</b><small>Change your traveler's look: skin, hair, hat, outfit and gear</small></button>
       <button type="button" class="menu-item" data-act="myplans"><b>My plans</b><small>Open, rename, delete, and review the places you went</small></button>
       <button type="button" class="menu-item" data-act="logout"><b>Sign out</b><small>This browser starts over as an anonymous traveler</small></button>
     </div>

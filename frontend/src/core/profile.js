@@ -39,7 +39,8 @@ function cleanProfile(v){
              ...(t.day ? { day:n(t.day, 1, 31, 1) } : {}),
              pids:[...new Set((Array.isArray(t.pids) ? t.pids : []).filter(p => ids.has(p)))].slice(0, 60), snooze:n(t.snooze, 0, now + 365 * DAY_MS, 0) };
   }).filter(Boolean);
-  return { v:1, first:n(v.first, 0, now + 6e4, now), last:n(v.last, 0, now + 6e4, now), visits:n(v.visits, 0, 1e6, 0), trips };
+  const avatar = typeof cleanAvatar === 'function' ? cleanAvatar(v.avatar) : null;
+  return { v:1, first:n(v.first, 0, now + 6e4, now), last:n(v.last, 0, now + 6e4, now), visits:n(v.visits, 0, 1e6, 0), trips, ...(avatar ? { avatar } : {}) };
 }
 const freshProfile = () => ({ v:1, first:Date.now(), last:0, visits:0, trips:[] });
 

@@ -1,21 +1,49 @@
 "use strict";
-/* i18n/mn.js — Mongolian strings for core/i18n.js.
-
-   MN_STRINGS: English text as it appears on the page -> Mongolian.
-     - A key with {0}, {1}… is a template: the parts in braces are matched in the English text and are themselves translated
-       ("How was {0}?" turns "How was Kyoto?" into "Киото ямар байсан бэ?").
-     - Lists joined with " · " or ", " are translated part by part, so they need no entry of their own.
-     - {0:gen} {0:dat} {0:acc} add the Mongolian case ending to a name: Киотогийн / Киотод / Киотог, Хойаны / Хойанд / Хойаныг.
-   MN_RULES: patterns a plain template cannot express (clock times, durations, the generated traveler names).
-
-   Adding a string: copy the English exactly as it shows on the page (DevTools > Console: MT_I18N.missing() lists the ones
-   seen without a translation), and add it here. Guide notes for each place (the long "about" and "tip" text) stay in English. */
 const MN_STRINGS = {
+  "My explorer": "Миний аялагч",
+  "Change your traveler's look: skin, hair, hat, outfit and gear": "Аялагчийнхаа төрхийг өөрчлөх: арьс, үс, малгай, хувцас, хэрэгсэл",
+  "Create your explorer": "Аялагчаа бүтээгээрэй",
+  "New account · level 1": "Шинэ бүртгэл · 1-р түвшин",
+  "Your explorer": "Таны аялагч",
+  "Before the first trip: make the traveler yours. You can change it any time from your account.": "Анхны аяллын өмнө аялагчаа өөрийн болгоорой. Хүссэн үедээ бүртгэлээсээ өөрчилж болно.",
+  "Change the look. It is saved to your account.": "Төрхөө өөрчил. Энэ нь таны бүртгэлд хадгалагдана.",
+  "Explorer name": "Аялагчийн нэр",
+  "Face": "Нүүр",
+  "Hair": "Үс",
+  "Hat": "Малгай",
+  "Outfit": "Хувцас",
+  "Gear": "Хэрэгсэл",
+  "Skin": "Арьс",
+  "Eyes": "Нүд",
+  "Jacket": "Хүрэм",
+  "Shirt": "Цамц",
+  "Shorts": "Шорт",
+  "Boots": "Гутал",
+  "Backpack": "Үүргэвч",
+  "Hair style": "Үсний засалт",
+  "Messy": "Сэгсгэр",
+  "Short": "Богино",
+  "Headwear": "Толгойн өмсгөл",
+  "Hat + goggles": "Малгай + нүдний шил",
+  "Bucket hat": "Малгай",
+  "No hat": "Малгайгүй",
+  "Backpack on": "Үүргэвчтэй",
+  "No backpack": "Үүргэвчгүй",
+  "🎲 Randomize": "🎲 Санамсаргүй",
+  "Skip for now": "Одоохондоо алгасах",
+  "Let's go!": "Явцгаая!",
+  "Save look": "Хадгалах",
+  "Drag to turn": "Чирж эргүүлнэ",
+  "Turn left": "Зүүн тийш эргүүлэх",
+  "Turn right": "Баруун тийш эргүүлэх",
+  "Your explorer is ready.": "Таны аялагч бэлэн боллоо.",
+  "{0} is ready for the first trip.": "{0} анхны аялалдаа бэлэн боллоо.",
+  "Parts": "Хэсгүүд",
   "Sound on.": "Дуу асаалттай.",
   "Sound off.": "Дуу унтраалттай.",
   "Game sounds": "Тоглоомын дуу",
   "You're going to {0}!": "Та {0} руу явах гэж байна!",
-  "Plan saved · in this browser": "Төлөвлөгөө хадгалагдлаа · энэ хөтөчид",
+  "Plan saved · in this browser": "Төлөвлөгөө хадгалагдлаа · энэ хөтчид",
   "Plan saved · in your account": "Төлөвлөгөө хадгалагдлаа · таны бүртгэлд",
   "From": "Хаанаас",
   "Destination": "Очих газар",

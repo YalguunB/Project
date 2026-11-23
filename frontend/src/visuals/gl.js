@@ -86,9 +86,19 @@ const GL = (() => {
   bg.frustumCulled = false; bg.renderOrder = -10; scene.add(bg);
 
   /* ---------- the traveler (visuals/traveler.js) stands where the mood orb used to be ---------- */
-  const traveler = buildTraveler(T, light);
+  let traveler = buildTraveler(T, light), pendingAvatar = null;
   traveler.group.traverse(o => { o.frustumCulled = false; });
   scene.add(traveler.group);
+  /* the explorer from the Blender model (visuals/explorer.js) replaces the drawn traveler once its file has loaded */
+  if (typeof loadExplorerModel === 'function') loadExplorerModel(T).then(model => {
+    if (!model) return;
+    try {
+      const ex = buildExplorer(T, light, model);
+      ex.group.rotation.copy(traveler.group.rotation);
+      scene.remove(traveler.group); traveler = ex; scene.add(ex.group);
+      ex.setColors(cur.A, cur.B, cur.C, cur.accent); ex.setAvatar(pendingAvatar); api.invalidate();
+    } catch (e) {}
+  });
   const pointer = { x:0, y:0, on:false };
   addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; pointer.x = e.clientX / innerWidth * 2 - 1; pointer.y = 1 - e.clientY / innerHeight * 2; pointer.on = true; api.invalidate(); }, { passive:true });
   document.addEventListener('pointerleave', () => { pointer.on = false; });
@@ -208,6 +218,8 @@ const GL = (() => {
     bgMat.uniforms.uEnergy.value = energy;
     api.invalidate();
   };
+  api.setAvatar = av => { pendingAvatar = av; if (traveler.setAvatar) traveler.setAvatar(av); api.invalidate(); };
+  api.setSpin = a => { if (traveler.setSpin) traveler.setSpin(a); api.invalidate(); };
   api.setCheer = on => { traveler.setCheer(on); api.invalidate(); };
   api.kick = (n = 1) => { orbS.kick = Math.min(1.4, orbS.kick + .5 * n); traveler.wave(); api.invalidate(); };
   api.setOrbVisible = v => { orbS.vis = v ? 1 : 0; api.invalidate(); };
