@@ -9,7 +9,7 @@ VIEWS.matches = () => { const R = rank().slice(0, 3);
     <div class="cards">
     ${R.map((r, i) => { const over = r.cost.total > S.budget, diff = Math.abs(S.budget - r.cost.total), br = bestRange(r.d);
       const score = (name, v) => `<div class="score"><span>${name}</span><div class="bar"><i style="width:${v}%"></i></div><span class="tnum">${v}</span></div>`;
-      return `<article class="dcard ${i === 0 ? 'first' : ''}" data-pop data-tilt><div class="pic" data-liquid>${scene(r.d.scene)}<span class="badge ${i === 0 ? 'first' : ''}">#${i + 1}${i === 0 ? ' · Best match' : ''}</span></div>
+      return `<article class="dcard ${i === 0 ? 'first' : ''}" data-pop data-tilt><div class="pic"${r.d.photo ? '' : ' data-liquid'}>${r.d.photo ? destPic(r.d, 760) : scene(r.d.scene)}<span class="badge ${i === 0 ? 'first' : ''}">#${i + 1}${i === 0 ? ' · Best match' : ''}</span></div>
       <div class="dbody"><div class="dhead"><div><h2 class="heading">${r.d.name}</h2><p class="small muted">${r.d.country} · ${r.d.blurb}</p></div><div class="pct"><b>${r.match}%</b><span class="caption muted">match</span></div></div>
       <div class="scores">${score('Feeling', r.feel)}${score('Month', r.month)}${score('Budget', r.budget)}</div>
       <p class="small muted">${MONTH_FULL[S.month]} is ${lvlWord[mlevel(r.month)]} here${br ? ` · best ${br}` : ''}.</p>
@@ -18,6 +18,6 @@ VIEWS.matches = () => { const R = rank().slice(0, 3);
       <p class="status ${over ? 'warn' : 'ok'}">${over ? `${money(diff)} over budget` : `${money(diff)} under budget`}</p>
       <button class="btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}" data-act="plan" data-id="${r.d.id}" data-cursor="Plan">Plan this trip</button></div></article>`; }).join('')}
     </div>
-    <div class="foot split" data-fade><button class="btn btn-ghost" data-act="back">Change budget or timing</button><p class="fine">Prototype data: prices and best months are illustrative. Costs exclude flights. Traveler notes come from other visitors.</p></div></section>`; };
+    <div class="foot split" data-fade><button class="btn btn-ghost" data-act="back">Change budget or timing</button><p class="fine">${R.some(r => r.d.photo) ? `City photos from <a href="https://www.pexels.com" target="_blank" rel="noopener">Pexels</a>${R.filter(r => r.d.photo && r.d.photo.by).map(r => `, ${esc(r.d.name)} by <a href="https://www.pexels.com/photo/${esc(r.d.photo.page)}/" target="_blank" rel="noopener">${esc(r.d.photo.by)}</a>`).join('')}. ` : ''}Prototype data: prices and best months are illustrative. Costs exclude flights. Traveler notes come from other visitors.</p></div></section>`; };
 ACT.report = el => openReport(el.dataset.id);
 ACT.closesheet = () => closeSheet();

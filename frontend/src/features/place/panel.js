@@ -6,6 +6,7 @@ function placeHTML(s, k, i){
   return `<div class="pl-top"><div><p class="label accent">${info ? esc(info.cat) : 'Your own stop'} · ${esc(d.name)}</p><h2 class="heading" id="plTitle">${esc(s.title)}</h2></div>
       <button type="button" class="icon-btn pl-close" data-act="closeplace" aria-label="Close place details" data-cursor="Close">×</button></div>
     <div class="pl-scroll">
+      ${spot ? `<div class="pl-gal" id="plGal" data-name="${esc(spot.name)}" aria-live="polite"><div class="pl-gal-wait" aria-hidden="true"><i></i><i></i><i></i></div></div>` : ''}
       <dl class="pl-facts">${facts.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
       <p class="pl-about">${info ? esc(info.about) : 'You added this stop yourself, so there is no guide entry or traveler reviews for it. You can still move it or remove it in your plan.'}</p>
       ${info ? `<div class="pl-tip"><p class="label muted">Local tip</p><p>${esc(info.tip)}</p></div><p class="fine">A hand-written guide note for this prototype, not a live listing. Times and prices are typical, so check hours and tickets before you go.</p>
@@ -37,7 +38,7 @@ function openPlace(id, opener){
   }
   FX.bind(wrap);
   panel.focus({ preventScroll:true });
-  const sp = pid ? spotOf(S.dest.id, s.title) : null; if (sp) loadGoogle(sp);
+  const sp = pid ? spotOf(S.dest.id, s.title) : null; if (sp){ loadPlacePhotos(sp); loadGoogle(sp); }
   clearInterval(agoTimer); agoTimer = setInterval(paintReviews, 20000);
   say(`${s.title}. Place details${pid ? ' and traveler reviews' : ''}.`);
 }

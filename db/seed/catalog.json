@@ -7,6 +7,11 @@
    "country": "Vietnam",
    "scene": "hoian",
    "blurb": "Lantern-lit river town",
+   "photo": {
+    "pexels": 7216816,
+    "by": "",
+    "page": "empty-road-between-houses-7216816"
+   },
    "energy": 32,
    "win": [
     90,
@@ -545,6 +550,11 @@
    "country": "Portugal",
    "scene": "lisbon",
    "blurb": "Hillside tiles, trams and the Tagus",
+   "photo": {
+    "pexels": 12956566,
+    "by": "Michał Ludwiczak",
+    "page": "alfama-old-town-district-viewed-from-miradouro-das-portas-do-sol-observation-point-in-lisbon-portugal-12956566"
+   },
    "energy": 50,
    "win": [
     75,
@@ -1083,6 +1093,11 @@
    "country": "Mexico",
    "scene": "oaxaca",
    "blurb": "Mezcal, markets and painted walls",
+   "photo": {
+    "pexels": 18019709,
+    "by": "",
+    "page": "colorful-papel-picado-over-alley-in-oaxaca-mexico-18019709"
+   },
    "energy": 62,
    "win": [
     18,
@@ -1621,6 +1636,11 @@
    "country": "Japan",
    "scene": "kyoto",
    "blurb": "Temple gardens and tea-house lanes",
+   "photo": {
+    "pexels": 7526805,
+    "by": "Satoshi Hirayama",
+    "page": "yasaka-pagoda-in-kyoto-7526805"
+   },
    "energy": 40,
    "win": [
     5,
@@ -2159,6 +2179,11 @@
    "country": "Iceland",
    "scene": "reykjavik",
    "blurb": "Hot pools, harbour light and long skies",
+   "photo": {
+    "pexels": 29877239,
+    "by": "Stephen Leonardi",
+    "page": "scenic-aerial-view-of-colorful-reykjavik-at-sunset-29877239"
+   },
    "energy": 58,
    "win": [
     55,

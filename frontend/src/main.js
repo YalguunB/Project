@@ -48,6 +48,7 @@
   'src/features/reviews/photo-form.js',
   'src/features/place/maps-google.js',
   'src/features/place/panel.js',
+  'src/features/place/photos.js',
   'src/features/reviews/actions.js',
   'src/features/engage/nudge.js',
   'src/features/account/account.js',

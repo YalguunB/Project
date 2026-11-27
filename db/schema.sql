@@ -65,6 +65,7 @@ CREATE TABLE IF NOT EXISTS destinations (
   country    TEXT    NOT NULL,
   scene      TEXT    NOT NULL,         -- which drawing the page shows (frontend/src/visuals/scenes.js)
   blurb      TEXT    NOT NULL,
+  photo      TEXT,                     -- JSON {pexels, by, page}: a free Pexels photo of the city, or null for the drawing
   energy     INTEGER NOT NULL,         -- 0-100: the energy level this place suits
   scores     TEXT    NOT NULL,         -- JSON {win, feel, sound, bag}: 0-100 affinity per game answer
   cost       TEXT    NOT NULL,         -- JSON {stay, food, trans}: [backpacker, comfortable, treat] USD per person per night/day
@@ -88,4 +89,9 @@ CREATE TABLE IF NOT EXISTS stops (      -- the stops of a day template, most imp
   cost     INTEGER NOT NULL,          -- USD per person at the "comfortable" style
   place_id TEXT    NOT NULL,          -- places.id
   PRIMARY KEY (dest, day_idx, idx)
+);
+
+CREATE TABLE IF NOT EXISTS meta (       -- small settings, e.g. catalog_hash: which version of db/seed/catalog.json the catalog was filled from
+  k TEXT PRIMARY KEY,
+  v TEXT NOT NULL
 );

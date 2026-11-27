@@ -1,5 +1,8 @@
 "use strict";
 const MN_STRINGS = {
+  "Photos: ": "Зураг: ",
+  "tap one for the original": "эх зургийг харахын тулд дарна уу",
+  "City photos from ": "Хотын зургууд: ",
   "My explorer": "Миний аялагч",
   "Change your traveler's look: skin, hair, hat, outfit and gear": "Аялагчийнхаа төрхийг өөрчлөх: арьс, үс, малгай, хувцас, хэрэгсэл",
   "Create your explorer": "Аялагчаа бүтээгээрэй",

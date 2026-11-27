@@ -16,7 +16,7 @@
 import SCHEMA from '../db/schema.sql';
 import SPOTS from './spots.json';
 import CATALOG from '../db/seed/catalog.json';
-import { catalogRows, upsertSQL, valuesOf, READ_SQL, buildCatalog } from './src/catalog.js';
+import { catalogRows, upsertSQL, valuesOf, READ_SQL, buildCatalog, MIGRATIONS, CLEAR_SQL } from './src/catalog.js';
 
 const ALLOWED = new Set(SPOTS);                      // the API key only ever asks Google about these places
 const SHARED = new Set(['feelings', 'cards', 'reviews', 'comments', 'votes']);
@@ -83,11 +83,14 @@ export default {
 let catalogReady = null;
 function ensureCatalog(env, t){
   if (!catalogReady) catalogReady = (async () => {
-    const row = await t.q('SELECT COUNT(*) AS c FROM destinations').first();
-    if (row && row.c > 0) return;
-    const rows = catalogRows(CATALOG), list = [];
+    for (const sql of MIGRATIONS) { try { await env.DB.prepare(sql).run(); } catch (e) {} }   // older databases: add newer columns
+    const hash = await sha256(JSON.stringify(CATALOG));
+    const row = await t.q("SELECT v FROM meta WHERE k = 'catalog_hash'").first();
+    if (row && row.v === hash) return;                     // already filled from this version of db/seed/catalog.json
+    const rows = catalogRows(CATALOG), list = rows.destinations.flatMap(d => CLEAR_SQL.map(sql => t.q(sql, d.id)));
     for (const [table, key] of [['places', 'places'], ['destinations', 'destinations'], ['trip_days', 'days'], ['stops', 'stops']])
       for (const r of rows[key]) list.push(t.q(upsertSQL(table), ...valuesOf(table, r)));
+    list.push(t.q("INSERT INTO meta (k, v) VALUES ('catalog_hash', ?) ON CONFLICT(k) DO UPDATE SET v = excluded.v", hash));
     await t.batch(list);
   })().catch(e => { catalogReady = null; throw e; });
   return catalogReady;

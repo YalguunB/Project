@@ -10,6 +10,7 @@
    writes the same rows as SQL (with the CREATE TABLE statements first) instead of touching the SQLite file;
    `npm run places:local` / `npm run places:remote` (top-level package.json) load that file into D1. */
 import { readFileSync, writeFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { config } from '../src/config.js';
 import { openDatabase } from '../src/db.js';
 import { catalogRepo } from '../src/repositories/catalog.js';
@@ -69,7 +70,8 @@ if (sqlAt > -1) {                                    // Cloudflare D1: write SQL
 }
 
 const db = openDatabase(config.dbFile, config.schemaFile);
-const n = catalogRepo(db).seed(catalog);
+const repo = catalogRepo(db), n = repo.seed(catalog);
+repo.markSeeded(createHash('sha256').update(readFileSync(config.catalogFile, 'utf8')).digest('hex'));
 const places = placesRepo(db); extra.forEach(r => places.save(r));
 console.log(`${n.destinations} destinations, ${n.stops} stops, ${n.places + extra.length} places -> ${config.dbFile}`);
 console.table(places.dests());

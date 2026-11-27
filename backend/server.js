@@ -4,12 +4,14 @@ import { openDatabase } from './src/db.js';
 import { createApp } from './src/app.js';
 import { catalogRepo } from './src/repositories/catalog.js';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 const db = openDatabase(config.dbFile, config.schemaFile);
 const catalog = catalogRepo(db);
-if (catalog.empty()) {                                  // a new database: fill the trip catalog from db/seed/catalog.json
-  const n = catalog.seed(JSON.parse(readFileSync(config.catalogFile, 'utf8')));
-  console.log(`  catalog: seeded ${n.destinations} destinations and ${n.stops} stops`);
+const seedText = readFileSync(config.catalogFile, 'utf8'), seedHash = createHash('sha256').update(seedText).digest('hex');
+if (catalog.empty() || catalog.seededFrom() !== seedHash) {   // a new database, or db/seed/catalog.json changed: (re)fill the trip catalog
+  const n = catalog.seed(JSON.parse(seedText)); catalog.markSeeded(seedHash);
+  console.log(`  catalog: loaded ${n.destinations} destinations and ${n.stops} stops from db/seed/catalog.json`);
 }
 createApp({ config, db }).listen(config.port, () => {
   console.log(`MoodTrip is running at http://localhost:${config.port}`);

@@ -16,7 +16,7 @@ export function catalogRows(catalog, now = Date.now()) {
   const out = { destinations: [], days: [], stops: [], places: [] }, seen = new Set();
   catalog.destinations.forEach((d, sort) => {
     out.destinations.push({
-      id: d.id, sort, name: d.name, country: d.country, scene: d.scene, blurb: d.blurb, energy: d.energy,
+      id: d.id, sort, name: d.name, country: d.country, scene: d.scene, blurb: d.blurb, photo: d.photo ? JSON.stringify(d.photo) : null, energy: d.energy,
       scores: JSON.stringify({ win: d.win, feel: d.feel, sound: d.sound, bag: d.bag }), cost: JSON.stringify(d.cost), months: JSON.stringify(d.months),
       center_lat: d.center ? d.center[0] : null, center_lng: d.center ? d.center[1] : null, zoom: d.zoom ?? null, updated: now
     });
@@ -38,7 +38,7 @@ export function catalogRows(catalog, now = Date.now()) {
 
 /* the same SQL in both databases (SQLite here, D1 on Cloudflare) */
 export const COLS = {
-  destinations: ['id', 'sort', 'name', 'country', 'scene', 'blurb', 'energy', 'scores', 'cost', 'months', 'center_lat', 'center_lng', 'zoom', 'updated'],
+  destinations: ['id', 'sort', 'name', 'country', 'scene', 'blurb', 'photo', 'energy', 'scores', 'cost', 'months', 'center_lat', 'center_lng', 'zoom', 'updated'],
   trip_days: ['dest', 'idx', 'title'],
   stops: ['dest', 'day_idx', 'idx', 'part', 'cost', 'place_id'],
   places: ['id', 'dest', 'title', 'venue', 'category', 'about', 'tip', 'time', 'lat', 'lng', 'google_id', 'feelings', 'source', 'updated']
@@ -50,6 +50,9 @@ export const upsertSQL = table => {
     + c.filter(x => !keys.includes(x)).map(x => `${x} = excluded.${x}`).join(', ');
 };
 export const valuesOf = (table, row) => COLS[table].map(c => row[c] ?? null);
+/* older databases made before a column existed get it added (the error for a column already there is ignored) */
+export const MIGRATIONS = ['ALTER TABLE destinations ADD COLUMN photo TEXT'];
+
 /* a re-import replaces each destination's day templates, so removed days or stops do not linger */
 export const CLEAR_SQL = ['DELETE FROM stops WHERE dest = ?', 'DELETE FROM trip_days WHERE dest = ?'];
 export const READ_SQL = {
@@ -76,7 +79,7 @@ export function buildCatalog({ destinations, days, stops }) {
   return {
     destinations: destinations.map(d => {
       const sc = parse(d.scores, {});
-      return { id: d.id, name: d.name, country: d.country, scene: d.scene, blurb: d.blurb, win: sc.win || [], energy: d.energy,
+      return { id: d.id, name: d.name, country: d.country, scene: d.scene, blurb: d.blurb, photo: parse(d.photo, null), win: sc.win || [], energy: d.energy,
                feel: sc.feel || [], sound: sc.sound || [], bag: sc.bag || [], cost: parse(d.cost, {}), months: parse(d.months, []),
                days: dayList.get(d.id).filter(Boolean).map(([t, s]) => [t, s.filter(Boolean)]) };
     }),
