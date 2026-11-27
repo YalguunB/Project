@@ -49,7 +49,8 @@ CREATE TABLE IF NOT EXISTS places (   -- every stop a trip can use: MoodTrip's o
   time     TEXT,                      -- usual time spent, e.g. '1–1.5 h'
   lat      REAL,
   lng      REAL,
-  google_id TEXT,                     -- Google Place ID (an identifier only; Google content is never stored)
+  google_id TEXT,
+  photo_q  TEXT,                      -- what to search Wikimedia Commons for to show photos of this stop (venue name or a topic)                     -- Google Place ID (an identifier only; Google content is never stored)
   feelings TEXT    NOT NULL DEFAULT '', -- comma-separated feelings this place suits: rested,inspired,free,close,alive,lighter,curious,proud
   source   TEXT    NOT NULL,          -- moodtrip | opentripmap
   updated  INTEGER NOT NULL

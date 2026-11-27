@@ -28,7 +28,7 @@ export function catalogRows(catalog, now = Date.now()) {
         if (seen.has(id)) return; seen.add(id);
         out.places.push({
           id, dest: d.id, title: s.title, venue: s.venue, category: s.category, about: s.about, tip: s.tip, time: s.time,
-          lat: s.lat, lng: s.lng, google_id: s.google_id, feelings: (BY_CATEGORY[s.category] || []).join(','), source: 'moodtrip', updated: now
+          lat: s.lat, lng: s.lng, google_id: s.google_id, photo_q: s.photo_q ?? null, feelings: (BY_CATEGORY[s.category] || []).join(','), source: 'moodtrip', updated: now
         });
       });
     });
@@ -41,7 +41,7 @@ export const COLS = {
   destinations: ['id', 'sort', 'name', 'country', 'scene', 'blurb', 'photo', 'energy', 'scores', 'cost', 'months', 'center_lat', 'center_lng', 'zoom', 'updated'],
   trip_days: ['dest', 'idx', 'title'],
   stops: ['dest', 'day_idx', 'idx', 'part', 'cost', 'place_id'],
-  places: ['id', 'dest', 'title', 'venue', 'category', 'about', 'tip', 'time', 'lat', 'lng', 'google_id', 'feelings', 'source', 'updated']
+  places: ['id', 'dest', 'title', 'venue', 'category', 'about', 'tip', 'time', 'lat', 'lng', 'google_id', 'photo_q', 'feelings', 'source', 'updated']
 };
 const KEYS = { destinations: ['id'], trip_days: ['dest', 'idx'], stops: ['dest', 'day_idx', 'idx'], places: ['id'] };
 export const upsertSQL = table => {
@@ -51,14 +51,14 @@ export const upsertSQL = table => {
 };
 export const valuesOf = (table, row) => COLS[table].map(c => row[c] ?? null);
 /* older databases made before a column existed get it added (the error for a column already there is ignored) */
-export const MIGRATIONS = ['ALTER TABLE destinations ADD COLUMN photo TEXT'];
+export const MIGRATIONS = ['ALTER TABLE destinations ADD COLUMN photo TEXT', 'ALTER TABLE places ADD COLUMN photo_q TEXT'];
 
 /* a re-import replaces each destination's day templates, so removed days or stops do not linger */
 export const CLEAR_SQL = ['DELETE FROM stops WHERE dest = ?', 'DELETE FROM trip_days WHERE dest = ?'];
 export const READ_SQL = {
   destinations: 'SELECT * FROM destinations ORDER BY sort, id',
   days: 'SELECT dest, idx, title FROM trip_days ORDER BY dest, idx',
-  stops: `SELECT s.dest, s.day_idx, s.idx, s.part, s.cost, p.title, p.category, p.about, p.tip, p.time, p.venue, p.google_id, p.lat, p.lng
+  stops: `SELECT s.dest, s.day_idx, s.idx, s.part, s.cost, p.title, p.category, p.about, p.tip, p.time, p.venue, p.google_id, p.lat, p.lng, p.photo_q
           FROM stops s JOIN places p ON p.id = s.place_id ORDER BY s.dest, s.day_idx, s.idx`
 };
 
@@ -72,7 +72,7 @@ export function buildCatalog({ destinations, days, stops }) {
   for (const s of stops) {
     const day = dayList.has(s.dest) && dayList.get(s.dest)[s.day_idx]; if (!day) continue;
     day[1][s.idx] = [s.part, s.title, s.cost];
-    if (s.category) place[s.dest][s.title] = [s.category, s.about || '', s.tip || '', s.time || ''];
+    if (s.category) place[s.dest][s.title] = [s.category, s.about || '', s.tip || '', s.time || '', s.photo_q || ''];
     if (s.google_id) spot[s.dest][s.title] = [s.venue || s.title, s.google_id];
     if (s.lat != null && s.lng != null) geo[s.dest].p[s.title] = [s.lat, s.lng];
   }
