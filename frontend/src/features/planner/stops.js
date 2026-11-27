@@ -3,7 +3,7 @@
 /* a stop's guide entry and review id come from its title, so a saved or edited plan can never point reviews at the wrong place */
 const pidMaps = new WeakMap();
 function pidOf(s){
-  if (!s || s.custom || !S.dest) return null;
+  if (!s || s.custom || s.ref || !S.dest) return null;
   let m = pidMaps.get(S.dest); if (!m){ m = new Map(catalog(S.dest).map(c => [c.title, c.id])); pidMaps.set(S.dest, m); }
   return m.get(s.title) || null;
 }
@@ -30,6 +30,7 @@ function adderHTML(k){
   const pool = catalog(S.dest).filter(c => !used.has(c.id));
   return `<div class="adder"><p class="label muted">Add from ${esc(S.dest.name)} ideas</p>
     <div class="adder-list">${pool.length ? pool.map(c => `<button class="pick" data-act="addstop" data-day="${k}" data-sid="${esc(c.id)}"><span>${esc(c.title)}<small>Best in the ${PART_WORD[c.part]}</small></span><b class="tnum">${c.cost ? money(scaleCost(c.cost)) : 'Free'}</b></button>`).join('') : '<p class="small muted">All the ideas are already in your plan.</p>'}</div>
+    ${extraAdderHTML(k)}
     <p class="label muted">Or add your own</p>
     <form class="custom" data-day="${k}"><input name="title" type="text" placeholder="What’s the stop?" aria-label="Stop name" maxlength="60" autocomplete="off"><input name="cost" type="number" min="0" max="9999" inputmode="numeric" placeholder="$ cost" aria-label="Cost in dollars"><button class="btn btn-primary btn-sm" type="submit">Add</button></form></div>`;
 }

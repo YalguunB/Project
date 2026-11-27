@@ -50,7 +50,8 @@ CREATE TABLE IF NOT EXISTS places (   -- every stop a trip can use: MoodTrip's o
   lat      REAL,
   lng      REAL,
   google_id TEXT,
-  photo_q  TEXT,                      -- what to search Wikimedia Commons for to show photos of this stop (venue name or a topic)                     -- Google Place ID (an identifier only; Google content is never stored)
+  photo_q  TEXT,
+  url      TEXT,                      -- where the description comes from (a Wikipedia article), for credit                      -- what to search Wikimedia Commons for to show photos of this stop (venue name or a topic)                     -- Google Place ID (an identifier only; Google content is never stored)
   feelings TEXT    NOT NULL DEFAULT '', -- comma-separated feelings this place suits: rested,inspired,free,close,alive,lighter,curious,proud
   source   TEXT    NOT NULL,          -- moodtrip | opentripmap
   updated  INTEGER NOT NULL
@@ -96,3 +97,17 @@ CREATE TABLE IF NOT EXISTS meta (       -- small settings, e.g. catalog_hash: wh
   k TEXT PRIMARY KEY,
   v TEXT NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS suggestions (  -- places travelers suggest for a city; an admin approves them into `places` (source traveler)
+  id      INTEGER PRIMARY KEY AUTOINCREMENT,
+  dest    TEXT    NOT NULL,
+  title   TEXT    NOT NULL,
+  about   TEXT    NOT NULL DEFAULT '',
+  category TEXT,
+  lat     REAL,
+  lng     REAL,
+  author  TEXT,                       -- the account name, when the traveler was signed in
+  status  TEXT    NOT NULL DEFAULT 'pending',   -- pending | approved | rejected
+  created INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS suggestions_by_status ON suggestions (status, created);

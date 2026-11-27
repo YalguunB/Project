@@ -16,6 +16,7 @@
 import SCHEMA from '../db/schema.sql';
 import SPOTS from './spots.json';
 import CATALOG from '../db/seed/catalog.json';
+import { adminService } from './src/admin.js';
 import { catalogRows, upsertSQL, valuesOf, READ_SQL, buildCatalog, MIGRATIONS, CLEAR_SQL } from './src/catalog.js';
 
 const ALLOWED = new Set(SPOTS);                      // the API key only ever asks Google about these places
@@ -62,6 +63,7 @@ export default {
     if (!path.startsWith('/api/')) return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status:404 });
     const t = timer(env);
     try {
+      if (path === '/api/suggest' || path.startsWith('/api/admin/')) return timed(await adminApi(request, env, url, t), t);
       if (path === '/api/catalog') return timed(await catalogGet(request, env, t), t);
       if (path === '/api/places') return timed(await placesList(env, url, t), t);
       if (path === '/api/place') return timed(await place(request, env, url, t), t);
@@ -98,11 +100,46 @@ function ensureCatalog(env, t){
 async function catalogGet(request, env, t){
   if (!env.DB) return json({ error:'no_database' }, 503);
   await ensureSchema(env); await ensureCatalog(env, t);
-  const [d, days, stops] = await t.batch([t.q(READ_SQL.destinations), t.q(READ_SQL.days), t.q(READ_SQL.stops)]);
-  const body = JSON.stringify(buildCatalog({ destinations:d.results, days:days.results, stops:stops.results }));
+  const [d, days, stops, extra] = await t.batch([t.q(READ_SQL.destinations), t.q(READ_SQL.days), t.q(READ_SQL.stops), t.q(READ_SQL.extra)]);
+  const body = JSON.stringify(buildCatalog({ destinations:d.results, days:days.results, stops:stops.results, extra:extra.results }));
   const tag = '"' + (await sha256(body)).slice(0, 27) + '"';
   if (request.headers.get('if-none-match') === tag) return new Response(null, { status:304, headers:{ etag:tag, 'cache-control':'no-cache' } });
   return new Response(body, { headers:{ 'content-type':'application/json; charset=utf-8', 'cache-control':'no-cache', etag:tag, 'x-content-type-options':'nosniff' } });
+}
+
+/* ---------------------------------------------------------------- admin page and suggestions (D1) ---------------------------------------------------------------- */
+/* Same endpoints as backend/src/routes/admin.js, on the shared service backend/src/admin.js. */
+const SEED_IDS = new Set(CATALOG.destinations.map(d => d.id));
+async function adminApi(request, env, url, t){
+  if (!env.DB) return json({ error:'no_database' }, 503);
+  await ensureSchema(env); await ensureCatalog(env, t);
+  const svc = adminService({ seedIds:SEED_IDS, dbx:{
+    all: async (sql, args = []) => (await t.q(sql, ...args).all()).results,
+    batch: async ops => { await t.batch(ops.map(([sql, args]) => t.q(sql, ...args))); }
+  } });
+  const send = r => r.status === 204 ? new Response(null, { status:204 }) : json(r.body, r.status);
+  const body = async () => { try { return JSON.parse(await request.text()); } catch (e) { return null; } };
+  const path = url.pathname, m = request.method;
+  if (path === '/api/suggest'){
+    if (m !== 'POST') return json({ error:'method_not_allowed' }, 405);
+    if (await tooMany(t, request, 'suggest', 10)) return json({ error:'rate_limited' }, 429, { 'retry-after':'60' });
+    const s = await session(t, request);
+    return send(await svc.suggest(await body(), s && s.name));
+  }
+  if (!env.ADMIN_TOKEN || env.ADMIN_TOKEN.length < 16) return json({ error:'no_admin_token' }, 503);
+  if (!isAdmin(request, env)){
+    if (await tooMany(t, request, 'admin', 10)) return json({ error:'rate_limited' }, 429);
+    return json({ error:'not_admin' }, 401);
+  }
+  const [, , , what, id] = path.split('/');                     // /api/admin/<what>/<id>
+  if (what === 'check' && m === 'GET') return json({ ok:true });
+  if (what === 'places' && m === 'POST' && !id) return send(await svc.importPlaces(await body()));
+  if (what === 'places' && m === 'DELETE' && id) return send(await svc.removePlace(decodeURIComponent(id)));
+  if (what === 'destinations' && m === 'PUT' && !id) return send(await svc.saveDestination(await body()));
+  if (what === 'destinations' && m === 'DELETE' && id) return send(await svc.deleteDestination(id));
+  if (what === 'suggestions' && m === 'GET' && !id) return send(await svc.suggestions());
+  if (what === 'suggestions' && m === 'POST' && id) return send(await svc.decide(id, await body()));
+  return json({ error:'not_found' }, 404);
 }
 
 /* ---------------------------------------------------------------- places (D1) ---------------------------------------------------------------- */

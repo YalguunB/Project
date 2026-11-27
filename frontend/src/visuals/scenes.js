@@ -85,7 +85,7 @@ const SCENES = {
     <path d="M152 196v-58l-6-6v-8l6-10 6 10v8l-6 6z" fill="#F5F7F9"/><path d="M146 150h12M146 168h12" stroke="#BFC9D0" stroke-width="2"/>${rect(138,186,28,10,'#F5F7F9')}
     ${[[10,'#BC6A66'],[42,'#5688A2'],[76,'#C9AC69'],[200,'#BC6A66'],[236,'#448D85'],[266,'#5688A2']].map(([x,c])=>`<path d="M${x} 196v-12l12-8 12 8v12z" fill="${c}"/>`).join('')}`)
 };
-const scene = name => SCENES[name]('s' + (++_uid));
+const scene = name => (SCENES[name] || SCENES.lisbon)('s' + (++_uid));   // cities made on the admin page (scene 'city') borrow a city scene
 
 /* Background horizon silhouettes (fill follows --accent) */
 const HORIZON = {

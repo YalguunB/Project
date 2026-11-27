@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>MoodTrip admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=DM+Sans:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="src/styles/tokens-primitive.css">
+<link rel="stylesheet" href="src/styles/tokens-brand.css">
+<link rel="stylesheet" href="src/styles/tokens-semantic.css">
+<style>
+  /* the admin page: plain and dense, in the site's neutral colors */
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--text); font: 400 15px/1.5 var(--font-body); }
+  a { color: inherit; }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 24px 20px 80px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  h1 { font: 700 30px/1.1 var(--font-display); letter-spacing: -.03em; margin: 0; }
+  h2 { font: 700 22px/1.2 var(--font-display); letter-spacing: -.02em; margin: 0 0 6px; }
+  h3 { font: 700 17px/1.3 var(--font-display); margin: 0; }
+  .muted { color: var(--muted); }
+  .small { font-size: 13px; }
+  .card { background: var(--surface); border: var(--border); border-radius: 18px; padding: 20px; margin-bottom: 16px; }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+  .grow { flex: 1; min-width: 200px; }
+  button, .btn { font: 600 14px/1 var(--font-body); padding: 11px 18px; border-radius: 999px; border: var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+  button.primary { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+  button.danger { color: #a3261e; }
+  button.sm { padding: 7px 12px; font-size: 13px; }
+  button:disabled { opacity: .5; cursor: default; }
+  input, select, textarea { font: 400 15px/1.3 var(--font-body); padding: 9px 11px; border-radius: 10px; border: var(--border); background: var(--page); color: var(--text); }
+  textarea { width: 100%; }
+  label.f { display: flex; flex-direction: column; gap: 4px; font: 600 13px/1.2 var(--font-body); }
+  .tabs { display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--text-a10); margin-bottom: 18px; width: fit-content; }
+  .tabs button { border: 0; background: transparent; color: var(--muted); }
+  .tabs button[aria-selected="true"] { background: var(--surface); color: var(--text); }
+  .list { display: flex; flex-direction: column; gap: 6px; margin: 12px 0; }
+  .item { display: grid; grid-template-columns: auto 1fr auto auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 12px; border: var(--border); background: var(--page); }
+  .item p { margin: 2px 0 0; }
+  .tag { font: 600 11px/1 var(--font-body); padding: 5px 8px; border-radius: 999px; background: var(--text-a10); white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+  .grid label.f input { width: 100%; }
+  .slider { display: grid; grid-template-columns: 110px 1fr 36px; gap: 8px; align-items: center; font-size: 13px; }
+  .day { border: var(--border); border-radius: 14px; padding: 12px; margin-bottom: 10px; background: var(--page); }
+  .stop { display: grid; grid-template-columns: 1fr 120px 110px 80px auto; gap: 6px; margin-top: 6px; }
+  .stop input, .stop select { width: 100%; }
+  .photo { width: 100%; max-width: 420px; aspect-ratio: 16/10; object-fit: cover; border-radius: 14px; background: var(--text-a10); display: block; }
+  #msg { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); background: var(--text); color: var(--page); padding: 12px 18px; border-radius: 12px; font-weight: 600; display: none; max-width: 90vw; }
+  .err { color: #a3261e; }
+  @media (max-width: 700px) { .stop { grid-template-columns: 1fr 1fr; } .item { grid-template-columns: auto 1fr; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div><h1>MoodTrip admin</h1><p class="muted small" style="margin:4px 0 0">Add places and cities from open data, and review travelers' suggestions.</p></div>
+    <a class="btn" href="/">Back to the site</a>
+  </header>
+  <section class="card" id="login">
+    <h2>Admin password</h2>
+    <p class="muted small">The <code>ADMIN_TOKEN</code> from <code>backend/.env</code> (or the Cloudflare secret). It is kept in this tab only.</p>
+    <form class="row" id="loginForm"><input class="grow" type="password" id="token" autocomplete="current-password" placeholder="ADMIN_TOKEN" required><button class="primary">Sign in</button></form>
+    <p class="err small" id="loginErr" hidden></p>
+  </section>
+  <main id="app" hidden>
+    <div class="tabs" role="tablist">
+      <button role="tab" data-tab="cities" aria-selected="true">Cities and places</button>
+      <button role="tab" data-tab="newcity" aria-selected="false">New city</button>
+      <button role="tab" data-tab="suggestions" aria-selected="false">Suggestions <span id="sugCount"></span></button>
+    </div>
+    <section id="tab-cities"></section>
+    <section id="tab-newcity" hidden></section>
+    <section id="tab-suggestions" hidden></section>
+  </main>
+</div>
+<div id="msg" role="status" aria-live="polite"></div>
+<script src="src/admin/admin.js"></script>
+</body>
+</html>

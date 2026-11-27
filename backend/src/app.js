@@ -13,12 +13,15 @@ import { placesRepo } from './repositories/places.js';
 import { placesDbRoutes } from './routes/places-db.js';
 import { catalogRepo } from './repositories/catalog.js';
 import { catalogRoutes } from './routes/catalog.js';
+import { adminService } from './admin.js';
+import { adminRoutes, sqliteAdapter } from './routes/admin.js';
+import { readFileSync } from 'node:fs';
 
 const HEADERS = {
   'X-Content-Type-Options': 'nosniff',
   'Referrer-Policy': 'strict-origin-when-cross-origin',
   'Permissions-Policy': 'camera=(), microphone=(), geolocation=(), payment=(), usb=()',
-  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://images.pexels.com https://upload.wikimedia.org https://thumb.wikimedia.org https://tiles.openfreemap.org; connect-src 'self' https://commons.wikimedia.org https://tiles.openfreemap.org; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+  'Content-Security-Policy': "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https://*.googleusercontent.com https://images.pexels.com https://upload.wikimedia.org https://thumb.wikimedia.org https://tiles.openfreemap.org; connect-src 'self' https://commons.wikimedia.org https://en.wikipedia.org https://en.wikivoyage.org https://tiles.openfreemap.org; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 };
 
 export function createApp({ config, db }) {
@@ -39,6 +42,8 @@ export function createApp({ config, db }) {
   api.use('/db', documentsRoutes(docs));
   api.use('/sync', syncRoutes(docs));
   api.use('/auth', accountsRoutes(auth));
+  const seedIds = new Set(JSON.parse(readFileSync(config.catalogFile, 'utf8')).destinations.map(d => d.id));
+  api.use('/', adminRoutes({ svc: adminService({ dbx: sqliteAdapter(db), seedIds }), access, adminToken: config.adminToken }));
   api.use('/', catalogRoutes(catalog));
   api.use('/', placesDbRoutes(placesRepo(db)));
   api.use('/', placesRoutes(places));

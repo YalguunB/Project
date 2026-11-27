@@ -56,6 +56,7 @@
   'src/features/planner/views.js',
   'src/features/planner/route-map.js',
   'src/features/planner/stops.js',
+  'src/features/planner/extra.js',
   'src/features/budget/budget.js',
   'src/features/feel/game.js',
   'src/features/feel/battery.js',

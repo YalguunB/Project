@@ -4900,3 +4900,37 @@ html.creating body {
     color: inherit;
   }
 }
+
+/* sharing a traveler's own stop, and the suggestion form */
+.pl-share {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-radius: var(--radius-medium);
+  background: var(--text-a10);
+}
+.sug-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  & label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font: 600 14px/1.3 var(--font-body);
+  }
+  & input, & textarea, & select {
+    padding: 10px var(--space-3);
+    border-radius: var(--radius-small);
+    border: var(--border);
+    background: var(--page);
+    color: var(--text);
+    font: 400 15px/1.4 var(--font-body);
+  }
+  & .err {
+    color: var(--brand-warn, #b3261e);
+    font-size: 14px;
+  }
+}

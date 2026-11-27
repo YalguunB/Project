@@ -17,7 +17,7 @@ export function catalogRepo(db) {
     markSeeded: hash => { q.setMeta.run('catalog_hash', hash); },
     /* the Google Place IDs the site uses: the only places the API key may ask Google about */
     allowsPlace: id => !!q.gid.get(id),
-    read: () => buildCatalog({ destinations: q.read.destinations.all(), days: q.read.days.all(), stops: q.read.stops.all() }),
+    read: () => buildCatalog({ destinations: q.read.destinations.all(), days: q.read.days.all(), stops: q.read.stops.all(), extra: q.read.extra.all() }),
     /* the seed file -> the tables, in one transaction */
     seed(catalog) {
       const rows = catalogRows(catalog);

@@ -28,7 +28,7 @@ export function catalogRows(catalog, now = Date.now()) {
         if (seen.has(id)) return; seen.add(id);
         out.places.push({
           id, dest: d.id, title: s.title, venue: s.venue, category: s.category, about: s.about, tip: s.tip, time: s.time,
-          lat: s.lat, lng: s.lng, google_id: s.google_id, photo_q: s.photo_q ?? null, feelings: (BY_CATEGORY[s.category] || []).join(','), source: 'moodtrip', updated: now
+          lat: s.lat, lng: s.lng, google_id: s.google_id, photo_q: s.photo_q ?? null, url: s.url ?? null, feelings: (BY_CATEGORY[s.category] || []).join(','), source: 'moodtrip', updated: now
         });
       });
     });
@@ -41,7 +41,7 @@ export const COLS = {
   destinations: ['id', 'sort', 'name', 'country', 'scene', 'blurb', 'photo', 'energy', 'scores', 'cost', 'months', 'center_lat', 'center_lng', 'zoom', 'updated'],
   trip_days: ['dest', 'idx', 'title'],
   stops: ['dest', 'day_idx', 'idx', 'part', 'cost', 'place_id'],
-  places: ['id', 'dest', 'title', 'venue', 'category', 'about', 'tip', 'time', 'lat', 'lng', 'google_id', 'photo_q', 'feelings', 'source', 'updated']
+  places: ['id', 'dest', 'title', 'venue', 'category', 'about', 'tip', 'time', 'lat', 'lng', 'google_id', 'photo_q', 'url', 'feelings', 'source', 'updated']
 };
 const KEYS = { destinations: ['id'], trip_days: ['dest', 'idx'], stops: ['dest', 'day_idx', 'idx'], places: ['id'] };
 export const upsertSQL = table => {
@@ -51,7 +51,7 @@ export const upsertSQL = table => {
 };
 export const valuesOf = (table, row) => COLS[table].map(c => row[c] ?? null);
 /* older databases made before a column existed get it added (the error for a column already there is ignored) */
-export const MIGRATIONS = ['ALTER TABLE destinations ADD COLUMN photo TEXT', 'ALTER TABLE places ADD COLUMN photo_q TEXT'];
+export const MIGRATIONS = ['ALTER TABLE destinations ADD COLUMN photo TEXT', 'ALTER TABLE places ADD COLUMN photo_q TEXT', 'ALTER TABLE places ADD COLUMN url TEXT'];
 
 /* a re-import replaces each destination's day templates, so removed days or stops do not linger */
 export const CLEAR_SQL = ['DELETE FROM stops WHERE dest = ?', 'DELETE FROM trip_days WHERE dest = ?'];
@@ -59,11 +59,14 @@ export const READ_SQL = {
   destinations: 'SELECT * FROM destinations ORDER BY sort, id',
   days: 'SELECT dest, idx, title FROM trip_days ORDER BY dest, idx',
   stops: `SELECT s.dest, s.day_idx, s.idx, s.part, s.cost, p.title, p.category, p.about, p.tip, p.time, p.venue, p.google_id, p.lat, p.lng, p.photo_q
-          FROM stops s JOIN places p ON p.id = s.place_id ORDER BY s.dest, s.day_idx, s.idx`
+          FROM stops s JOIN places p ON p.id = s.place_id ORDER BY s.dest, s.day_idx, s.idx`,
+  /* places beyond the hand-written plans: imported from Wikipedia (or OpenTripMap) and approved traveler suggestions */
+  extra: `SELECT id, dest, title, category, about, lat, lng, feelings, source, url, photo_q FROM places
+          WHERE source <> 'moodtrip' ORDER BY dest, title LIMIT 4000`
 };
 
 /* table rows -> the shape the page uses: DEST (as in core/model.js), PLACE, SPOT and GEO (as the old data/places files) */
-export function buildCatalog({ destinations, days, stops }) {
+export function buildCatalog({ destinations, days, stops, extra = [] }) {
   const parse = (s, d) => { try { return JSON.parse(s); } catch (e) { return d; } };
   const dayList = new Map(destinations.map(d => [d.id, []]));
   const place = {}, spot = {}, geo = {};
@@ -78,11 +81,15 @@ export function buildCatalog({ destinations, days, stops }) {
   }
   return {
     destinations: destinations.map(d => {
-      const sc = parse(d.scores, {});
+      const sc = parse(d.scores, {});   // (destinations made on the admin page use the same shape)
       return { id: d.id, name: d.name, country: d.country, scene: d.scene, blurb: d.blurb, photo: parse(d.photo, null), win: sc.win || [], energy: d.energy,
                feel: sc.feel || [], sound: sc.sound || [], bag: sc.bag || [], cost: parse(d.cost, {}), months: parse(d.months, []),
                days: dayList.get(d.id).filter(Boolean).map(([t, s]) => [t, s.filter(Boolean)]) };
     }),
-    place, spot, geo
+    place, spot, geo,
+    /* extra[destId] = [{ id, title, category, about, lat, lng, feelings, source, url, q }] */
+    extra: extra.reduce((o, p) => { if (o[p.dest]){ o[p.dest].push({ id: p.id, title: p.title, category: p.category || 'Culture', about: p.about || '',
+      lat: p.lat, lng: p.lng, feelings: p.feelings ? p.feelings.split(',') : [], source: p.source, url: p.url || '', q: p.photo_q || '' }); } return o; },
+      Object.fromEntries(destinations.map(d => [d.id, []])))
   };
 }

@@ -10,7 +10,7 @@ function cleanTrip(v){
     stops:(Array.isArray(day && day.stops) ? day.stops : []).slice(0, 12).map(s => ({
       id:str(s && s.id, 24) || 'c:' + Math.random().toString(36).slice(2, 8),
       part:PARTS.includes(s && s.part) ? s.part : null, title:str(s && s.title, 60),
-      cost:clamp(Math.round(+(s && s.cost) || 0), 0, 9999), ...(s && s.custom ? { custom:true } : {})
+      cost:clamp(Math.round(+(s && s.cost) || 0), 0, 9999), ...(s && s.custom ? { custom:true } : {}), ...(s && /^(wp|otm|tr):[\w.-]{1,40}$/.test(s.ref || '') ? { ref:s.ref } : {})
     })).filter(s => s.title)
   }));
   if (!days.length) return null;
