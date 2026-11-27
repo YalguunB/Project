@@ -47,7 +47,7 @@ const STYLE = [
   { id:'treat', name:'Treat myself', desc:'Design hotels, tasting menus, private guides', mult:1.9 }
 ];
 
-/* ----- Five made-up destinations. Prices and best months are illustrative. -----
+/* ----- Five made-up destinations, from the database (tables destinations, trip_days, stops). Prices and best months are illustrative. -----
    win:   affinity 0-100 for [sea, mountain, city, forest, lake, desert, snow, fields]
    feel:  affinity for [rested, inspired, free, close, alive, lighter, curious, proud]
    sound: affinity for [lofi, brass, rain, synth]
@@ -56,78 +56,7 @@ const STYLE = [
    months: fit by month, Jan..Dec, 0-100 (>=75 best, >=45 good)
    days:  8 day-templates (arrival, 6 middle days, departure). Stops listed by priority:
           [part of day (a morning, m midday, p afternoon, e evening), title, comfortable cost]. */
-const DEST = [
-  { id:'hoian', name:'Hoi An', country:'Vietnam', scene:'hoian', blurb:'Lantern-lit river town',
-    win:[90,10,40,55,60,10,0,80], energy:32, feel:[95,60,70,70,35,80,60,30], sound:[90,40,80,30], bag:[80,95,90,70,30,50,80,35],
-    cost:{ stay:[28,105,240], food:[14,45,95], trans:[4,9,22] },
-    months:[60,88,95,90,66,25,22,22,20,18,20,55],
-    days:[
-      ['Arrive & unwind',[['m','Riverside check-in & walk',0],['e','Lantern-lit Old Town stroll',8],['p','Iced coffee in a courtyard café',4],['a','Airport pickup & scenic drive from Da Nang',12]]],
-      ['Slow start',[['a','Sunrise tai chi, An Bang Beach',0],['p','Market visit & cooking class',38],['m','Banh mi at the central market',3],['e','Candle release on the river',6]]],
-      ['Green & quiet',[['a','Bicycle through rice paddies',15],['p','Tailor fitting over tea',25],['m','Water-coconut grove lunch',9],['e','Quiet dinner in a garden house',16]]],
-      ['Beach day',[['a','Lazy morning on the sand',0],['m','Cao lau lunch crawl',14],['p','Sunbed & fresh coconut',7],['e','Seafood by the shore',22]]],
-      ['On the water',[['a','Basket-boat paddle',22],['e','Rooftop sunset drinks',18],['m','Coconut-forest lunch',10],['p','Lantern-making workshop',16]]],
-      ['Hands-on',[['a','Pottery village workshop',20],['p','Spa afternoon',35],['m','Street-food walking tour',24],['e','Night-market browse',6]]],
-      ['Open day',[['a','Rice-paper & noodle-making visit',18],['p','Thu Bon river ferry',4],['m','Vegetarian lunch in a quiet lane',9],['e','Live folk music night',12]]],
-      ['Last light',[['a','Final coffee by the river',6],['p','Airport transfer',12],['a','Last stroll through the Old Town',0],['a','Souvenir silk & lanterns',22]]]
-    ] },
-  { id:'lisbon', name:'Lisbon', country:'Portugal', scene:'lisbon', blurb:'Hillside tiles, trams and the Tagus',
-    win:[75,15,80,25,30,25,5,55], energy:50, feel:[70,75,75,85,60,70,75,45], sound:[65,60,45,55], bag:[60,80,60,85,40,70,70,60],
-    cost:{ stay:[38,130,290], food:[20,55,110], trans:[5,11,25] },
-    months:[25,32,70,72,88,90,70,62,92,85,45,28],
-    days:[
-      ['Arrive & unwind',[['m','Tram 28 ride to your Alfama stay',3],['e','Fado dinner in a tiny tavern',42],['p','Miradouro viewpoint at golden hour',0],['a','Airport metro & coffee in Chiado',5]]],
-      ['Slow start',[['a','Pastel de nata at a corner bakery',3],['p','Wander Alfama’s back lanes',0],['m','Time Out Market lunch',18],['e','Rooftop sunset in Bairro Alto',16]]],
-      ['River day',[['a','Belém Tower & the river path',10],['p','Pastéis de Belém & MAAT',14],['m','LX Factory lunch & bookshop',15],['e','Sunset sail on the Tagus',30]]],
-      ['Sintra',[['a','Train to Sintra',6],['p','Quinta da Regaleira wells',12],['m','Pena Palace gardens',16],['e','Cascais seafood dinner',35]]],
-      ['Seaside',[['a','Train to Cascais & coastal walk',5],['p','Sunbathe at Carcavelos',0],['m','Beach lunch at Guincho',20],['e','Sunset at Cabo da Roca',8]]],
-      ['Slow Lisbon',[['a','Azulejo tile museum',8],['p','Secondhand shops in Príncipe Real',0],['m','Petiscos lunch in Graça',22],['e','Ginjinha & live jazz',20]]],
-      ['Open day',[['a','Sleep in & a long breakfast',12],['p','Gulbenkian garden afternoon',10],['m','Sardine lunch in Alcântara',18],['e','Farewell dinner at a family kitchen',38]]],
-      ['Last light',[['a','Final bica at a standing bar',2],['p','Airport transfer',15],['a','Last walk along the Tagus',0],['a','Tins & tiles to take home',20]]]
-    ] },
-  { id:'oaxaca', name:'Oaxaca', country:'Mexico', scene:'oaxaca', blurb:'Mezcal, markets and painted walls',
-    win:[18,55,75,45,20,70,5,60], energy:62, feel:[50,88,72,68,88,62,92,58], sound:[38,95,42,48], bag:[58,28,52,85,50,58,92,75],
-    cost:{ stay:[24,80,210], food:[13,38,85], trans:[4,8,20] },
-    months:[80,85,82,70,45,30,40,40,40,60,90,85],
-    days:[
-      ['Arrive & unwind',[['m','Zócalo stroll & fresh nieve',4],['e','Mezcal tasting in a courtyard bar',22],['p','Nap in a shady patio',0],['a','Colectivo from the airport',6]]],
-      ['Market morning',[['a','Mercado 20 de Noviembre breakfast',7],['p','Tlayuda & hot-chocolate lesson',32],['m','Walk Calle Alcalá to Santo Domingo',0],['e','Live music in the plaza',0]]],
-      ['Ancient ruins',[['a','Monte Albán at opening time',9],['e','Rooftop dinner with city lights',26],['m','Lunch in Xoxocotlán',10],['p','Barro negro pottery village',14]]],
-      ['Hands-on',[['a','Zapotec weaving in Teotitlán',28],['p','Mole class with a local cook',45],['m','Hierve el Agua viewpoint',12],['e','Taco crawl on the avenue',12]]],
-      ['Slow day',[['a','Late coffee & a book in the patio',6],['e','Sunset at Cerro del Fortín',0],['p','Botanical garden guided walk',9],['m','Quesillo & memelas lunch',8]]],
-      ['Out of town',[['a','Mezcal distillery in Matatlán',24],['p','Artisan workshops in Arrazola',15],['m','Lunch under the giant Tule tree',10],['e','Casual dinner with a view',20]]],
-      ['Open day',[['a','Sunrise yoga in the botanical garden',10],['e','Farewell dinner of seven moles',34],['p','Textile shopping with no plan',0],['m','Street-corn & fruit-water lunch',6]]],
-      ['Last light',[['a','Final cup of Oaxacan chocolate',4],['p','Airport colectivo',8],['a','Last Zócalo loop',0],['a','Mezcal & chocolate gifts',25]]]
-    ] },
-  { id:'kyoto', name:'Kyoto', country:'Japan', scene:'kyoto', blurb:'Temple gardens and tea-house lanes',
-    win:[5,40,60,90,65,5,35,55], energy:40, feel:[80,90,50,60,40,75,85,70], sound:[75,25,90,35], bag:[85,10,80,90,60,40,95,15],
-    cost:{ stay:[34,150,340], food:[22,60,130], trans:[7,14,30] },
-    months:[40,45,70,95,78,35,30,25,50,80,96,45],
-    days:[
-      ['Arrive & unwind',[['m','Check in to a machiya near Gion',0],['e','Pontocho alley dinner',32],['p','Walk the edge of the Philosopher’s Path',0],['a','Haruka express from Kansai Airport',22]]],
-      ['Slow start',[['a','Early Fushimi Inari gates',0],['p','Tea ceremony in Gion',28],['m','Kyoto-style udon lunch',9],['e','Evening stroll down Hanamikoji',0]]],
-      ['Green & quiet',[['a','Arashiyama bamboo grove at dawn',0],['e','Riverside izakaya',28],['p','Tenryu-ji garden & moss walk',7],['m','Tofu lunch by the river',18]]],
-      ['Temple day',[['a','Kinkaku-ji in morning light',4],['p','Nishiki Market tasting',20],['m','Ryoan-ji rock garden',5],['e','Quiet kaiseki-style dinner',55]]],
-      ['Hands-on',[['a','Matcha-making workshop',30],['p','Indigo dyeing class',45],['m','Obanzai lunch',16],['e','Sento public bath',5]]],
-      ['Nara day trip',[['a','Train to Nara',6],['e','Ramen back at Kyoto Station',10],['m','Deer park & Todai-ji',7],['p','Kasuga Taisha lantern path',0]]],
-      ['Open day',[['a','Slow breakfast at a kissaten',8],['e','Sunset on the Kamo river bank',0],['p','Bookshops & ceramic studios',0],['m','Soba lunch',12]]],
-      ['Last light',[['a','Final matcha at a tea house',6],['p','Airport transfer',22],['a','Last look at the river',0],['a','Tea & sweets to bring home',25]]]
-    ] },
-  { id:'reykjavik', name:'Reykjavik', country:'Iceland', scene:'reykjavik', blurb:'Hot pools, harbour light and long skies',
-    win:[55,95,35,60,70,15,98,30], energy:58, feel:[60,80,85,50,75,75,70,85], sound:[55,35,60,85], bag:[60,40,55,90,95,60,45,30],
-    cost:{ stay:[60,190,380], food:[32,75,140], trans:[8,16,40] },
-    months:[40,45,50,55,70,92,95,90,65,45,30,42],
-    days:[
-      ['Arrive & unwind',[['m','Flybus & check in downtown',30],['e','Hot dog at Bæjarins Beztu',5],['p','Harbour walk',0],['a','Coffee on Laugavegur',6]]],
-      ['Slow start',[['a','Laugardalslaug hot pools',8],['e','Hallgrímskirkja tower view',10],['p','Sun Voyager sculpture walk',0],['m','Fish-soup lunch at the harbour',22]]],
-      ['Golden Circle',[['a','Þingvellir & Geysir day tour',85],['e','Dinner at a farm restaurant',48],['m','Gullfoss waterfall',0],['p','Secret Lagoon soak',32]]],
-      ['Blue & black',[['a','Blue Lagoon soak',75],['e','Seafood supper in the old harbour',46],['p','Reykjanes lava-field drive',20],['m','Lagoon-side lunch',28]]],
-      ['Whales & waves',[['a','Whale-watching from the Old Harbour',80],['e','Craft-beer flight',20],['m','Sea-view lunch',24],['p','Viðey Island ferry & walk',12]]],
-      ['Slow city',[['a','Late breakfast & a book',14],['e','Sunset geothermal soak',32],['p','National Museum',15],['m','Bakery snack',8]]],
-      ['Open day',[['a','Sunrise coast walk',0],['e','Aurora chase, season permitting',70],['p','Perlan observation deck',27],['m','Bakery lunch',12]]],
-      ['Last light',[['a','Final skyr breakfast',9],['p','Airport Flybus',30],['a','Last harbour stroll',0],['a','Wool shop, one last browse',35]]]
-    ] }
-];
+const DEST = MT_CATALOG.destinations;            // from the database: GET /api/catalog (loaded by main.js before this file)
 
 /* ----- Crowd reports (filled by the backend; empty until travelers share) ----- */
 const CROWD = {};

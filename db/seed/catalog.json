@@ -1,0 +1,2695 @@
+{
+ "note": "MoodTrip catalog: the seed for the database (tables destinations, stops, places). Edit here, then run npm run catalog:import (or let the server seed an empty database).",
+ "destinations": [
+  {
+   "id": "hoian",
+   "name": "Hoi An",
+   "country": "Vietnam",
+   "scene": "hoian",
+   "blurb": "Lantern-lit river town",
+   "energy": 32,
+   "win": [
+    90,
+    10,
+    40,
+    55,
+    60,
+    10,
+    0,
+    80
+   ],
+   "feel": [
+    95,
+    60,
+    70,
+    70,
+    35,
+    80,
+    60,
+    30
+   ],
+   "sound": [
+    90,
+    40,
+    80,
+    30
+   ],
+   "bag": [
+    80,
+    95,
+    90,
+    70,
+    30,
+    50,
+    80,
+    35
+   ],
+   "cost": {
+    "stay": [
+     28,
+     105,
+     240
+    ],
+    "food": [
+     14,
+     45,
+     95
+    ],
+    "trans": [
+     4,
+     9,
+     22
+    ]
+   },
+   "months": [
+    60,
+    88,
+    95,
+    90,
+    66,
+    25,
+    22,
+    22,
+    20,
+    18,
+    20,
+    55
+   ],
+   "center": [
+    15.8775,
+    108.328
+   ],
+   "zoom": 13.5,
+   "days": [
+    {
+     "title": "Arrive & unwind",
+     "stops": [
+      {
+       "part": "m",
+       "title": "Riverside check-in & walk",
+       "cost": 0,
+       "category": "Relax",
+       "about": "Drop your bags, then follow the Thu Bon riverfront on foot. It is flat, shaded in places, and the easiest way to let the journey fall away before anything is planned.",
+       "tip": "Keep the first walk short. The Old Town is better once the heat drops.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 15.8768,
+       "lng": 108.3285
+      },
+      {
+       "part": "e",
+       "title": "Lantern-lit Old Town stroll",
+       "cost": 8,
+       "category": "Culture",
+       "about": "After dark the yellow-walled lanes fill with silk lanterns that reflect in the river. Wander slowly past old merchant houses and stop wherever the light looks best.",
+       "tip": "The streets are free to wander. Going inside the old houses and temples usually needs a combined ticket.",
+       "time": "1–2 h",
+       "venue": "Japanese Covered Bridge (Chùa Cầu)",
+       "google_id": "ChIJWewCLXwOQjERRkh9adZkWHY",
+       "lat": 15.8773,
+       "lng": 108.3264
+      },
+      {
+       "part": "p",
+       "title": "Iced coffee in a courtyard café",
+       "cost": 4,
+       "category": "Food",
+       "about": "Hoi An coffee is strong, sweet and served over ice. Cà phê muối, topped with salted cream, is the local twist. Find a courtyard table and sit out the afternoon heat.",
+       "tip": "Ask for less sugar (ít đường) if you do not like it sweet.",
+       "time": "45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "a",
+       "title": "Airport pickup & scenic drive from Da Nang",
+       "cost": 12,
+       "category": "Transit",
+       "about": "Da Nang airport is roughly 40 minutes from Hoi An by road. A pre-booked pickup avoids haggling after a long flight and gives you a first look at the coast and countryside.",
+       "tip": "Book the transfer in advance and confirm the pickup point in the arrivals hall.",
+       "time": "40–50 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Slow start",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Sunrise tai chi, An Bang Beach",
+       "cost": 0,
+       "category": "Relax",
+       "about": "Early mornings on An Bang are quiet: fishing boats, soft light and locals stretching on the sand. Join a gentle tai chi session or simply watch the day arrive.",
+       "tip": "Arrive a little before sunrise. The sand is cooler and the beach is nearly empty.",
+       "time": "1–1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 15.9147,
+       "lng": 108.3405
+      },
+      {
+       "part": "p",
+       "title": "Market visit & cooking class",
+       "cost": 38,
+       "category": "Hands-on",
+       "about": "Shop for herbs and vegetables with a local cook, then learn the dishes Hoi An is known for, such as cao lầu, fresh spring rolls and bánh xèo, and eat what you make.",
+       "tip": "Choose a morning class. The market is livelier and the kitchen cooler.",
+       "time": "3–4 h",
+       "venue": "Red Bridge Cooking School",
+       "google_id": "ChIJtcXcC7UNQjER3x9vm_Q33RE",
+       "lat": 15.8769,
+       "lng": 108.3311
+      },
+      {
+       "part": "m",
+       "title": "Banh mi at the central market",
+       "cost": 3,
+       "category": "Food",
+       "about": "A crisp baguette stuffed with pork, pâté, herbs and chilli sauce is one of the town’s best-loved snacks. It is cheap and ready in a minute.",
+       "tip": "Pick a stall with a queue of locals, and add chilli a little at a time.",
+       "time": "30 min",
+       "venue": "Bánh Mì Phượng",
+       "google_id": "ChIJdbnbh9UNQjER12kILnndFNI",
+       "lat": 15.8771,
+       "lng": 108.3306
+      },
+      {
+       "part": "e",
+       "title": "Candle release on the river",
+       "cost": 6,
+       "category": "Culture",
+       "about": "At dusk, small paper lanterns with candles are set afloat on the Thu Bon for good luck. Boat owners row you out for a few minutes on the water.",
+       "tip": "Agree the price for the boat and lanterns before you step in.",
+       "time": "30–45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": 15.8765,
+       "lng": 108.3277
+      }
+     ]
+    },
+    {
+     "title": "Green & quiet",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Bicycle through rice paddies",
+       "cost": 15,
+       "category": "Nature",
+       "about": "The countryside starts only minutes from the Old Town. Flat paths lead through paddies and vegetable gardens, past water buffalo, with shady stops along the way.",
+       "tip": "Go early or late. Midday heat on a bicycle is draining.",
+       "time": "2–3 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 15.896,
+       "lng": 108.3375
+      },
+      {
+       "part": "p",
+       "title": "Tailor fitting over tea",
+       "cost": 25,
+       "category": "Shopping",
+       "about": "Hoi An is famous for tailors who can copy a garment or sew from your design in a day or two. Fittings are relaxed, usually with tea, and changes are made on the spot.",
+       "tip": "Bring a photo or a garment you like, and plan for two fittings.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "m",
+       "title": "Water-coconut grove lunch",
+       "cost": 9,
+       "category": "Food",
+       "about": "Lunch is served among water-coconut palms near the delta, often with simple grilled fish and fresh herbs. It is shaded, breezy and quiet, away from the centre.",
+       "tip": "Ask what was caught that morning.",
+       "time": "1–1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 15.879,
+       "lng": 108.365
+      },
+      {
+       "part": "e",
+       "title": "Quiet dinner in a garden house",
+       "cost": 16,
+       "category": "Food",
+       "about": "A restored old house with a courtyard garden makes an easy evening: a short menu of regional dishes, soft light and no rush to leave.",
+       "tip": "Ask for a table in the courtyard. Indoor rooms can feel warm.",
+       "time": "1.5–2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Beach day",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Lazy morning on the sand",
+       "cost": 0,
+       "category": "Relax",
+       "about": "An Bang is a short bike or taxi ride from the Old Town. Morning is the calmest time: shallow warm water, loungers and very little to do.",
+       "tip": "Take sun cream and a hat. The sun is strong even when it is hazy.",
+       "time": "2–3 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 15.914,
+       "lng": 108.3408
+      },
+      {
+       "part": "m",
+       "title": "Cao lau lunch crawl",
+       "cost": 14,
+       "category": "Food",
+       "about": "Cao lầu is a Hoi An dish of chewy noodles with pork, greens and crisp croutons. Sample a few stalls and compare broths, herbs and toppings.",
+       "tip": "Order a half portion at each stop so you can try several.",
+       "time": "1.5 h",
+       "venue": "Morning Glory Original",
+       "google_id": "ChIJWUA1WX4OQjERWSzif63XzMI",
+       "lat": 15.8778,
+       "lng": 108.3298
+      },
+      {
+       "part": "p",
+       "title": "Sunbed & fresh coconut",
+       "cost": 7,
+       "category": "Relax",
+       "about": "Rent a sunbed at a beach bar, often free if you order food or drinks. Fresh coconut water is the classic order.",
+       "tip": "Check the price of the sunbed before you sit down.",
+       "time": "2–3 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 15.9125,
+       "lng": 108.3415
+      },
+      {
+       "part": "e",
+       "title": "Seafood by the shore",
+       "cost": 22,
+       "category": "Food",
+       "about": "Beachside restaurants grill the day’s catch: shrimp, squid and clams with lime, salt and chilli. Dinner arrives as the sky turns pink.",
+       "tip": "Ask for prices by weight before ordering whole fish.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 15.916,
+       "lng": 108.3398
+      }
+     ]
+    },
+    {
+     "title": "On the water",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Basket-boat paddle",
+       "cost": 22,
+       "category": "Water",
+       "about": "Round woven boats spin and bob through a coconut-palm creek in Cam Thanh. Local guides paddle and sometimes sing. It is playful rather than adventurous.",
+       "tip": "Wear a hat and keep small notes for tips.",
+       "time": "1–1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 15.8782,
+       "lng": 108.3642
+      },
+      {
+       "part": "e",
+       "title": "Rooftop sunset drinks",
+       "cost": 18,
+       "category": "Views",
+       "about": "Climb to a rooftop bar for sunset over tiled roofs and the river. A calm place for a cold drink before dinner.",
+       "tip": "Arrive 30 minutes before sunset to get the best seat.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "m",
+       "title": "Coconut-forest lunch",
+       "cost": 10,
+       "category": "Food",
+       "about": "Lunch in the quiet of the delta, usually after a boat ride, with simple soups and grilled fish eaten beside the palms.",
+       "tip": "Bring insect repellent for the shady spots.",
+       "time": "1–1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 15.8797,
+       "lng": 108.3657
+      },
+      {
+       "part": "p",
+       "title": "Lantern-making workshop",
+       "cost": 16,
+       "category": "Hands-on",
+       "about": "Stretch silk over a bamboo frame and finish your own small lantern, with a teacher guiding each step. You carry home something you made.",
+       "tip": "Ask whether the lantern folds flat for the flight home.",
+       "time": "1.5–2 h",
+       "venue": "Lantern Making Class With Lynn",
+       "google_id": "ChIJPXH2hcYPQjER4lmqua1LH1s",
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Hands-on",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Pottery village workshop",
+       "cost": 20,
+       "category": "Hands-on",
+       "about": "Thanh Ha, a village of potters, is a short ride from town. Try the wheel, shape a small piece and watch kilns that have run for generations.",
+       "tip": "Pieces need drying and firing, so ask about shipping before you start.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 15.879,
+       "lng": 108.306
+      },
+      {
+       "part": "p",
+       "title": "Spa afternoon",
+       "cost": 35,
+       "category": "Relax",
+       "about": "A massage or herbal treatment is a gentle reset, and there are spas for most budgets in town. Plan nothing after it.",
+       "tip": "Book ahead for late afternoon and tell the therapist your preferred pressure.",
+       "time": "1.5–2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "m",
+       "title": "Street-food walking tour",
+       "cost": 24,
+       "category": "Food",
+       "about": "A local guide leads you through lanes of vendors for bánh bao, mì Quảng and sweet desserts, explaining each dish along the way.",
+       "tip": "Come hungry, but go easy at the first stalls.",
+       "time": "3 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "e",
+       "title": "Night-market browse",
+       "cost": 6,
+       "category": "Shopping",
+       "about": "Across the river, the night market sells lanterns, snacks, trinkets and small clothes, all under strings of lights.",
+       "tip": "Bargain gently and keep small notes handy.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 15.8755,
+       "lng": 108.3265
+      }
+     ]
+    },
+    {
+     "title": "Open day",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Rice-paper & noodle-making visit",
+       "cost": 18,
+       "category": "Hands-on",
+       "about": "Small family workshops show how rice paper and noodles are made by hand and dried in the sun. Watch the whole process and have a go.",
+       "tip": "Go before noon, when the drying racks are busiest.",
+       "time": "1–1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "p",
+       "title": "Thu Bon river ferry",
+       "cost": 4,
+       "category": "Transit",
+       "about": "A short, inexpensive crossing to the quieter side of the river, where village life carries on away from the Old Town.",
+       "tip": "Bicycles can usually come along on the ferry.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 15.876,
+       "lng": 108.3292
+      },
+      {
+       "part": "m",
+       "title": "Vegetarian lunch in a quiet lane",
+       "cost": 9,
+       "category": "Food",
+       "about": "Hoi An has many vegetarian cafés, and lunch here is light, fresh and cheaper than on the main streets.",
+       "tip": "Order a few small plates to share.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "e",
+       "title": "Live folk music night",
+       "cost": 12,
+       "category": "Nightlife",
+       "about": "Evening performances in a small hall mix traditional instruments and song. Gentle, intimate and a fine end to an unplanned day.",
+       "tip": "Ask your hotel which venue has a show tonight.",
+       "time": "1–1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Last light",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Final coffee by the river",
+       "cost": 6,
+       "category": "Food",
+       "about": "One last slow coffee on the Thu Bon, watching boats and cyclists drift past before the day turns practical.",
+       "tip": "Choose a shaded seat. Early morning is the quietest.",
+       "time": "45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": 15.8766,
+       "lng": 108.3289
+      },
+      {
+       "part": "p",
+       "title": "Airport transfer",
+       "cost": 12,
+       "category": "Transit",
+       "about": "The road to Da Nang airport takes roughly 40 minutes, longer at peak hours. Arranging a car the night before keeps the morning calm.",
+       "tip": "Book the car the evening before and leave a buffer for traffic.",
+       "time": "40–60 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "a",
+       "title": "Last stroll through the Old Town",
+       "cost": 0,
+       "category": "Culture",
+       "about": "Walk the lanes once more, now with no list. Notice what you missed on the first day.",
+       "tip": "Go around opening time, before the crowds.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 15.8776,
+       "lng": 108.3276
+      },
+      {
+       "part": "a",
+       "title": "Souvenir silk & lanterns",
+       "cost": 22,
+       "category": "Shopping",
+       "about": "Silk scarves, lanterns and handmade goods are Hoi An’s best keepsakes. Lanterns fold flat and scarves slip into any bag.",
+       "tip": "Compare two or three shops before buying and check the fabric label.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "lisbon",
+   "name": "Lisbon",
+   "country": "Portugal",
+   "scene": "lisbon",
+   "blurb": "Hillside tiles, trams and the Tagus",
+   "energy": 50,
+   "win": [
+    75,
+    15,
+    80,
+    25,
+    30,
+    25,
+    5,
+    55
+   ],
+   "feel": [
+    70,
+    75,
+    75,
+    85,
+    60,
+    70,
+    75,
+    45
+   ],
+   "sound": [
+    65,
+    60,
+    45,
+    55
+   ],
+   "bag": [
+    60,
+    80,
+    60,
+    85,
+    40,
+    70,
+    70,
+    60
+   ],
+   "cost": {
+    "stay": [
+     38,
+     130,
+     290
+    ],
+    "food": [
+     20,
+     55,
+     110
+    ],
+    "trans": [
+     5,
+     11,
+     25
+    ]
+   },
+   "months": [
+    25,
+    32,
+    70,
+    72,
+    88,
+    90,
+    70,
+    62,
+    92,
+    85,
+    45,
+    28
+   ],
+   "center": [
+    38.711,
+    -9.14
+   ],
+   "zoom": 13,
+   "days": [
+    {
+     "title": "Arrive & unwind",
+     "stops": [
+      {
+       "part": "m",
+       "title": "Tram 28 ride to your Alfama stay",
+       "cost": 3,
+       "category": "Transit",
+       "about": "Tram 28 rattles through Graça, Alfama and Baixa on narrow tracks, past tiled façades. It is a classic first ride, though it fills fast.",
+       "tip": "Ride early or off-peak and keep bags zipped. If it is packed, walk instead.",
+       "time": "30–45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.7114,
+       "lng": -9.13
+      },
+      {
+       "part": "e",
+       "title": "Fado dinner in a tiny tavern",
+       "cost": 42,
+       "category": "Nightlife",
+       "about": "Fado is Portugal’s soulful, guitar-led song tradition, and small taverns in Alfama and Mouraria serve dinner with live singers. The mood is intense and the room goes quiet for each song.",
+       "tip": "Book ahead and keep conversation low while the singer performs.",
+       "time": "2–3 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "p",
+       "title": "Miradouro viewpoint at golden hour",
+       "cost": 0,
+       "category": "Views",
+       "about": "Lisbon’s hills are crowned with miradouros, terraces that look over terracotta roofs and the river. Golden hour paints the whole city warm.",
+       "tip": "Bring a drink from a nearby kiosk and arrive 30 minutes before sunset.",
+       "time": "45 min–1 h",
+       "venue": "Miradouro da Senhora do Monte",
+       "google_id": "ChIJV32DNI8zGQ0R9GqiWeuNH2E",
+       "lat": 38.7118,
+       "lng": -9.1305
+      },
+      {
+       "part": "a",
+       "title": "Airport metro & coffee in Chiado",
+       "cost": 5,
+       "category": "Transit",
+       "about": "The metro links the airport with the centre in about 20 minutes. Chiado, up the hill, is a good first stop for a bica (espresso) and a pastry.",
+       "tip": "Buy a rechargeable Viva Viagem card at the station.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.7107,
+       "lng": -9.142
+      }
+     ]
+    },
+    {
+     "title": "Slow start",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Pastel de nata at a corner bakery",
+       "cost": 3,
+       "category": "Food",
+       "about": "Custard tarts with a blistered, caramelised top are Lisbon’s signature. A corner bakery serves them warm, with a coffee, for very little.",
+       "tip": "Sprinkle cinnamon and sugar and eat it standing, like the locals.",
+       "time": "20 min",
+       "venue": "Manteigaria",
+       "google_id": "ChIJcxYntH80GQ0RX2Him1Z7r-g",
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "p",
+       "title": "Wander Alfama’s back lanes",
+       "cost": 0,
+       "category": "Culture",
+       "about": "Alfama is the oldest district, a maze of steep lanes, laundry lines and tiny squares that survived the 1755 earthquake.",
+       "tip": "Wear shoes with grip. The cobbles are polished and steep.",
+       "time": "1.5–2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.7122,
+       "lng": -9.129
+      },
+      {
+       "part": "m",
+       "title": "Time Out Market lunch",
+       "cost": 18,
+       "category": "Food",
+       "about": "A large food hall at Cais do Sodré where well-known chefs and local favourites share one room of stalls. Easy for a group that cannot agree on lunch.",
+       "tip": "Go before 12:30 or after 2 pm to find a seat.",
+       "time": "1–1.5 h",
+       "venue": "Time Out Market Lisboa",
+       "google_id": "ChIJdWBeWYc0GQ0RktxySU7hjxM",
+       "lat": 38.7069,
+       "lng": -9.1459
+      },
+      {
+       "part": "e",
+       "title": "Rooftop sunset in Bairro Alto",
+       "cost": 16,
+       "category": "Views",
+       "about": "Bairro Alto fills with bars after dark. A rooftop above it gives sunset over the roofs, with a drink in hand.",
+       "tip": "Early evening is calm. The district gets loud after 10 pm.",
+       "time": "1–1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.713,
+       "lng": -9.145
+      }
+     ]
+    },
+    {
+     "title": "River day",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Belém Tower & the river path",
+       "cost": 10,
+       "category": "Culture",
+       "about": "A limestone tower on the Tagus, built in the early 1500s to guard the river. The riverside path to it runs past monuments and open lawns.",
+       "tip": "If the queue is long, admire it from outside. The exterior is the highlight.",
+       "time": "1.5–2 h",
+       "venue": "Belém Tower",
+       "google_id": "ChIJS5zCw0LLHg0RP1FSz63cAjA",
+       "lat": 38.6916,
+       "lng": -9.216
+      },
+      {
+       "part": "p",
+       "title": "Pastéis de Belém & MAAT",
+       "cost": 14,
+       "category": "Culture",
+       "about": "Pastéis de Belém is the bakery famed for its custard tarts, and MAAT is a striking riverside museum of art, architecture and technology whose roof you can walk over.",
+       "tip": "The bakery line moves quickly. Take away or find a table inside.",
+       "time": "2 h",
+       "venue": "Pastéis de Belém",
+       "google_id": "ChIJW3H9LkXLHg0RZZZttMb27_8",
+       "lat": 38.6975,
+       "lng": -9.2032
+      },
+      {
+       "part": "m",
+       "title": "LX Factory lunch & bookshop",
+       "cost": 15,
+       "category": "Shopping",
+       "about": "A former textile factory turned creative quarter, with studios, cafés and shops under old industrial bridges. Spend time in the big bookshop.",
+       "tip": "Weekday lunchtime is calmer than weekends.",
+       "time": "2 h",
+       "venue": "Ler Devagar",
+       "google_id": "ChIJ5dveYa80GQ0R8l4PI1WAAWw",
+       "lat": 38.7036,
+       "lng": -9.1784
+      },
+      {
+       "part": "e",
+       "title": "Sunset sail on the Tagus",
+       "cost": 30,
+       "category": "Water",
+       "about": "A small sailboat on the wide river brings the Ponte 25 de Abril and the city skyline into view at sunset.",
+       "tip": "The river can be breezy, so bring a layer.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Sintra",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Train to Sintra",
+       "cost": 6,
+       "category": "Transit",
+       "about": "Regular trains leave Rossio station for the roughly 40-minute ride to the hill town of Sintra, where palaces rise from the forest.",
+       "tip": "Go early. Day-trippers arrive by late morning.",
+       "time": "45 min each way",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "p",
+       "title": "Quinta da Regaleira wells",
+       "cost": 12,
+       "category": "Culture",
+       "about": "A mystical estate with spiralling initiation wells, tunnels and towers set among gardens. Part garden, part puzzle.",
+       "tip": "Bring a phone light for the tunnels and wear shoes with grip.",
+       "time": "2 h",
+       "venue": "Quinta da Regaleira",
+       "google_id": "ChIJe9TGZMLaHg0RI2WK1BbF4b8",
+       "lat": 38.7963,
+       "lng": -9.3961
+      },
+      {
+       "part": "m",
+       "title": "Pena Palace gardens",
+       "cost": 16,
+       "category": "Nature",
+       "about": "A bright, colourful 19th-century palace on a hilltop above Sintra, surrounded by a forested park. The gardens are as pleasant as the palace.",
+       "tip": "The climb is steep. A bus or tuk-tuk saves energy.",
+       "time": "2–3 h",
+       "venue": "Pena Palace",
+       "google_id": "ChIJZ1qc8r_aHg0RWDtny30aJ3c",
+       "lat": 38.7876,
+       "lng": -9.3906
+      },
+      {
+       "part": "e",
+       "title": "Cascais seafood dinner",
+       "cost": 35,
+       "category": "Food",
+       "about": "Cascais is a seaside town west of Lisbon with fish restaurants, grilled seafood and a relaxed mood after the Sintra climb.",
+       "tip": "Ask what is fresh today. Fish is often priced by weight.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.6967,
+       "lng": -9.4207
+      }
+     ]
+    },
+    {
+     "title": "Seaside",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Train to Cascais & coastal walk",
+       "cost": 5,
+       "category": "Nature",
+       "about": "A 40-minute train from Cais do Sodré follows the coast, and a seaside path continues from Cascais along cliffs and coves.",
+       "tip": "Pack water and sun cream. The path has little shade.",
+       "time": "3 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.6979,
+       "lng": -9.4215
+      },
+      {
+       "part": "p",
+       "title": "Sunbathe at Carcavelos",
+       "cost": 0,
+       "category": "Relax",
+       "about": "A broad, easy beach on the Cascais line, with surf schools and cafés. Good for a lazy afternoon.",
+       "tip": "The Atlantic is cold. Check the flags before swimming.",
+       "time": "2–3 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.6789,
+       "lng": -9.336
+      },
+      {
+       "part": "m",
+       "title": "Beach lunch at Guincho",
+       "cost": 20,
+       "category": "Food",
+       "about": "A wild, windy stretch of Atlantic coast loved by kitesurfers, with simple seafood restaurants and big dunes behind.",
+       "tip": "It is windy most days, so a windbreaker helps.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.73,
+       "lng": -9.473
+      },
+      {
+       "part": "e",
+       "title": "Sunset at Cabo da Roca",
+       "cost": 8,
+       "category": "Views",
+       "about": "The westernmost point of mainland Europe, with sheer cliffs, a lighthouse and an enormous Atlantic horizon.",
+       "tip": "It is exposed and windy. Bring a jacket.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.7804,
+       "lng": -9.4989
+      }
+     ]
+    },
+    {
+     "title": "Slow Lisbon",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Azulejo tile museum",
+       "cost": 8,
+       "category": "Culture",
+       "about": "The Museu Nacional do Azulejo, in a former convent, follows the history of Portugal’s painted tiles from medieval to modern, including a huge panorama of old Lisbon.",
+       "tip": "Allow time for the long panorama of the city before the 1755 earthquake.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.7247,
+       "lng": -9.1137
+      },
+      {
+       "part": "p",
+       "title": "Secondhand shops in Príncipe Real",
+       "cost": 0,
+       "category": "Shopping",
+       "about": "Príncipe Real is a leafy, stylish neighbourhood with vintage shops, concept stores and a small garden square.",
+       "tip": "Opening hours vary, so start late in the morning.",
+       "time": "1.5–2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.7166,
+       "lng": -9.149
+      },
+      {
+       "part": "m",
+       "title": "Petiscos lunch in Graça",
+       "cost": 22,
+       "category": "Food",
+       "about": "Petiscos are Portugal’s small plates: grilled sausage, cheese, croquettes, clams. A neighbourhood spot in Graça sits away from the busiest tourist streets.",
+       "tip": "Order a few to share and see what arrives.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.717,
+       "lng": -9.131
+      },
+      {
+       "part": "e",
+       "title": "Ginjinha & live jazz",
+       "cost": 20,
+       "category": "Nightlife",
+       "about": "A shot of ginjinha, the sweet Portuguese cherry liqueur, then a small bar or club with live jazz.",
+       "tip": "Ginjinha is served with or without a cherry. The stalls are cheap.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.7146,
+       "lng": -9.1381
+      }
+     ]
+    },
+    {
+     "title": "Open day",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Sleep in & a long breakfast",
+       "cost": 12,
+       "category": "Relax",
+       "about": "A day with no alarm. Linger over a late brunch somewhere sunny, with eggs, fruit and a second coffee.",
+       "tip": "Look for places that serve brunch until mid-afternoon.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "p",
+       "title": "Gulbenkian garden afternoon",
+       "cost": 10,
+       "category": "Nature",
+       "about": "The Calouste Gulbenkian Foundation’s garden is a calm modernist park with ponds, ducks and shady paths, next to a museum if rain arrives.",
+       "tip": "Bring a book. Benches are plentiful.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.7375,
+       "lng": -9.154
+      },
+      {
+       "part": "m",
+       "title": "Sardine lunch in Alcântara",
+       "cost": 18,
+       "category": "Food",
+       "about": "Grilled sardines on bread are a Lisbon classic, best from a plain, family-run grill with a green salad and a glass of vinho verde.",
+       "tip": "Sardines are best in summer. Ask for the day’s catch.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.704,
+       "lng": -9.178
+      },
+      {
+       "part": "e",
+       "title": "Farewell dinner at a family kitchen",
+       "cost": 38,
+       "category": "Food",
+       "about": "A small restaurant run by a family, with home-style Portuguese cooking and a short menu. A warm last night.",
+       "tip": "Book in advance and ask for the dish of the day.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Last light",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Final bica at a standing bar",
+       "cost": 2,
+       "category": "Food",
+       "about": "A bica is Lisbon’s espresso, drunk at the counter in a minute. Order one last coffee the local way.",
+       "tip": "Say “uma bica” and drink it at the bar.",
+       "time": "15 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "p",
+       "title": "Airport transfer",
+       "cost": 15,
+       "category": "Transit",
+       "about": "Lisbon’s airport is close to the centre, around 20 minutes by metro or taxi.",
+       "tip": "Check which terminal your airline uses and leave a buffer.",
+       "time": "30 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "a",
+       "title": "Last walk along the Tagus",
+       "cost": 0,
+       "category": "Nature",
+       "about": "A flat riverside walk is a quiet goodbye, with boats, wide skies and the Ponte 25 de Abril in view.",
+       "tip": "Start at Cais do Sodré and walk toward Praça do Comércio.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 38.7068,
+       "lng": -9.1405
+      },
+      {
+       "part": "a",
+       "title": "Tins & tiles to take home",
+       "cost": 20,
+       "category": "Shopping",
+       "about": "Tinned fish in beautiful packaging and hand-painted tiles are practical, packable souvenirs.",
+       "tip": "Wrap tiles in clothes in the middle of your suitcase.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "oaxaca",
+   "name": "Oaxaca",
+   "country": "Mexico",
+   "scene": "oaxaca",
+   "blurb": "Mezcal, markets and painted walls",
+   "energy": 62,
+   "win": [
+    18,
+    55,
+    75,
+    45,
+    20,
+    70,
+    5,
+    60
+   ],
+   "feel": [
+    50,
+    88,
+    72,
+    68,
+    88,
+    62,
+    92,
+    58
+   ],
+   "sound": [
+    38,
+    95,
+    42,
+    48
+   ],
+   "bag": [
+    58,
+    28,
+    52,
+    85,
+    50,
+    58,
+    92,
+    75
+   ],
+   "cost": {
+    "stay": [
+     24,
+     80,
+     210
+    ],
+    "food": [
+     13,
+     38,
+     85
+    ],
+    "trans": [
+     4,
+     8,
+     20
+    ]
+   },
+   "months": [
+    80,
+    85,
+    82,
+    70,
+    45,
+    30,
+    40,
+    40,
+    40,
+    60,
+    90,
+    85
+   ],
+   "center": [
+    17.0606,
+    -96.7253
+   ],
+   "zoom": 13.5,
+   "days": [
+    {
+     "title": "Arrive & unwind",
+     "stops": [
+      {
+       "part": "m",
+       "title": "Zócalo stroll & fresh nieve",
+       "cost": 4,
+       "category": "Culture",
+       "about": "The Zócalo is the city’s shaded main square, ringed by cafés, with the cathedral just to the north. Nieve is Oaxacan ice cream and sorbet in flavours like burnt milk and prickly pear.",
+       "tip": "Ask for a taste, or order a small scoop of two flavours.",
+       "time": "1–1.5 h",
+       "venue": "Zócalo de Oaxaca",
+       "google_id": "ChIJh7bVf0Aix4UR-GfJMt6DY1A",
+       "lat": 17.0607,
+       "lng": -96.7254
+      },
+      {
+       "part": "e",
+       "title": "Mezcal tasting in a courtyard bar",
+       "cost": 22,
+       "category": "Nightlife",
+       "about": "Mezcal is Oaxaca’s smoky agave spirit. A small bar pours several kinds, with orange slices and worm salt on the side.",
+       "tip": "Sip slowly. It is stronger than it tastes.",
+       "time": "1.5 h",
+       "venue": "Mezcalería In Situ",
+       "google_id": "ChIJB5U3Uj4ix4URyPDNh8_uuKI",
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "p",
+       "title": "Nap in a shady patio",
+       "cost": 0,
+       "category": "Relax",
+       "about": "Many Oaxacan houses have a cool central patio. After travel, a quiet afternoon in the shade is the right first move.",
+       "tip": "The city sits around 1,500 m up, so drink water and go easy on day one.",
+       "time": "1–2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "a",
+       "title": "Colectivo from the airport",
+       "cost": 6,
+       "category": "Transit",
+       "about": "Shared airport vans, called colectivos, take you to the centre at a fixed price per person. Cheaper than a private taxi.",
+       "tip": "Buy the ticket at the counter in arrivals and give your address.",
+       "time": "30–40 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Market morning",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Mercado 20 de Noviembre breakfast",
+       "cost": 7,
+       "category": "Food",
+       "about": "A market hall known for its aisle of smoky grills, plus stalls serving chocolate, tamales and tlayudas. Breakfast here is loud and delicious.",
+       "tip": "Go before 10 am and pick a stall where the grill is busy.",
+       "time": "1 h",
+       "venue": "Mercado 20 de Noviembre",
+       "google_id": "ChIJMQzuIkAix4URds0rimieBR0",
+       "lat": 17.058,
+       "lng": -96.7266
+      },
+      {
+       "part": "p",
+       "title": "Tlayuda & hot-chocolate lesson",
+       "cost": 32,
+       "category": "Hands-on",
+       "about": "Learn to make a tlayuda, the big crisp tortilla topped with beans, cheese and meats, and to whisk Oaxacan hot chocolate, stone-ground with cinnamon.",
+       "tip": "Wear closed shoes. The kitchens are warm.",
+       "time": "3 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "m",
+       "title": "Walk Calle Alcalá to Santo Domingo",
+       "cost": 0,
+       "category": "Culture",
+       "about": "A pedestrian street of galleries, shops and cafés leads to the baroque church of Santo Domingo, whose interior is covered in gold.",
+       "tip": "Go in the morning to see the church before the crowds.",
+       "time": "1.5 h",
+       "venue": "Templo de Santo Domingo de Guzmán",
+       "google_id": "ChIJg9-i1kuEzoYReGAmJh3n7Ro",
+       "lat": 17.0657,
+       "lng": -96.7234
+      },
+      {
+       "part": "e",
+       "title": "Live music in the plaza",
+       "cost": 0,
+       "category": "Nightlife",
+       "about": "In the evening, bands and street musicians often play near the main square. Sit at a café table and let it unfold.",
+       "tip": "It is free. Order a drink and settle in early for a good seat.",
+       "time": "1–2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 17.0611,
+       "lng": -96.725
+      }
+     ]
+    },
+    {
+     "title": "Ancient ruins",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Monte Albán at opening time",
+       "cost": 9,
+       "category": "Culture",
+       "about": "A hilltop Zapotec city more than 2,000 years old, with broad plazas, platforms and sweeping views. Early light is cooler and quieter.",
+       "tip": "Arrive near opening and take water, a hat and sun cream.",
+       "time": "2–3 h",
+       "venue": "Monte Albán",
+       "google_id": "ChIJye-MvYkYx4URytLQj24Grqc",
+       "lat": 17.0436,
+       "lng": -96.7678
+      },
+      {
+       "part": "e",
+       "title": "Rooftop dinner with city lights",
+       "cost": 26,
+       "category": "Views",
+       "about": "A rooftop terrace shows the evening glow of church towers and hills. A relaxed dinner as the lights come on.",
+       "tip": "Book a table at sunset to watch the colour change.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "m",
+       "title": "Lunch in Xoxocotlán",
+       "cost": 10,
+       "category": "Food",
+       "about": "A town just south of the city where family kitchens serve regional dishes at local prices. A break between sights.",
+       "tip": "Ask what the cook recommends. Menus change daily.",
+       "time": "1–1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 17.027,
+       "lng": -96.735
+      },
+      {
+       "part": "p",
+       "title": "Barro negro pottery village",
+       "cost": 14,
+       "category": "Culture",
+       "about": "San Bartolo Coyotepec is the home of barro negro, shiny black clay pottery. Workshops shape and burnish each piece by hand.",
+       "tip": "Buy directly from the maker and wrap pieces well for travel.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 16.959,
+       "lng": -96.708
+      }
+     ]
+    },
+    {
+     "title": "Hands-on",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Zapotec weaving in Teotitlán",
+       "cost": 28,
+       "category": "Hands-on",
+       "about": "Teotitlán del Valle is known for Zapotec wool rugs coloured with natural dyes, including cochineal red. Families show carding, spinning and dyeing.",
+       "tip": "Ask to see how each dye colour is made. Buying is optional.",
+       "time": "2–3 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 17.03,
+       "lng": -96.52
+      },
+      {
+       "part": "p",
+       "title": "Mole class with a local cook",
+       "cost": 45,
+       "category": "Hands-on",
+       "about": "Oaxaca is called the land of seven moles. In a home kitchen you grind spices and chiles, learn the balance of sweet, smoky and bitter, then eat what you cook.",
+       "tip": "Tell the host about allergies, especially nuts and sesame.",
+       "time": "4 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "m",
+       "title": "Hierve el Agua viewpoint",
+       "cost": 12,
+       "category": "Nature",
+       "about": "Mineral springs have left cliff-edge formations that look like frozen waterfalls, with pools above them overlooking a valley. It is a long road from the city.",
+       "tip": "Allow roughly 1.5–2 hours each way. Bring swimwear, water and sturdy shoes.",
+       "time": "half a day",
+       "venue": "Hierve el Agua",
+       "google_id": "ChIJ45FElP7IwIUR_Y671emlmy0",
+       "lat": 16.8657,
+       "lng": -96.276
+      },
+      {
+       "part": "e",
+       "title": "Taco crawl on the avenue",
+       "cost": 12,
+       "category": "Food",
+       "about": "Street stalls and taquerías serve tacos al pastor, tasajo and quesillo late into the evening.",
+       "tip": "Carry small cash, order two at a time and move on.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Slow day",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Late coffee & a book in the patio",
+       "cost": 6,
+       "category": "Relax",
+       "about": "Oaxaca grows excellent coffee, and many cafés have shaded patios. A slow cup and a book is a complete morning.",
+       "tip": "Try a café de olla for something spiced.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "e",
+       "title": "Sunset at Cerro del Fortín",
+       "cost": 0,
+       "category": "Views",
+       "about": "The wooded hill above the city has a viewpoint and an open-air auditorium, and the whole valley lights up at sunset.",
+       "tip": "Go up by taxi or on the stairs in daylight, and ask your host about the way back after dark.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 17.068,
+       "lng": -96.733
+      },
+      {
+       "part": "p",
+       "title": "Botanical garden guided walk",
+       "cost": 9,
+       "category": "Nature",
+       "about": "The Ethnobotanical Garden, beside Santo Domingo, shows Oaxaca’s plants, from tall cacti to medicinal herbs and agave. Entry is usually by guided tour.",
+       "tip": "Check the time of the English-language tour and book ahead.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 17.0652,
+       "lng": -96.7225
+      },
+      {
+       "part": "m",
+       "title": "Quesillo & memelas lunch",
+       "cost": 8,
+       "category": "Food",
+       "about": "Quesillo is Oaxaca’s stringy white cheese, and memelas are thick corn tortillas with beans, cheese and salsa. A cheap, filling local lunch.",
+       "tip": "Add salsa a little at a time.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Out of town",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Mezcal distillery in Matatlán",
+       "cost": 24,
+       "category": "Culture",
+       "about": "Santiago Matatlán calls itself the world capital of mezcal. Distilleries show roasted agave hearts, stone mills and clay-pot stills, with tastings.",
+       "tip": "Taste with water and food, and do not drive afterwards.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 16.866,
+       "lng": -96.383
+      },
+      {
+       "part": "p",
+       "title": "Artisan workshops in Arrazola",
+       "cost": 15,
+       "category": "Culture",
+       "about": "Arrazola and nearby villages are home to alebrijes, brightly painted wooden animals. Carvers work in small family studios.",
+       "tip": "Ask the carver about the wood and paint. Fine detail takes days.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 17.04,
+       "lng": -96.79
+      },
+      {
+       "part": "m",
+       "title": "Lunch under the giant Tule tree",
+       "cost": 10,
+       "category": "Nature",
+       "about": "In Santa María del Tule, a Montezuma cypress with one of the widest trunks in the world stands in the churchyard. Stalls and small restaurants nearby serve lunch.",
+       "tip": "Look for shapes in the trunk, then eat at the stalls across the road.",
+       "time": "1.5 h",
+       "venue": "Árbol del Tule",
+       "google_id": "ChIJMa-f5Fskx4URflVW42dh7O8",
+       "lat": 17.0466,
+       "lng": -96.6363
+      },
+      {
+       "part": "e",
+       "title": "Casual dinner with a view",
+       "cost": 20,
+       "category": "Food",
+       "about": "A relaxed dinner on a terrace over the city, with grilled meats and mezcal cocktails.",
+       "tip": "Dress in layers. Evenings cool off quickly.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Open day",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Sunrise yoga in the botanical garden",
+       "cost": 10,
+       "category": "Relax",
+       "about": "A calm start among cacti and agave in the cool morning. Classes are small and not always on, so ask your host to confirm.",
+       "tip": "Bring a mat or towel and water.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 17.0649,
+       "lng": -96.7221
+      },
+      {
+       "part": "e",
+       "title": "Farewell dinner of seven moles",
+       "cost": 34,
+       "category": "Food",
+       "about": "Oaxaca’s classic moles run from dark and sweet to bright and herby. A sampler lets you taste several in one sitting.",
+       "tip": "Pair it with a small pour of mezcal or a cold agua fresca.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "p",
+       "title": "Textile shopping with no plan",
+       "cost": 0,
+       "category": "Shopping",
+       "about": "Markets and shops sell embroidered blouses, rugs, belts and bags. Wander without a goal and buy what catches your eye.",
+       "tip": "Ask about the technique and the maker’s village. Prices reflect hours of work.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "m",
+       "title": "Street-corn & fruit-water lunch",
+       "cost": 6,
+       "category": "Food",
+       "about": "Elote, grilled corn with mayonnaise, cheese and chile, and aguas frescas of watermelon, hibiscus or lime. A light, cheap lunch outdoors.",
+       "tip": "Choose stalls with fresh fruit on show and a busy line.",
+       "time": "45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Last light",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Final cup of Oaxacan chocolate",
+       "cost": 4,
+       "category": "Food",
+       "about": "Oaxacan hot chocolate is grainy, cinnamon-scented and often served with sweet bread for dipping. One last cup is the best goodbye.",
+       "tip": "Ask for it made with milk or water. The two taste different.",
+       "time": "45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "p",
+       "title": "Airport colectivo",
+       "cost": 8,
+       "category": "Transit",
+       "about": "Shared vans to the airport leave from offices in town. Reserve a seat the day before.",
+       "tip": "Be ready 15 minutes early and leave plenty of time before your flight.",
+       "time": "30–45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "a",
+       "title": "Last Zócalo loop",
+       "cost": 0,
+       "category": "Culture",
+       "about": "A final lap of the main square: balloon sellers, shoe-shine stands, café tables and a last look at the cathedral.",
+       "tip": "Go early, before the square fills.",
+       "time": "45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": 17.0609,
+       "lng": -96.7252
+      },
+      {
+       "part": "a",
+       "title": "Mezcal & chocolate gifts",
+       "cost": 25,
+       "category": "Shopping",
+       "about": "Bottles of mezcal, bars of chocolate and packets of spice are easy gifts. Specialist shops let you taste before you buy.",
+       "tip": "Check airline rules for liquids. Pack bottles in checked luggage.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kyoto",
+   "name": "Kyoto",
+   "country": "Japan",
+   "scene": "kyoto",
+   "blurb": "Temple gardens and tea-house lanes",
+   "energy": 40,
+   "win": [
+    5,
+    40,
+    60,
+    90,
+    65,
+    5,
+    35,
+    55
+   ],
+   "feel": [
+    80,
+    90,
+    50,
+    60,
+    40,
+    75,
+    85,
+    70
+   ],
+   "sound": [
+    75,
+    25,
+    90,
+    35
+   ],
+   "bag": [
+    85,
+    10,
+    80,
+    90,
+    60,
+    40,
+    95,
+    15
+   ],
+   "cost": {
+    "stay": [
+     34,
+     150,
+     340
+    ],
+    "food": [
+     22,
+     60,
+     130
+    ],
+    "trans": [
+     7,
+     14,
+     30
+    ]
+   },
+   "months": [
+    40,
+    45,
+    70,
+    95,
+    78,
+    35,
+    30,
+    25,
+    50,
+    80,
+    96,
+    45
+   ],
+   "center": [
+    35.0116,
+    135.7681
+   ],
+   "zoom": 12.5,
+   "days": [
+    {
+     "title": "Arrive & unwind",
+     "stops": [
+      {
+       "part": "m",
+       "title": "Check in to a machiya near Gion",
+       "cost": 0,
+       "category": "Relax",
+       "about": "A machiya is a traditional wooden townhouse, long and narrow, with tatami floors and a tiny garden. Staying in one puts you inside the old neighbourhood from the first night.",
+       "tip": "Shoes come off at the door. Keep your bags compact for steep stairs.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 35.0037,
+       "lng": 135.775
+      },
+      {
+       "part": "e",
+       "title": "Pontocho alley dinner",
+       "cost": 32,
+       "category": "Food",
+       "about": "A narrow lantern-lit lane beside the Kamo river, lined with small restaurants. Pick a place for yakitori, tempura or kaiseki in an intimate room.",
+       "tip": "Many places are tiny. Book ahead or arrive early.",
+       "time": "2 h",
+       "venue": "Pontocho Alley",
+       "google_id": "ChIJP2DblBgJAWARAgLlF0vWT6o",
+       "lat": 35.005,
+       "lng": 135.7708
+      },
+      {
+       "part": "p",
+       "title": "Walk the edge of the Philosopher’s Path",
+       "cost": 0,
+       "category": "Nature",
+       "about": "A canal-side path of about two kilometres, lined with cherry trees and quiet shops, running toward Nanzen-ji.",
+       "tip": "It is loveliest in cherry-blossom season or autumn, but pleasant at any time.",
+       "time": "45 min–1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 35.022,
+       "lng": 135.794
+      },
+      {
+       "part": "a",
+       "title": "Haruka express from Kansai Airport",
+       "cost": 22,
+       "category": "Transit",
+       "about": "The Haruka limited express runs from Kansai International Airport to Kyoto Station in about 75 minutes. Comfortable, punctual and easy with luggage.",
+       "tip": "Look for the luggage racks near the carriage doors.",
+       "time": "75–80 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Slow start",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Early Fushimi Inari gates",
+       "cost": 0,
+       "category": "Nature",
+       "about": "Thousands of vermilion torii gates climb the wooded Mount Inari. The lower section is busiest. Keep climbing and the crowds thin.",
+       "tip": "Go at sunrise and bring water. The full loop takes 2–3 hours.",
+       "time": "2–3 h",
+       "venue": "Fushimi Inari Taisha",
+       "google_id": "ChIJIW0uPRUPAWAR6eI6dRzKGns",
+       "lat": 34.9671,
+       "lng": 135.7727
+      },
+      {
+       "part": "p",
+       "title": "Tea ceremony in Gion",
+       "cost": 28,
+       "category": "Hands-on",
+       "about": "A host prepares matcha in a quiet room and explains each gesture. You drink it with a seasonal sweet. A calm, formal hour.",
+       "tip": "Wear socks and clothes you can sit in on the floor.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 35.0031,
+       "lng": 135.776
+      },
+      {
+       "part": "m",
+       "title": "Kyoto-style udon lunch",
+       "cost": 9,
+       "category": "Food",
+       "about": "Kyoto udon has a mild, golden broth made with kombu and bonito. Kitsune udon adds sweet fried tofu.",
+       "tip": "Slurping is fine. It cools the noodles.",
+       "time": "45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "e",
+       "title": "Evening stroll down Hanamikoji",
+       "cost": 0,
+       "category": "Culture",
+       "about": "Hanamikoji is Gion’s main lane of wooden teahouses, where geiko and maiko sometimes walk to evening appointments.",
+       "tip": "Please do not block or chase anyone for photos. Some lanes restrict photography.",
+       "time": "45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": 35.002,
+       "lng": 135.775
+      }
+     ]
+    },
+    {
+     "title": "Green & quiet",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Arashiyama bamboo grove at dawn",
+       "cost": 0,
+       "category": "Nature",
+       "about": "Tall bamboo stalks sway above a path and filter the light green. At dawn it is quiet and cool.",
+       "tip": "Arrive before 8 am. The crowds come by mid-morning.",
+       "time": "1 h",
+       "venue": "Arashiyama Bamboo Forest",
+       "google_id": "ChIJrYtcv-urAWAR3XzWvXv8n_s",
+       "lat": 35.017,
+       "lng": 135.6713
+      },
+      {
+       "part": "e",
+       "title": "Riverside izakaya",
+       "cost": 28,
+       "category": "Nightlife",
+       "about": "An izakaya is a casual Japanese pub with small plates, such as skewers, tofu and sashimi, and drinks. Choose a counter seat near the river.",
+       "tip": "Order a few dishes at a time and ask for the day’s special.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "p",
+       "title": "Tenryu-ji garden & moss walk",
+       "cost": 7,
+       "category": "Nature",
+       "about": "Tenryu-ji’s pond garden dates back to the 14th century and borrows the mountains behind it into the view. Stroll the grounds and the mossy paths.",
+       "tip": "Choose the garden ticket first and add the halls if you are not rushed.",
+       "time": "1–1.5 h",
+       "venue": "Tenryū-ji",
+       "google_id": "ChIJk54PuAGqAWARwEgz_9o-nM0",
+       "lat": 35.0156,
+       "lng": 135.6738
+      },
+      {
+       "part": "m",
+       "title": "Tofu lunch by the river",
+       "cost": 18,
+       "category": "Food",
+       "about": "Kyoto’s soft, delicate tofu is served simmered in broth as yudofu or in a multi-course set. Quiet, plain and restorative.",
+       "tip": "Ask for a seat with a river or garden view.",
+       "time": "1–1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 35.013,
+       "lng": 135.678
+      }
+     ]
+    },
+    {
+     "title": "Temple day",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Kinkaku-ji in morning light",
+       "cost": 4,
+       "category": "Culture",
+       "about": "The Golden Pavilion, covered in gold leaf, shimmers in its pond. Morning light shows off the glow.",
+       "tip": "Go at opening. The path is one-way and gets crowded.",
+       "time": "45 min–1 h",
+       "venue": "Kinkaku-ji",
+       "google_id": "ChIJvUbrwCCoAWARX2QiHCsn5A4",
+       "lat": 35.0394,
+       "lng": 135.7292
+      },
+      {
+       "part": "p",
+       "title": "Nishiki Market tasting",
+       "cost": 20,
+       "category": "Food",
+       "about": "A covered street of about a hundred stalls selling pickles, tamagoyaki, tofu doughnuts, seafood and sweets. Known as Kyoto’s kitchen.",
+       "tip": "Eat at the stall rather than while walking. It is the local custom.",
+       "time": "1.5 h",
+       "venue": "Nishiki Market",
+       "google_id": "ChIJT8uMzZwIAWARnGzsARCjnrY",
+       "lat": 35.005,
+       "lng": 135.765
+      },
+      {
+       "part": "m",
+       "title": "Ryoan-ji rock garden",
+       "cost": 5,
+       "category": "Culture",
+       "about": "A rectangle of raked gravel with fifteen stones, arranged so you cannot see them all from any one spot. Sit on the veranda and let your mind settle.",
+       "tip": "Sit quietly for ten minutes before reading the sign.",
+       "time": "45 min",
+       "venue": "Ryōan-ji",
+       "google_id": "ChIJp7ocMCqoAWARQoXXRj4Xq-E",
+       "lat": 35.0345,
+       "lng": 135.7183
+      },
+      {
+       "part": "e",
+       "title": "Quiet kaiseki-style dinner",
+       "cost": 55,
+       "category": "Food",
+       "about": "Kaiseki is Japan’s multi-course haute cuisine, shaped by season and presentation. Small plates arrive in order from light to rich.",
+       "tip": "Book well in advance and mention any allergies.",
+       "time": "2–2.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Hands-on",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Matcha-making workshop",
+       "cost": 30,
+       "category": "Hands-on",
+       "about": "Learn to whisk matcha into a frothy bowl with a bamboo whisk, using stone-ground tea from Uji, just outside the city.",
+       "tip": "If offered, try both a thick and a thin bowl.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "p",
+       "title": "Indigo dyeing class",
+       "cost": 45,
+       "category": "Hands-on",
+       "about": "Fold, bind and dip a cloth in a vat of natural indigo, then watch the colour deepen from green to blue as it meets the air.",
+       "tip": "Wear old clothes. The dye stains.",
+       "time": "1.5–2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "m",
+       "title": "Obanzai lunch",
+       "cost": 16,
+       "category": "Food",
+       "about": "Obanzai is Kyoto home cooking: seasonal vegetables, simmered, pickled and lightly dressed. A gentle meal.",
+       "tip": "Look for set lunches. The portions are small and varied.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "e",
+       "title": "Sento public bath",
+       "cost": 5,
+       "category": "Relax",
+       "about": "A neighbourhood bath house with hot pools, a cold plunge and a tiled hall. You wash first, then soak.",
+       "tip": "Bring a small towel and check the tattoo policy at the door.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Nara day trip",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Train to Nara",
+       "cost": 6,
+       "category": "Transit",
+       "about": "Nara is about 45 minutes from Kyoto by train, and its main park is an easy walk from the stations.",
+       "tip": "Both the JR and Kintetsu lines are simple to use.",
+       "time": "45 min each way",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "e",
+       "title": "Ramen back at Kyoto Station",
+       "cost": 10,
+       "category": "Food",
+       "about": "Kyoto Station has a ramen alley on its upper floors, with shops serving styles from around Japan.",
+       "tip": "Buy a meal ticket from the vending machine, then hand it to staff.",
+       "time": "45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": 34.9858,
+       "lng": 135.7588
+      },
+      {
+       "part": "m",
+       "title": "Deer park & Todai-ji",
+       "cost": 7,
+       "category": "Culture",
+       "about": "In Nara Park, friendly deer roam among temples. Todai-ji houses a gigantic bronze Buddha in one of the world’s largest wooden halls.",
+       "tip": "Buy deer crackers from official stalls and keep paper and maps out of reach.",
+       "time": "2–3 h",
+       "venue": "Tōdai-ji",
+       "google_id": "ChIJ3XYIepA5AWARjzzVnT-skPg",
+       "lat": 34.689,
+       "lng": 135.8398
+      },
+      {
+       "part": "p",
+       "title": "Kasuga Taisha lantern path",
+       "cost": 0,
+       "category": "Culture",
+       "about": "Shrine paths lined with thousands of stone and bronze lanterns lead through cedar forest to a vermilion shrine.",
+       "tip": "Walk the lantern path in the late afternoon, when it is hushed and cool.",
+       "time": "1–1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 34.6812,
+       "lng": 135.8484
+      }
+     ]
+    },
+    {
+     "title": "Open day",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Slow breakfast at a kissaten",
+       "cost": 8,
+       "category": "Food",
+       "about": "A kissaten is an old-style coffee house with dark wood, siphon coffee, thick toast and boiled eggs. The morning set is a Kyoto ritual.",
+       "tip": "Order the morning set before 11 am.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "e",
+       "title": "Sunset on the Kamo river bank",
+       "cost": 0,
+       "category": "Relax",
+       "about": "Locals sit along the Kamo river near the Sanjo and Shijo bridges in the evening. Bring a drink, watch the herons and let the sky colour.",
+       "tip": "Pick up a snack from a convenience store and sit on the stones.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 35.008,
+       "lng": 135.771
+      },
+      {
+       "part": "p",
+       "title": "Bookshops & ceramic studios",
+       "cost": 0,
+       "category": "Shopping",
+       "about": "Small shops around Teramachi and the streets east of the river sell used books, prints and handmade cups. Slow browsing at its best.",
+       "tip": "Many shops close by 6 pm, so start in the afternoon.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "m",
+       "title": "Soba lunch",
+       "cost": 12,
+       "category": "Food",
+       "about": "Buckwheat noodles, served cold with a dipping sauce or warm in broth. Soba restaurants are quiet, quick and good value.",
+       "tip": "Drink the cooking water (sobayu) with your leftover sauce.",
+       "time": "45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Last light",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Final matcha at a tea house",
+       "cost": 6,
+       "category": "Food",
+       "about": "A last bowl of matcha with a seasonal sweet in a quiet tea room. A calm goodbye to Kyoto.",
+       "tip": "Sit by a window if you can, for the garden view.",
+       "time": "45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "p",
+       "title": "Airport transfer",
+       "cost": 22,
+       "category": "Transit",
+       "about": "Kansai International Airport is roughly 75–80 minutes from Kyoto by Haruka express, so plan to leave early.",
+       "tip": "Reserve your seat and leave well ahead of an international flight.",
+       "time": "75–80 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "a",
+       "title": "Last look at the river",
+       "cost": 0,
+       "category": "Nature",
+       "about": "One last walk or sit on the Kamo river bank before leaving.",
+       "tip": "Early morning is the quietest, with runners and herons.",
+       "time": "30 min",
+       "venue": null,
+       "google_id": null,
+       "lat": 35.01,
+       "lng": 135.7715
+      },
+      {
+       "part": "a",
+       "title": "Tea & sweets to bring home",
+       "cost": 25,
+       "category": "Shopping",
+       "about": "Uji green tea, matcha, wagashi sweets and yatsuhashi are Kyoto classics that travel well.",
+       "tip": "Choose sealed packs, which last. Fresh sweets keep only a few days.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "reykjavik",
+   "name": "Reykjavik",
+   "country": "Iceland",
+   "scene": "reykjavik",
+   "blurb": "Hot pools, harbour light and long skies",
+   "energy": 58,
+   "win": [
+    55,
+    95,
+    35,
+    60,
+    70,
+    15,
+    98,
+    30
+   ],
+   "feel": [
+    60,
+    80,
+    85,
+    50,
+    75,
+    75,
+    70,
+    85
+   ],
+   "sound": [
+    55,
+    35,
+    60,
+    85
+   ],
+   "bag": [
+    60,
+    40,
+    55,
+    90,
+    95,
+    60,
+    45,
+    30
+   ],
+   "cost": {
+    "stay": [
+     60,
+     190,
+     380
+    ],
+    "food": [
+     32,
+     75,
+     140
+    ],
+    "trans": [
+     8,
+     16,
+     40
+    ]
+   },
+   "months": [
+    40,
+    45,
+    50,
+    55,
+    70,
+    92,
+    95,
+    90,
+    65,
+    45,
+    30,
+    42
+   ],
+   "center": [
+    64.1466,
+    -21.9426
+   ],
+   "zoom": 13,
+   "days": [
+    {
+     "title": "Arrive & unwind",
+     "stops": [
+      {
+       "part": "m",
+       "title": "Flybus & check in downtown",
+       "cost": 30,
+       "category": "Transit",
+       "about": "The Flybus runs between Keflavík Airport and Reykjavik in about 45 minutes, and many routes drop you at or near your hotel.",
+       "tip": "Book online and ask the driver about your hotel stop.",
+       "time": "45–60 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "e",
+       "title": "Hot dog at Bæjarins Beztu",
+       "cost": 5,
+       "category": "Food",
+       "about": "Reykjavik’s famous harbour hot dog stand. Order “ein með öllu”, one with everything: lamb sausage with crispy and raw onions, ketchup, sweet mustard and remoulade.",
+       "tip": "Say “ein með öllu” and eat standing at the stand.",
+       "time": "20 min",
+       "venue": "Bæjarins Beztu Pylsur",
+       "google_id": "ChIJu66lMC0L1kgReTpj_Nwsoe4",
+       "lat": 64.1485,
+       "lng": -21.9399
+      },
+      {
+       "part": "p",
+       "title": "Harbour walk",
+       "cost": 0,
+       "category": "Nature",
+       "about": "A flat walk along the old harbour: fishing boats, whale-watching docks, the Harpa concert hall and views to Mount Esja.",
+       "tip": "Wear layers. The wind off the bay is cool even in summer.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 64.151,
+       "lng": -21.941
+      },
+      {
+       "part": "a",
+       "title": "Coffee on Laugavegur",
+       "cost": 6,
+       "category": "Food",
+       "about": "Laugavegur is the city’s main street, with cafés, bookshops and design stores. Duck into a café for a flat white and warm up.",
+       "tip": "Many cafés close early, so check the hours.",
+       "time": "45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": 64.144,
+       "lng": -21.927
+      }
+     ]
+    },
+    {
+     "title": "Slow start",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Laugardalslaug hot pools",
+       "cost": 8,
+       "category": "Relax",
+       "about": "Iceland’s largest outdoor swimming pool complex, with hot tubs at several temperatures, a steam bath and a slide. A very local ritual.",
+       "tip": "Wash thoroughly without a swimsuit before entering. It is a strict local rule.",
+       "time": "1.5–2 h",
+       "venue": "Laugardalslaug",
+       "google_id": "ChIJD5XBi-p01kgRmLvRMAhTJIo",
+       "lat": 64.143,
+       "lng": -21.878
+      },
+      {
+       "part": "e",
+       "title": "Hallgrímskirkja tower view",
+       "cost": 10,
+       "category": "Views",
+       "about": "A lift runs up the tower of Reykjavik’s landmark church for a rooftop panorama of coloured houses, harbour and mountains.",
+       "tip": "Go on a clear day. The queue is shortest early.",
+       "time": "45 min",
+       "venue": "Hallgrímskirkja",
+       "google_id": "ChIJtS1DoMx01kgR76qdSMQor_c",
+       "lat": 64.1417,
+       "lng": -21.9266
+      },
+      {
+       "part": "p",
+       "title": "Sun Voyager sculpture walk",
+       "cost": 0,
+       "category": "Nature",
+       "about": "Sólfar, a steel sculpture of a ship, stands by the sea with Mount Esja across the bay. The waterfront path nearby is good for walking.",
+       "tip": "It is quiet at golden hour. Bring a layer.",
+       "time": "45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": 64.1476,
+       "lng": -21.9223
+      },
+      {
+       "part": "m",
+       "title": "Fish-soup lunch at the harbour",
+       "cost": 22,
+       "category": "Food",
+       "about": "Icelandic fish soup is a creamy or tomato broth with fresh fish and bread. Harbour cafés serve a warming bowl.",
+       "tip": "Order the soup of the day. It is usually the freshest.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 64.1505,
+       "lng": -21.943
+      }
+     ]
+    },
+    {
+     "title": "Golden Circle",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Þingvellir & Geysir day tour",
+       "cost": 85,
+       "category": "Nature",
+       "about": "A guided day through Þingvellir National Park, where tectonic plates pull apart, and the Geysir area, where Strokkur erupts every few minutes.",
+       "tip": "Wear waterproofs. The weather turns quickly.",
+       "time": "full day",
+       "venue": null,
+       "google_id": null,
+       "lat": 64.2559,
+       "lng": -21.1299
+      },
+      {
+       "part": "e",
+       "title": "Dinner at a farm restaurant",
+       "cost": 48,
+       "category": "Food",
+       "about": "Farm restaurants in the south serve lamb, trout and vegetables grown nearby, many from geothermal greenhouses.",
+       "tip": "Book and check closing times. Rural kitchens close early.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "m",
+       "title": "Gullfoss waterfall",
+       "cost": 0,
+       "category": "Nature",
+       "about": "Gullfoss drops in two tiers into a narrow canyon, and the spray catches rainbows in the sun. Walkways go close to the edge.",
+       "tip": "Paths can be wet or icy, so wear shoes with grip.",
+       "time": "45 min–1 h",
+       "venue": "Gullfoss",
+       "google_id": "ChIJ_W-9cc6l1kgRZbQlcba-FYc",
+       "lat": 64.3271,
+       "lng": -20.1199
+      },
+      {
+       "part": "p",
+       "title": "Secret Lagoon soak",
+       "cost": 32,
+       "category": "Relax",
+       "about": "A natural pool in Flúðir, one of Iceland’s oldest, heated by a geothermal spring with a small geyser nearby.",
+       "tip": "Bring a towel or rent one. The changing rooms are basic.",
+       "time": "1.5–2 h",
+       "venue": "Secret Lagoon",
+       "google_id": "ChIJAzrP-_OV1kgRqbTTIAgihLo",
+       "lat": 64.1373,
+       "lng": -20.3094
+      }
+     ]
+    },
+    {
+     "title": "Blue & black",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Blue Lagoon soak",
+       "cost": 75,
+       "category": "Relax",
+       "about": "Milky blue geothermal water in a lava field, with silica mud masks included in some tickets. Surreal and very warm.",
+       "tip": "Pre-booking is required. Put conditioner in your hair first.",
+       "time": "2–3 h",
+       "venue": "Blue Lagoon",
+       "google_id": "ChIJDd_3r2Yd1kgRbvAWRIl6dPM",
+       "lat": 63.8804,
+       "lng": -22.4495
+      },
+      {
+       "part": "e",
+       "title": "Seafood supper in the old harbour",
+       "cost": 46,
+       "category": "Food",
+       "about": "Icelandic langoustine, arctic char and cod at harbour restaurants. Simple preparations let the fish shine.",
+       "tip": "Ask about the catch of the day.",
+       "time": "2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 64.1515,
+       "lng": -21.9425
+      },
+      {
+       "part": "p",
+       "title": "Reykjanes lava-field drive",
+       "cost": 20,
+       "category": "Nature",
+       "about": "The Reykjanes Peninsula has black lava fields, steam vents and sea cliffs. Volcanic activity in recent years has closed some areas at times.",
+       "tip": "Check road and safety updates on safetravel.is before you go.",
+       "time": "2–3 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 63.85,
+       "lng": -22.5
+      },
+      {
+       "part": "m",
+       "title": "Lagoon-side lunch",
+       "cost": 28,
+       "category": "Food",
+       "about": "A café or restaurant near the lagoon with soup, sandwiches and salads. Easy after a soak.",
+       "tip": "Check opening hours around your lagoon time slot.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 63.88,
+       "lng": -22.449
+      }
+     ]
+    },
+    {
+     "title": "Whales & waves",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Whale-watching from the Old Harbour",
+       "cost": 80,
+       "category": "Nature",
+       "about": "Boats leave the Old Harbour and head into Faxaflói bay to look for minke whales, humpbacks and dolphins. Sightings are never guaranteed.",
+       "tip": "Dress warmly. Overalls are usually provided, but bring a hat.",
+       "time": "3 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 64.1525,
+       "lng": -21.942
+      },
+      {
+       "part": "e",
+       "title": "Craft-beer flight",
+       "cost": 20,
+       "category": "Nightlife",
+       "about": "Iceland’s small breweries pour hoppy IPAs, stouts and seasonal ales. A flight is a good way to try a few.",
+       "tip": "Alcohol is pricey, so share a flight.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "m",
+       "title": "Sea-view lunch",
+       "cost": 24,
+       "category": "Food",
+       "about": "A harbour-side lunch of fish and chips, soup or open sandwiches, with views of boats and Esja.",
+       "tip": "Window seats fill at noon.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "p",
+       "title": "Viðey Island ferry & walk",
+       "cost": 12,
+       "category": "Nature",
+       "about": "A short ferry to Viðey, a quiet island with walking trails, birds, ruins and Yoko Ono’s Imagine Peace Tower.",
+       "tip": "Check the ferry timetable. Sailings are limited outside summer.",
+       "time": "2–3 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 64.164,
+       "lng": -21.854
+      }
+     ]
+    },
+    {
+     "title": "Slow city",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Late breakfast & a book",
+       "cost": 14,
+       "category": "Relax",
+       "about": "A slow morning at a bakery café with pastries, coffee and a rainy window.",
+       "tip": "Bakeries open early but fill by 10.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "e",
+       "title": "Sunset geothermal soak",
+       "cost": 32,
+       "category": "Relax",
+       "about": "Geothermal pools stay open into the evening, and soaking as the sky turns gold is one of Iceland’s best simple pleasures.",
+       "tip": "Wear a hat in winter. The steam and the cold air are part of it.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 64.1162,
+       "lng": -21.947
+      },
+      {
+       "part": "p",
+       "title": "National Museum",
+       "cost": 15,
+       "category": "Culture",
+       "about": "The National Museum of Iceland tells the story from settlement to modern times through Viking-age objects and everyday items.",
+       "tip": "Pick a few galleries rather than trying to see all of it.",
+       "time": "1.5–2 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 64.1418,
+       "lng": -21.9483
+      },
+      {
+       "part": "m",
+       "title": "Bakery snack",
+       "cost": 8,
+       "category": "Food",
+       "about": "Icelandic bakeries make kleina (twisted doughnuts), rye bread and cinnamon rolls. A quick sweet stop.",
+       "tip": "Ask for whatever is fresh from the oven.",
+       "time": "20 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Open day",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Sunrise coast walk",
+       "cost": 0,
+       "category": "Nature",
+       "about": "A quiet walk along the shore in early light, with sea birds, lava rock and views to the mountains.",
+       "tip": "Check the sunrise time. It swings widely through the year.",
+       "time": "1–1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 64.164,
+       "lng": -22.022
+      },
+      {
+       "part": "e",
+       "title": "Aurora chase, season permitting",
+       "cost": 70,
+       "category": "Nature",
+       "about": "Northern-lights tours leave in the evening to find clear skies away from city light. The season is roughly September to April, and sightings are never guaranteed.",
+       "tip": "Dress very warm. Many operators offer a free repeat if you do not see them.",
+       "time": "3–4 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "p",
+       "title": "Perlan observation deck",
+       "cost": 27,
+       "category": "Views",
+       "about": "A glass-domed building on a hill with a 360-degree viewing deck over the city and sea, plus exhibits on glaciers and the northern lights.",
+       "tip": "Go on a clear day. The café is good for a warm drink.",
+       "time": "1.5 h",
+       "venue": null,
+       "google_id": null,
+       "lat": 64.129,
+       "lng": -21.919
+      },
+      {
+       "part": "m",
+       "title": "Bakery lunch",
+       "cost": 12,
+       "category": "Food",
+       "about": "Sandwiches, soup and pastries from a local bakery are a budget-friendly lunch in an expensive country.",
+       "tip": "Look for a soup-and-bread combination.",
+       "time": "45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    },
+    {
+     "title": "Last light",
+     "stops": [
+      {
+       "part": "a",
+       "title": "Final skyr breakfast",
+       "cost": 9,
+       "category": "Food",
+       "about": "Skyr is thick, tangy, high-protein dairy served with berries. A fitting last breakfast.",
+       "tip": "Try the plain version with a little honey.",
+       "time": "45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "p",
+       "title": "Airport Flybus",
+       "cost": 30,
+       "category": "Transit",
+       "about": "The Flybus to Keflavík Airport takes about 45–50 minutes, and hotel pickup is available on many routes.",
+       "tip": "Book the earlier departure. It is unwise to cut it close.",
+       "time": "45–60 min",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      },
+      {
+       "part": "a",
+       "title": "Last harbour stroll",
+       "cost": 0,
+       "category": "Nature",
+       "about": "One more loop by the harbour for the cold air and the ships.",
+       "tip": "Take a warm drink in a flask.",
+       "time": "45 min",
+       "venue": null,
+       "google_id": null,
+       "lat": 64.1508,
+       "lng": -21.9415
+      },
+      {
+       "part": "a",
+       "title": "Wool shop, one last browse",
+       "cost": 35,
+       "category": "Shopping",
+       "about": "A lopapeysa, the patterned Icelandic wool sweater, is the classic souvenir. Hand-knitted ones cost more than factory-made, and shops can tell you which is which.",
+       "tip": "Check the label if hand-knitted matters to you.",
+       "time": "1 h",
+       "venue": null,
+       "google_id": null,
+       "lat": null,
+       "lng": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

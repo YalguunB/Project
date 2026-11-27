@@ -15,7 +15,7 @@ frontend/            the website (HTML, CSS, vanilla JS). Served as is, nothing 
   src/features/        one folder per feature: feel, budget, matches, planner, field, place, reviews, engage, account, plans
   src/i18n/            Mongolian strings (mn.js)
   src/visuals/         3D scene (traveler.js: the floating explorer), motion, SVG scenery
-  src/data/places/     destinations, venues, geo.js (approximate stop positions for the route map)
+  src/core/catalog.js  the trip catalog from the database (GET /api/catalog): destinations, day plans, place notes, venues, map pins
 backend/             Node.js + Express: serves the frontend and the /api
   server.js            starts the Express server (Node + SQLite)
   worker.js            the same API as one Cloudflare Worker (D1), used only for Cloudflare
@@ -53,7 +53,7 @@ npm run setup        # first time: signs in, creates the D1 database moodtrip-db
 npm run deploy       # later deploys (or push to GitHub if Cloudflare's Git build is connected: it runs `npx wrangler deploy`)
 ```
 
-- Before every `dev` and `deploy`, wrangler runs `backend/scripts/make-spots.mjs`, which writes `backend/spots.json` (not committed) from `frontend/src/data/places/spots.js`.
+- Before every `dev` and `deploy`, wrangler runs `backend/scripts/make-spots.mjs`, which writes `backend/spots.json` (not committed) from `db/seed/catalog.json`.
 - Locally on Cloudflare's runtime: `copy .dev.vars.example .dev.vars`, `npm run db:local`, `npm run dev` (http://localhost:8787), optional `npm run seed:local`.
 - Google key: enable billing and Places API (New), create a key restricted to that API, set a daily quota and a budget alert, then `npx wrangler secret put GOOGLE_PLACES_API_KEY`. Without a key the site works and each venue keeps an "Open on Google Maps" button. Google content is never stored or cached.
 - Moderation: `npx wrangler secret put ADMIN_TOKEN` (16+ characters), then delete a review with `curl -X DELETE -H "Authorization: Bearer <token>" https://<site>/api/db/reviews/<traveler id>`.
@@ -68,7 +68,8 @@ npm run deploy       # later deploys (or push to GitHub if Cloudflare's Git buil
 - `GET|PUT|DELETE /api/db/<collection>/<id>`: one document. Only the browser that owns `<id>` can change it (it proves this with a secret; the server keeps only a hash).
 - `GET|PUT|DELETE /api/db/<trip|profile|plans>/<id>`: private documents, readable and writable only by their owner.
 - `POST /api/auth/signup|login|logout`, `GET /api/auth/me`: a username and a password linked to one traveler id (PBKDF2 hash, 30-day sessions stored as hashes). Signing up links the browser's anonymous traveler and everything it saved.
-- `GET /api/place?id=`, `GET /api/photo?ref=&w=`: Google ratings, photos and reviews, only for the venues in `frontend/src/data/places/spots.js` (the key stays on the server).
+- `GET /api/place?id=`, `GET /api/photo?ref=&w=`: Google ratings, photos and reviews, only for the venues in the catalog (the key stays on the server).
+- `GET /api/catalog`: everything the page is built from, read from the tables `destinations`, `trip_days`, `stops` and `places` (with an ETag, so a repeat visit gets 304). An empty database fills itself from `db/seed/catalog.json`; after editing that file run `cd backend; npm run catalog:import` (SQLite) or `npm run places:remote` (Cloudflare D1).
 - The Cloudflare Worker also adds a `Server-Timing` header (D1 round trips) to every response.
 - Limits: 30 writes and 8 sign-ins per minute per visitor, 20 000 documents, size caps per collection, security headers (CSP) on every response. The server also stamps the author's username on reviews and comments; the browser cannot set it.
 

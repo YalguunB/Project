@@ -11,7 +11,8 @@ import { accountsRoutes } from './routes/accounts.js';
 import { placesRoutes } from './routes/places.js';
 import { placesRepo } from './repositories/places.js';
 import { placesDbRoutes } from './routes/places-db.js';
-import { loadAllowedPlaceIds } from './allowlist.js';
+import { catalogRepo } from './repositories/catalog.js';
+import { catalogRoutes } from './routes/catalog.js';
 
 const HEADERS = {
   'X-Content-Type-Options': 'nosniff',
@@ -25,7 +26,8 @@ export function createApp({ config, db }) {
   const access = makeAccess({ repo, accounts });
   const docs = documentsService({ repo, access, adminToken: config.adminToken });
   const auth = accountsService({ accounts, access });
-  const places = placesService({ allowed: loadAllowedPlaceIds(config.spotsFile), googleKey: config.googleKey, placesBase: config.placesBase });
+  const catalog = catalogRepo(db);
+  const places = placesService({ allowed: { has: id => catalog.allowsPlace(id) }, googleKey: config.googleKey, placesBase: config.placesBase });
 
   const app = express();
   app.disable('x-powered-by');
@@ -37,6 +39,7 @@ export function createApp({ config, db }) {
   api.use('/db', documentsRoutes(docs));
   api.use('/sync', syncRoutes(docs));
   api.use('/auth', accountsRoutes(auth));
+  api.use('/', catalogRoutes(catalog));
   api.use('/', placesDbRoutes(placesRepo(db)));
   api.use('/', placesRoutes(places));
   api.use((req, res) => res.status(404).set('cache-control', 'no-store').json({ error: 'not_found' }));

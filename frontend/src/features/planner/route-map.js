@@ -5,7 +5,7 @@
    - MapLibre (about 1 MB) is served from this site (/vendor) and loaded only when a plan is on screen, so nobody else pays for it.
      It is the CSP build: its worker is a normal file on this site, so the page's Content-Security-Policy needs no blob: workers.
    - The planner redraws itself on every edit; the map element is kept and moved into the new slot, so the map is built once.
-   - Pins come from data/places/geo.js and are approximate. Stops with no single place (a spa, a café of your choice) are not pinned.
+   - Pins come from the database (places.lat/lng, via core/catalog.js) and are approximate. Stops with no single place (a spa, a café of your choice) are not pinned.
    - Only when window.MT_MAP is set (frontend/vendor is served by the backend). */
 const MAP_ON = !!window.MT_MAP;
 const MAP_STYLE = 'https://tiles.openfreemap.org/styles/positron';

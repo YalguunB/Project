@@ -21,14 +21,7 @@
   'src/components/mount.js',
   'src/core/model.js',
   'src/core/feeling-colors.js',
-  'src/data/places/00-head.js',
-  'src/data/places/hoian.js',
-  'src/data/places/lisbon.js',
-  'src/data/places/oaxaca.js',
-  'src/data/places/kyoto.js',
-  'src/data/places/reykjavik.js',
-  'src/data/places/spots.js',
-  'src/data/places/geo.js',
+  'src/core/catalog.js',
   'src/visuals/scenes.js',
   'src/core/backend.js',
   'src/visuals/traveler.js',
@@ -84,11 +77,37 @@
   'src/core/backend-sync.js',
   'src/core/boot.js'
   ];
-  for (const src of FILES){
-    const s = document.createElement('script');
-    s.src = src;
-    s.async = false;                                  // run in this order, not in the order they finish downloading
-    s.onerror = () => console.error('MoodTrip: could not load ' + src);
-    document.body.appendChild(s);
+  const load = () => {
+    for (const src of FILES){
+      const s = document.createElement('script');
+      s.src = src;
+      s.async = false;                                // run in this order, not in the order they finish downloading
+      s.onerror = () => console.error('MoodTrip: could not load ' + src);
+      document.body.appendChild(s);
+    }
+  };
+  /* the trip catalog (destinations, day plans, place notes, venues, map positions) comes from the database first:
+     every other file may use it. Three tries, then a message with a button to try again. */
+  async function getCatalog(){
+    for (let i = 0; i < 3; i++){
+      try {
+        const res = await fetch('/api/catalog', { headers:{ accept:'application/json' } });
+        if (res.ok){ const c = await res.json(); if (c && Array.isArray(c.destinations) && c.destinations.length) return c; }
+      } catch (e) {}
+      await new Promise(r => setTimeout(r, 600 * (i + 1)));
+    }
+    return null;
   }
+  function offline(){
+    const l = document.getElementById('loader'); if (l) l.hidden = true;
+    const box = document.createElement('div');
+    box.setAttribute('role', 'alert');
+    box.style.cssText = 'position:fixed;inset:0;display:grid;place-items:center;background:#F4F4F2;color:#1C1C1B;font:500 17px/1.5 system-ui,sans-serif;text-align:center;padding:24px;z-index:999';
+    box.innerHTML = '<div><p style="font-size:22px;font-weight:700;margin:0 0 8px">MoodTrip cannot reach its database</p>'
+      + '<p style="margin:0 0 20px;color:#5A5A57">The trips are kept on the server. Check that it is running (<code>npm start</code>), then try again.</p>'
+      + '<button type="button" style="font:inherit;font-weight:600;padding:12px 24px;border-radius:999px;border:0;background:#2E2E2C;color:#fff;cursor:pointer">Try again</button></div>';
+    box.querySelector('button').onclick = () => location.reload();
+    document.body.appendChild(box);
+  }
+  getCatalog().then(c => { if (!c) return offline(); window.MT_CATALOG = c; load(); });
 })();

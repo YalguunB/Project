@@ -55,3 +55,37 @@ CREATE TABLE IF NOT EXISTS places (   -- every stop a trip can use: MoodTrip's o
   updated  INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS places_by_dest ON places (dest, source);
+
+-- The trip catalog the page is built from (seeded from db/seed/catalog.json). A stop's notes, venue and map position
+-- are its row in `places` (id 'mt:<dest>:<stop title>').
+CREATE TABLE IF NOT EXISTS destinations (
+  id         TEXT PRIMARY KEY,         -- hoian | lisbon | oaxaca | kyoto | reykjavik
+  sort       INTEGER NOT NULL,         -- order on the page
+  name       TEXT    NOT NULL,
+  country    TEXT    NOT NULL,
+  scene      TEXT    NOT NULL,         -- which drawing the page shows (frontend/src/visuals/scenes.js)
+  blurb      TEXT    NOT NULL,
+  energy     INTEGER NOT NULL,         -- 0-100: the energy level this place suits
+  scores     TEXT    NOT NULL,         -- JSON {win, feel, sound, bag}: 0-100 affinity per game answer
+  cost       TEXT    NOT NULL,         -- JSON {stay, food, trans}: [backpacker, comfortable, treat] USD per person per night/day
+  months     TEXT    NOT NULL,         -- JSON [12 numbers]: how good each month is, 0-100
+  center_lat REAL,
+  center_lng REAL,
+  zoom       REAL,
+  updated    INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS trip_days (  -- 8 day templates per destination: arrival, six middle days, departure
+  dest  TEXT    NOT NULL,
+  idx   INTEGER NOT NULL,
+  title TEXT    NOT NULL,
+  PRIMARY KEY (dest, idx)
+);
+CREATE TABLE IF NOT EXISTS stops (      -- the stops of a day template, most important first
+  dest     TEXT    NOT NULL,
+  day_idx  INTEGER NOT NULL,
+  idx      INTEGER NOT NULL,
+  part     TEXT    NOT NULL,          -- a morning | m midday | p afternoon | e evening
+  cost     INTEGER NOT NULL,          -- USD per person at the "comfortable" style
+  place_id TEXT    NOT NULL,          -- places.id
+  PRIMARY KEY (dest, day_idx, idx)
+);

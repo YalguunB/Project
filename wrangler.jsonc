@@ -13,7 +13,7 @@
   "main": "backend/worker.js",              // the code that answers /api/...
   "compatibility_date": "2025-09-01",       // which version of the Workers runtime behaviour to use
 
-  // Before every dev/deploy: write backend/spots.json (the Place IDs the Google key may ask about) from frontend/src/data/places/spots.js
+  // Before every dev/deploy: write backend/spots.json (the Place IDs the Google key may ask about) from db/seed/catalog.json
   "build": { "command": "node backend/scripts/make-spots.mjs" },
 
   // ---------------------------------------------------------------- 2. the website (static files)

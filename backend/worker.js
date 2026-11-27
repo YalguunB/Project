@@ -8,12 +8,15 @@
    GET|PUT|DELETE /api/db/profile/<id>       a private profile (visits, trips taken), readable and writable only by its owner
    GET  /api/sync?<collection>=<tag>&...     every shared collection that changed since its tag, in one request
    POST /api/auth/signup|login|logout, GET /api/auth/me   accounts: a username and password linked to a traveler id
+   GET  /api/catalog                         the trip catalog the page is built from (destinations, days, stops, places)
    GET  /api/places[?dest=<id>&feel=<feeling>]  MoodTrip's places from D1 (filled by `npm run places:remote`)
    GET  /api/health                          which parts are configured
 
    Bindings: DB (D1), secret GOOGLE_PLACES_API_KEY (optional), secret ADMIN_TOKEN (optional, for moderation), var PLACES_BASE. */
 import SCHEMA from '../db/schema.sql';
 import SPOTS from './spots.json';
+import CATALOG from '../db/seed/catalog.json';
+import { catalogRows, upsertSQL, valuesOf, READ_SQL, buildCatalog } from './src/catalog.js';
 
 const ALLOWED = new Set(SPOTS);                      // the API key only ever asks Google about these places
 const SHARED = new Set(['feelings', 'cards', 'reviews', 'comments', 'votes']);
@@ -59,6 +62,7 @@ export default {
     if (!path.startsWith('/api/')) return env.ASSETS ? env.ASSETS.fetch(request) : new Response('Not found', { status:404 });
     const t = timer(env);
     try {
+      if (path === '/api/catalog') return timed(await catalogGet(request, env, t), t);
       if (path === '/api/places') return timed(await placesList(env, url, t), t);
       if (path === '/api/place') return timed(await place(request, env, url, t), t);
       if (path === '/api/photo') return timed(await photo(request, env, url, t), t);
@@ -72,6 +76,31 @@ export default {
     }
   }
 };
+
+/* ---------------------------------------------------------------- the trip catalog (D1) ---------------------------------------------------------------- */
+/* Same answer as backend/src/routes/catalog.js. A fresh database fills itself from db/seed/catalog.json (bundled into the
+   Worker) the first time it is asked; afterwards `npm run places:remote` updates it. */
+let catalogReady = null;
+function ensureCatalog(env, t){
+  if (!catalogReady) catalogReady = (async () => {
+    const row = await t.q('SELECT COUNT(*) AS c FROM destinations').first();
+    if (row && row.c > 0) return;
+    const rows = catalogRows(CATALOG), list = [];
+    for (const [table, key] of [['places', 'places'], ['destinations', 'destinations'], ['trip_days', 'days'], ['stops', 'stops']])
+      for (const r of rows[key]) list.push(t.q(upsertSQL(table), ...valuesOf(table, r)));
+    await t.batch(list);
+  })().catch(e => { catalogReady = null; throw e; });
+  return catalogReady;
+}
+async function catalogGet(request, env, t){
+  if (!env.DB) return json({ error:'no_database' }, 503);
+  await ensureSchema(env); await ensureCatalog(env, t);
+  const [d, days, stops] = await t.batch([t.q(READ_SQL.destinations), t.q(READ_SQL.days), t.q(READ_SQL.stops)]);
+  const body = JSON.stringify(buildCatalog({ destinations:d.results, days:days.results, stops:stops.results }));
+  const tag = '"' + (await sha256(body)).slice(0, 27) + '"';
+  if (request.headers.get('if-none-match') === tag) return new Response(null, { status:304, headers:{ etag:tag, 'cache-control':'no-cache' } });
+  return new Response(body, { headers:{ 'content-type':'application/json; charset=utf-8', 'cache-control':'no-cache', etag:tag, 'x-content-type-options':'nosniff' } });
+}
 
 /* ---------------------------------------------------------------- places (D1) ---------------------------------------------------------------- */
 /* The same answers as backend/src/routes/places-db.js. The rows come from `npm run places:remote`. */

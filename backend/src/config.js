@@ -17,7 +17,7 @@ loadEnv(resolve(ROOT, 'backend/.env'));
 export const config = {
   port: Number(process.env.PORT) || 3000,
   frontendDir: resolve(ROOT, 'frontend'),
-  spotsFile: resolve(ROOT, 'frontend/src/data/places/spots.js'),                    // the venues the frontend uses: the only places the API key may ask Google about
+  catalogFile: resolve(ROOT, 'db/seed/catalog.json'),                              // the trip catalog an empty database is filled from
   schemaFile: resolve(ROOT, 'db/schema.sql'),
   dbFile: process.env.DB_FILE ? resolve(process.env.DB_FILE) : resolve(ROOT, 'db/moodtrip.sqlite'),
   placesBase: (process.env.PLACES_BASE || 'https://places.googleapis.com/v1').replace(/\/+$/, ''),
