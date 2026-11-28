@@ -8,3 +8,5 @@ Thumbs.db
 .wrangler/
 backend/spots.json
 db/places.sql
+
+*.blend1

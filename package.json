@@ -6,7 +6,8 @@
   "description": "MoodTrip: plans a trip around how you feel. Frontend, Express + SQLite backend, and a Cloudflare Worker entry for deploying.",
   "scripts": {
     "start": "npm --prefix backend start",
-    "dev": "wrangler dev",
+    "dev": "npm --prefix backend run dev",
+    "dev:cf": "wrangler dev",
     "setup": "node backend/scripts/setup.mjs",
     "deploy": "wrangler deploy",
     "db:local": "wrangler d1 execute moodtrip-db --local --file=db/schema.sql",

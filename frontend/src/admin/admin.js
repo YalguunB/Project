@@ -11,8 +11,8 @@
   const KEY = 'mt.admin.v1';
   const CATS = ['Culture', 'Food', 'Nature', 'Views', 'Water', 'Relax', 'Shopping', 'Nightlife', 'Hands-on', 'Transit'];
   const SEEDLESS = d => d.scene === 'city';                     // cities made here; the hand-written ones have their own scenes
-  const WIN = ['Sea', 'Mountain', 'City', 'Forest', 'Lake', 'Desert', 'Snow', 'Fields'];
-  const FEEL = ['Rested', 'Inspired', 'Free', 'Close', 'Alive', 'Lighter', 'Curious', 'Proud'];
+  const WIN = ['Sea', 'Mountain', 'City', 'Forest', 'History', 'Desert', 'Snow', 'Steppe'];
+  const FEEL = ['Rested', 'Inspired', 'Liberated', 'Connected', 'Revived', 'Relieved', 'Intrigued', 'Proud'];
   const SOUND = ['Lo-fi', 'Brass', 'Rain', 'Synths'];
   const BAG = ['Journal', 'Swimsuit', 'Paperback', 'Camera', 'Trail shoes', 'Headphones', 'Sketchbook', 'Party shirt'];
   const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -199,7 +199,7 @@
     const has = re => re.test(intro), n = c => sights.filter(s => s.category === c).length, tot = Math.max(1, sights.length);
     const share = c => n(c) / tot, alat = Math.abs(lat), clamp = x => Math.max(0, Math.min(100, Math.round(x)));
     const win = [has(/\b(coast|sea|ocean|beach|seaside|bay|atlantic|pacific|mediterranean)\b/i) ? 78 : 14, has(/\b(mountain|alps|hills?|volcano|highlands)\b/i) ? 66 : 22, 88,
-      clamp(20 + share('Nature') * 160), has(/\blake\b/i) ? 70 : 12, has(/\bdesert\b/i) ? 72 : 5, alat > 55 || has(/\b(snow|ski|arctic)\b/i) ? 65 : 4, has(/\b(vineyard|wine|countryside|farmland)\b/i) ? 60 : 25];
+      clamp(20 + share('Nature') * 160), has(/\b(old town|temple|museum|heritage|historic|castle|palace|cathedral|monastery|ruins|shrine|medieval)\b/i) ? 75 : 20, has(/\bdesert\b/i) ? 72 : 5, alat > 55 || has(/\b(snow|ski|arctic)\b/i) ? 65 : 4, has(/\b(steppe|grassland|prairie|vineyard|wine|countryside|farmland)\b/i) ? 60 : 25];
     const fsum = Array(8).fill(0); sights.forEach(s => (FEEL_OF[s.category] || []).forEach(i => fsum[i]++));
     const fmax = Math.max(1, ...fsum), feel = fsum.map(v => clamp(45 + 47 * v / fmax));
     const night = share('Nightlife'), energy = clamp(48 + night * 120 + (has(/\b(capital|largest city|metropolis)\b/i) ? 12 : 0));

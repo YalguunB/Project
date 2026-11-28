@@ -15,35 +15,31 @@ function paintGame(){
     if (i === gRound) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current');
     b.setAttribute('aria-label', `Round ${i}, ${ROUNDS[i - 1].key}${done ? ', answered' : ''}`);
   });
+  const bar = $('#gpBar'); bar.style.setProperty('--p', n / 5); bar.setAttribute('aria-valuenow', n); bar.setAttribute('aria-valuetext', `${n} of 5 rounds answered`);
+  $$('.gp-dot').forEach(b => { if (+b.dataset.n === gRound) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
   $$('.gr').forEach(sec => {
     const i = +sec.dataset.n, done = touched.has(i);
     sec.classList.toggle('done', done); sec.classList.toggle('cur', i === gRound);
-    $('.gr-ok', sec).hidden = !done;
     const nx = $('.gr-next', sec);
     if (nx){
-      nx.textContent = done ? 'Next round' : PREFILLED.has(i) ? 'Keep this and continue' : 'Skip this round';
+      nx.textContent = done ? `Next: ${ROUNDS[i].key}` : PREFILLED.has(i) ? 'Keep this and continue' : 'Skip this round';
       nx.classList.toggle('btn-primary', done); nx.classList.toggle('btn-ghost', !done);
     }
   });
-  const bar = $('#gpBar'); bar.style.setProperty('--p', n / 5); bar.setAttribute('aria-valuenow', n);
-  bar.setAttribute('aria-valuetext', `${n} of 5 rounds answered`);
-  $('#gpCount').innerHTML = `<b>${n}</b> of 5 answered`;
-  $('#gpCount').hidden = n === 5; $('#gpGo').hidden = n < 5;
   $('#gStartOver').hidden = n === 0;
-  $('#gSum').textContent = n === 5 ? 'All five rounds answered. Ready when you are.' : n === 0 ? 'Nothing answered yet. You can still go on, and we will use sensible defaults.' : `${n} of 5 rounds answered. Anything you skipped uses a sensible default.`;
+  $('#gSum').textContent = n === 5 ? 'All 5 answered' : n === 0 ? 'Nothing answered yet · defaults will be used' : `${n} of 5 answered · defaults for the rest`;
   $('#gCta').textContent = n === 5 ? 'Reveal my feeling card' : 'See my feeling card';
-  $('#meta').textContent = `${n} of 5 answered`;
 }
 function touch(n){
   if (touched.has(n)) return;
   touched.add(n); paintGame(); if (touched.size === 5) setTimeout(() => SFX.allDone(), 700);
   say(`Round ${n} answered. ${touched.size} of 5 done.`);
 }
-/* the round in view drives the orb: its spot, whether the bag satellites show */
+/* the round in view drives the orb's spot */
 function activate(n){
   if (n === gRound) return;
   gRound = n; paintGame();
-  if (GL.ok){ GL.setBag(bagOn('game') ? S.bag : []); GL.setAnchor(gameAnchor()); GL.kick(.6); }
+  if (GL.ok){ GL.setAnchor(gameAnchor()); GL.kick(.6); }
 }
 function unwatchGame(){ if (gIO){ gIO.disconnect(); gIO = null; } }
 function watchGame(){

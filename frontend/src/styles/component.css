@@ -234,7 +234,6 @@ html.gl .bg {
 .day,
 .dcard,
 .pillar,
-.flow li,
 .postcard,
 .detail,
 .crowd-card {
@@ -246,7 +245,7 @@ html.gl .bg {
 /* ---------- Top bar ---------- */
 .top {
   display: grid;
-  grid-template-columns: auto 1fr auto;
+  grid-template-columns: auto 1fr;
   align-items: center;
   gap: var(--space-4);
   min-height: 56px;
@@ -262,6 +261,14 @@ html.gl .bg {
   padding: 0;
   justify-self: start;
   color: var(--text);
+  transform-origin: left center;
+  transition: transform var(--duration-400) var(--ease-out);
+  &:hover, &:focus-visible {                      /* the logo is the way home: it grows a little when pointed at */
+    transform: scale(1.08);
+  }
+  &:active {
+    transform: scale(1.02);
+  }
 }
 .logo {
   width: 28px;
@@ -274,20 +281,40 @@ html.gl .bg {
     fill: var(--glow);
   }
 }
+/* the trip steps: a bar fixed at the bottom of the screen (it does not scroll with the page) */
 .stages {
+  position: fixed;
+  left: 50%;
+  bottom: max(var(--space-4), env(safe-area-inset-bottom, 0px));
+  transform: translateX(-50%);
+  z-index: calc(var(--z-sticky) + 1);
   display: flex;
-  justify-self: center;
-  gap: var(--space-5);
+  align-items: center;
+  gap: 2px;
+  padding: 4px var(--space-2);
+  border: var(--border-thin);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm, 0 2px 10px rgba(0,0,0,.08));
+  &[hidden] {
+    display: none;
+  }
+}
+html:has(#stages:not([hidden])) .shell {
+  padding-bottom: 96px;                         /* room for the bar */
 }
 .stagebtn {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
+  min-height: 40px;
   background: none;
   border: 0;
-  padding: var(--space-2) 0;
+  border-radius: var(--radius-pill);
+  padding: 0 var(--space-3);
   color: var(--muted);
   font: 500 13px/18px var(--font-body);
+  white-space: nowrap;
   & i {
     width: 10px;
     height: 10px;
@@ -317,11 +344,6 @@ html.gl .bg {
   display: flex;
   align-items: center;
   gap: var(--space-4);
-}
-.meta {
-  color: var(--muted);
-  font: 500 13px/18px var(--font-body);
-  text-align: right;
 }
 .fieldbtn {
   display: inline-flex;
@@ -587,150 +609,7 @@ h2:focus {
   outline: none;
 }
 
-/* progress: a docked band that stays under the top edge while the rounds scroll past */
-.gp {
-  position: sticky;
-  top: env(safe-area-inset-top,0px);
-  z-index: var(--z-sticky);
-  margin-inline: calc(50% - 50vw);
-  width: 100vw;
-  background: color-mix(in srgb,var(--page) 80%,transparent);
-  -webkit-backdrop-filter: blur(var(--blur-18)) saturate(1.3);
-  backdrop-filter: blur(var(--blur-18)) saturate(1.3);
-  border-bottom: var(--border);
-}
-.gp-in {
-  display: grid;
-  grid-template-columns: minmax(0,1fr) auto;
-  grid-template-areas: "steps steps" "bar count";
-  align-items: center;
-  gap: var(--space-2) var(--space-4);
-  width: min(1240px,calc(100% - max(16px,env(safe-area-inset-left,0px)) - max(16px,env(safe-area-inset-right,0px))));
-  margin-inline: auto;
-  padding-block: 10px;
-}
-.gp-steps {
-  grid-area: steps;
-  display: grid;
-  grid-template-columns: repeat(5,minmax(0,1fr));
-  gap: var(--space-2);
-}
-.gp-step {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: var(--space-2);
-  width: 100%;
-  min-width: 0;
-  min-height: 38px;
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-pill);
-  border: var(--border);
-  background: transparent;
-  color: var(--muted);
-  font: 600 13px/1 var(--font-body);
-  transition: border-color var(--duration-250),background var(--duration-250),color var(--duration-250);
-  &:hover {
-    border-color: var(--accent);
-    color: var(--text);
-  }
-}
-.gp-n {
-  position: relative;
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--text-a10);
-  color: var(--text);
-  font: 700 12px/1 var(--font-display);
-  transition: background var(--duration-300),color var(--duration-300);
-  & .ck {
-    display: none;
-    width: 13px;
-    height: 13px;
-  }
-}
-.gp-step {
-  &.done .gp-n {
-    background: var(--accent);
-    color: var(--accent-text);
-  }
-  &.done .gp-n .no {
-    display: none;
-  }
-  &.done .gp-n .ck {
-    display: block;
-  }
-  &.done {
-    color: var(--text);
-  }
-  &[aria-current="step"] {
-    border-color: var(--accent);
-    color: var(--text);
-    background: color-mix(in srgb,var(--accent) 13%,transparent);
-  }
-}
-.gp-l {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.gp-bar {
-  grid-area: bar;
-  height: 6px;
-  border-radius: var(--radius-pill);
-  background: var(--border-color);
-  overflow: hidden;
-  & i {
-    display: block;
-    height: 100%;
-    width: calc(var(--p,0) * 100%);
-    border-radius: inherit;
-    background: var(--accent);
-    transition: width var(--duration-600) var(--ease-out);
-  }
-}
-.gp-count {
-  grid-area: count;
-  color: var(--muted);
-  font: 500 13px/1 var(--font-body);
-  white-space: nowrap;
-  & b {
-    color: var(--text);
-    font-weight: 700;
-  }
-}
-.gp-go {
-  grid-area: count;
-  justify-self: end;
-  min-height: 34px;
-  padding: 0 var(--space-4);
-  font-size: 13px;
-}
-.gp-go[hidden], .gp-count[hidden] {
-  display: none;
-}
 
-/* one round = one screenful (more on small phones) */
-.gr {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-height: calc(100svh - 150px);
-  padding-block: var(--space-7);
-  scroll-margin-top: calc(env(safe-area-inset-top,0px) + 84px);
-}
-.gr-in {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-6);
-  width: 100%;
-}
 .gr-head {
   display: flex;
   flex-direction: column;
@@ -743,21 +622,6 @@ h2:focus {
     color: var(--text-a80);
   }
 }
-.gr-lbl {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-3);
-}
-.gr-ok {
-  min-height: 24px;
-  padding: 0 10px;
-  background: var(--accent);
-  color: var(--accent-text);
-  font-size: 11px;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  font-weight: 600;
-}
 .gr-body {
   display: flex;
   flex-direction: column;
@@ -768,107 +632,17 @@ h2:focus {
 .gr-next {
   margin-top: var(--space-2);
 }
-#gr5 {
-  min-height: 0;
-  padding-bottom: var(--space-5);
-}
-.gfoot {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-5);
-  text-align: center;
-  padding-block: var(--space-5) var(--space-6);
-  margin-inline: auto;
-  max-width: 620px;
-  & .body-l {
-    color: var(--text-a80);
-  }
-}
-/* game look: each round is a card on the page, the steps read like levels */
-.gp-step {
-  min-height: 44px;
-  background: var(--surface-a70);
-  &[aria-current="step"] {
-    background: var(--accent);
-    border-color: var(--accent);
-    color: var(--accent-text);
-    box-shadow: 0 6px 18px -8px var(--accent);
-  }
-  &[aria-current="step"] .gp-n {
-    background: var(--accent-text);
-    color: var(--accent);
-  }
-}
-.gp-bar {
-  height: 8px;
-}
-.gp-title {
-  grid-area: title;
-  white-space: nowrap;
-}
-.gp-acts {
-  grid-area: acts;
-  display: flex;
-  gap: var(--space-2);
-  justify-content: flex-end;
-  & .btn {
-    min-height: 38px;
-    white-space: nowrap;
-  }
-  & [hidden] {
-    display: none;
-  }
-}
-.gp-acts .gp-go {
-  grid-area: auto;
-}
-@media (min-width:861px) {
-  .gp-count {
-    display: none;            /* the top bar already shows "0 of 5 answered" */
-  }
-  .gp-in {
-    grid-template-columns: auto minmax(0,1fr) auto;
-    grid-template-areas: "title steps acts" "bar bar bar";
-    padding-block: 12px 10px;
-  }
-}
-@media (max-width:860px) {
-  .gp-title {
-    display: none;
-  }
-  .gp-in {
-    grid-template-columns: minmax(0,1fr) auto;
-    grid-template-areas: "steps steps" "bar acts";
-  }
-  .gp-acts .btn:not(.gp-go) {
-    padding: 0 var(--space-3);
-  }
-  .gp-count {
-    display: none;
-  }
-}
-.gr {
-  min-height: calc(100svh - 120px);
-  padding-block: var(--space-5);
-}
-.gr-in {
-  max-width: 1240px;
-  margin-inline: auto;
-}
 .gr-head {
   & .display-m {
     font-size: clamp(28px,3vw,42px);
   }
 }
-.gr-lbl {
-  padding: 6px 14px;
-  border-radius: var(--radius-pill);
-  background: var(--text-a10);
-  color: var(--text);
-}
-#gr1 {
-  justify-content: flex-start;
+/* hand-over between rounds: the round in view is in focus, the others step back, and a line ties each round to the next one */
+.gr-next {
+  &.btn-primary::after {
+    content: "↓";
+    margin-left: var(--space-2);
+  }
 }
 
 html.in-game body::before {
@@ -945,36 +719,6 @@ html.in-game body::before {
     opacity: 0;
   }
 }
-.marquee {
-  margin-left: calc(50% - 50vw);
-  width: 100vw;
-  overflow: hidden;
-  white-space: nowrap;
-  padding-block: var(--space-3);
-  user-select: none;
-  -webkit-user-select: none;
-  & .track {
-    display: inline-flex;
-    gap: .45em;
-    will-change: transform;
-    font: 700 clamp(54px,11vw,150px)/1 var(--font-display);
-    letter-spacing: -.05em;
-    & span {
-      display: inline-block;
-      padding-bottom: .12em;
-    }
-    & span:nth-child(4n+1) {
-      color: transparent;
-      -webkit-text-stroke: 1.5px var(--text);
-    }
-    & span.sep {
-      display: inline-flex;
-      align-self: center;
-      padding: 0;
-      -webkit-text-stroke: 0;
-    }
-  }
-}
 .sec-head {
   display: flex;
   flex-direction: column;
@@ -984,7 +728,7 @@ html.in-game body::before {
 }
 .pillars {
   display: grid;
-  grid-template-columns: repeat(3,minmax(0,1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: var(--space-4);
 }
 .pillar {
@@ -1032,42 +776,6 @@ html.in-game body::before {
 .pillar:hover::after, .postcard:hover::after, .dcard:hover::after {
   opacity: 1;
 }
-.grow {
-  padding: var(--space-5) var(--space-6);
-  border-radius: var(--radius-xlarge);
-  background: color-mix(in srgb,var(--glow) 34%,transparent);
-  & b {
-    font-weight: 700;
-  }
-}
-.flow {
-  display: grid;
-  grid-template-columns: repeat(4,minmax(0,1fr));
-  gap: var(--space-3);
-  counter-reset: f;
-  & li {
-    position: relative;
-    padding: var(--space-5);
-    border-radius: var(--radius-large);
-    border: var(--border);
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-  & li::before {
-    counter-increment: f;
-    content: "0" counter(f);
-    font: 700 14px/1 var(--font-display);
-    letter-spacing: .04em;
-    color: var(--accent);
-    margin-bottom: var(--space-4);
-  }
-  & b {
-    font: 700 20px/1.2 var(--font-display);
-    letter-spacing: -.02em;
-  }
-}
-
 /* ---------- Round 1: windows ---------- */
 .arches {
   display: grid;
@@ -1077,24 +785,23 @@ html.in-game body::before {
   max-width: 1160px;
 }
 .arch {
-  & .face {
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-3);
-    padding: 6px 6px 14px;
-    background: transparent;
-    border: 3px solid transparent;
-    border-radius: 50% 50% 24px 24px/36% 36% 24px 24px;
-    transition: border-color var(--duration-250),transform var(--duration-450) var(--ease-out),box-shadow var(--duration-250);
+  & .face {                                       /* the photo fills the whole arch; the name sits on it */
+    position: relative;
+    display: block;
+    padding: 0;
+    background: var(--border-color);
+    border: 0;
+    border-radius: 50% 50% 28px 28px/30% 30% 28px 28px;
+    overflow: hidden;
+    transition: transform var(--duration-450) var(--ease-out),box-shadow var(--duration-250);
   }
   &:hover .face {
     transform: translateY(-8px);
   }
   & .pic {
     position: relative;
-    aspect-ratio: 1/1.12;
-    border-radius: 50% 50% 14px 14px/34% 34% 14px 14px;
-    overflow: hidden;
+    display: block;
+    aspect-ratio: 3/4;
     background: var(--border-color);
   }
 }
@@ -1108,13 +815,6 @@ html.in-game body::before {
     width: 100%;
     height: 100%;
     transition: transform var(--duration-900) var(--ease-out);
-  }
-}
-.photo-credit {
-  text-align: center;
-  font-size: 12px;
-  & a {
-    color: inherit;
   }
 }
 .pic img {
@@ -1134,11 +834,18 @@ html.in-game body::before {
 }
 .arch {
   & .txt {
+    position: absolute;
+    inset: auto 0 0 0;
     display: flex;
     flex-direction: column;
-    gap: 2px;
-    padding: 0 10px;
+    gap: 4px;
+    padding: 64px var(--space-4) var(--space-5);
     text-align: center;
+    color: #fff;
+    background: linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.4) 55%,transparent);
+    & .small {
+      color: rgba(255,255,255,.86);
+    }
   }
   & .nm {
     display: inline-flex;
@@ -1146,26 +853,15 @@ html.in-game body::before {
     align-items: center;
     justify-content: center;
     font: 700 22px/1.2 var(--font-display);
-    letter-spacing: -.03em;
-    & i {
-      display: none;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
+    letter-spacing: -.02em;
   }
-  & input:checked {
-    & +.face {
-      border-color: var(--accent);
-      box-shadow: 0 18px 40px -22px var(--accent);
-    }
-    & +.face .nm {
-      color: var(--accent);
-    }
-    & +.face .nm i {
-      display: inline-block;
-    }
+  & input:checked +.face {                         /* chosen: a ring in the mood's color, lifted */
+    box-shadow: 0 0 0 3px var(--page),0 0 0 6px var(--accent),0 24px 44px -24px var(--accent);
+    transform: translateY(-6px);
+  }
+  & input:focus-visible +.face {
+    outline: var(--focus-ring);
+    outline-offset: 6px;
   }
 }
 
@@ -1259,43 +955,28 @@ html.in-game body::before {
   border-radius: 2px;
   background: var(--text);
 }
-.scale {
-  display: flex;
-  justify-content: space-between;
-  width: min(760px,calc(100% - 22px));
-  margin-right: 22px;
-  align-self: center;
-  color: var(--muted);
-  font: 500 13px/18px var(--font-body);
-}
-.rule {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: 10px 18px;
-  border-radius: var(--radius-pill);
-  border: var(--border);
-  background: color-mix(in srgb,var(--surface) 80%,transparent);
-  color: var(--muted);
-  font: 500 14px/1.3 var(--font-body);
-  text-align: center;
-}
 
 /* ---------- Round 3: bag ---------- */
 .tiles {
   display: grid;
   grid-template-columns: repeat(4,minmax(0,224px));
   justify-content: center;
+  grid-auto-rows: 148px;
   gap: var(--space-4);
   width: 100%;
 }
 .tile {
+  display: block;
+  height: 100%;
   & .face {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
-    align-items: flex-start;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
     padding: var(--space-4);
+    text-align: center;
     border-radius: var(--radius-large);
     background: var(--surface-a78);
     border: var(--border);
@@ -1317,10 +998,10 @@ html.in-game body::before {
   & .nm {
     font: 700 19px/1.2 var(--font-display);
     letter-spacing: -.02em;
+    text-wrap: balance;
   }
-  & .ht {
-    font: 400 14px/1.3 var(--font-body);
-    color: var(--muted);
+  & .face.shake {
+    animation: shake var(--duration-400);
   }
   & input:checked {
     & +.face {
@@ -1331,16 +1012,11 @@ html.in-game body::before {
     & +.face .gl {
       background: color-mix(in srgb,var(--accent-text) 28%,transparent);
     }
-    & +.face .ht {
-      color: var(--accent-text-a82);
-    }
   }
 }
-.packed {
-  transition: transform var(--duration-200);
-  &.shake {
-    animation: shake var(--duration-400);
-  }
+/* a full bag: the tiles left over dim */
+.tiles.full .tile input:not(:checked) + .face {
+  opacity: .55;
 }
 @keyframes shake {
   25% {
@@ -1358,15 +1034,19 @@ html.in-game body::before {
 .sounds {
   display: grid;
   grid-template-columns: repeat(4,minmax(0,1fr));
+  grid-auto-rows: 196px;
   gap: var(--space-4);
   width: 100%;
   max-width: 1120px;
 }
 .sound {
+  display: block;
+  height: 100%;
   & .face {
     display: flex;
     flex-direction: column;
     gap: var(--space-3);
+    height: 100%;
     padding: var(--space-4);
     border-radius: var(--radius-large);
     background: var(--surface-a78);
@@ -1383,7 +1063,8 @@ html.in-game body::before {
   gap: 6px;
   align-items: center;
   justify-content: center;
-  height: 112px;
+  height: 96px;
+  flex: none;
   color: var(--accent);
   & i {
     flex: 1;
@@ -1400,10 +1081,6 @@ html.in-game body::before {
     font: 700 19px/1.2 var(--font-display);
     letter-spacing: -.02em;
   }
-  & .ht {
-    font: 400 14px/1.3 var(--font-body);
-    color: var(--muted);
-  }
   & input:checked {
     & +.face {
       background: var(--accent);
@@ -1412,9 +1089,6 @@ html.in-game body::before {
     }
     & +.face .wave {
       color: var(--accent-text);
-    }
-    & +.face .ht {
-      color: var(--accent-text-a82);
     }
     & +.face .wave i {
       animation: bob var(--duration-1600) ease-in-out infinite alternate;
@@ -1454,10 +1128,28 @@ html.in-game body::before {
   font: 700 clamp(36px,6.4vw,84px)/1.05 var(--font-display);
   letter-spacing: -.045em;
   transition: background var(--duration-400);
+  min-width: 4.2em;
+  text-align: center;
   &.empty {
-    background: transparent;
-    color: var(--muted);
-    box-shadow: inset 0 0 0 3px var(--border-color);
+    background: color-mix(in srgb,var(--accent) 10%,transparent);
+    color: var(--accent);
+    box-shadow: inset 0 0 0 3px var(--accent);
+    border-bottom: 0;
+    &::after {
+      content: '';
+      display: inline-block;
+      width: .06em;
+      height: .8em;
+      margin-left: .05em;
+      vertical-align: -.08em;
+      background: currentColor;
+      animation: caret 1s steps(1) infinite;
+    }
+  }
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
   }
 }
 .sentence .dot {
@@ -1469,23 +1161,26 @@ html.in-game body::before {
 
 /* ---------- Feeling card ---------- */
 .reveal {
-  display: grid;
-  grid-template-columns: minmax(0,460px) minmax(0,1fr);
-  gap: var(--space-8);
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
   padding-top: var(--space-5);
-  min-height: calc(100vh - 200px);
-  min-height: calc(100svh - 200px);
+  min-height: calc(100vh - 264px);
+  min-height: calc(100svh - 264px);       /* the card, its buttons and nothing to scroll to */
 }
 .postcard {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+  gap: var(--space-3);
+  width: min(800px,100%);
   border-radius: var(--radius-xlarge);
   padding: 12px;
   box-shadow: 0 40px 80px -40px var(--text-a60),0 0 0 1.5px var(--border-color);
-  transform: rotate(-1.4deg);
-  will-change: transform;
   & .pic {
-    aspect-ratio: 4/3;
+    min-height: 300px;
     border-radius: var(--radius-large);
     overflow: hidden;
     position: relative;
@@ -1513,7 +1208,89 @@ html.in-game body::before {
   }
   & h1 {
     font-size: clamp(34px,4.4vw,52px);
+    color: var(--accent);
   }
+}
+.pc-win {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--text);
+  font: 600 14px/1.3 var(--font-body);
+}
+.pc-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  margin: var(--space-2) 0 0;
+  padding: var(--space-4) 0 var(--space-2);
+  border-top: var(--border);
+  list-style: none;
+}
+.pc-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+.pc-ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: color-mix(in srgb,var(--glow) 70%,transparent);
+  color: var(--accent);
+}
+.pc-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.pc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-3);
+}
+.pc-k {
+  color: var(--muted);
+  font: 600 12px/1.6 var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+}
+.pc-v {
+  font: 600 16px/1.3 var(--font-body);
+  text-align: right;
+}
+.reveal-acts {
+  flex-wrap: nowrap;
+  justify-content: center;
+  width: 100%;
+  & .btn-primary {
+    flex: 0 1 auto;
+    min-width: 0;
+    padding-inline: 24px;
+    white-space: nowrap;
+  }
+  & .btn-icon {
+    flex: none;
+    width: 56px;
+    padding: 0;
+  }
+}
+.btn-icon {
+  flex: none;
+  width: 56px;
+  padding: 0;
+  background: var(--surface);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .pc-meter {
   display: flex;
@@ -1534,32 +1311,6 @@ html.in-game body::before {
   & .row {
     justify-content: space-between;
     flex-wrap: nowrap;
-  }
-}
-.reveal-copy {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-  align-items: flex-start;
-  min-width: 0;
-}
-.picks {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--space-3) var(--space-5);
-  width: 100%;
-  max-width: 520px;
-  padding: var(--space-5) 0;
-  border-block: var(--border);
-  & dt {
-    color: var(--muted);
-    font: 600 12px/1.6 var(--font-body);
-    text-transform: uppercase;
-    letter-spacing: .08em;
-    padding-top: 2px;
-  }
-  & dd {
-    font: 500 16px/1.5 var(--font-body);
   }
 }
 .copybox {
@@ -1599,9 +1350,19 @@ html.in-game body::before {
 .field {
   display: flex;
   flex-direction: column;
-  gap: var(--space-3);
+  gap: var(--space-4);
+  padding: var(--space-5);
+  border-radius: var(--radius-large);
+  border: var(--border);
+  background: var(--surface-a78);
+  & .field-top .label {
+    color: var(--text);
+    font-weight: 700;
+  }
 }
-.field-top {
+.controls .field-top {
+  max-width: none;
+  flex-direction: row;
   display: flex;
   justify-content: space-between;
   align-items: baseline;
@@ -1705,9 +1466,11 @@ input[type=range]::-moz-range-thumb {
     }
   }
 }
-.months {
+.months,
+.nights,
+.presets {
   display: grid;
-  grid-template-columns: repeat(6,minmax(0,1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: var(--space-2);
   & .chip .face {
     width: 100%;
@@ -1715,33 +1478,30 @@ input[type=range]::-moz-range-thumb {
     padding: 0 8px;
   }
 }
-.stepper {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-4);
-  & button {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: var(--border);
-    background: var(--surface-a78);
-    font: 600 22px/1 var(--font-body);
-    transition: border-color var(--duration-200),background var(--duration-200);
+.presets {
+  grid-template-columns: repeat(5,minmax(0,1fr));
+}
+.nights {
+  grid-template-columns: repeat(3,minmax(0,1fr));
+}
+.fitbar {
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--border-color);
+  overflow: hidden;
+  & i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: var(--accent);
+    transition: width var(--duration-250) var(--ease-out),background var(--duration-250);
   }
-  & button:hover:not(:disabled) {
-    border-color: var(--accent);
-    background: var(--surface);
+  &.ok i {
+    background: var(--positive);
   }
-  & button:disabled {
-    opacity: .4;
-    cursor: not-allowed;
-  }
-  & output {
-    min-width: 110px;
-    text-align: center;
-    font: 700 26px/1 var(--font-display);
-    letter-spacing: -.03em;
-    font-variant-numeric: tabular-nums;
+  &.warn i {
+    background: var(--danger);
   }
 }
 .summary {
@@ -1855,7 +1615,7 @@ input[type=range]::-moz-range-thumb {
   align-items: flex-end;
   line-height: 1;
   & b {
-    font: 700 clamp(44px,5.4vw,64px)/.9 var(--font-display);
+    font: 700 clamp(36px,4.2vw,52px)/.9 var(--font-display);
     letter-spacing: -.06em;
     color: var(--accent);
     font-variant-numeric: tabular-nums;
@@ -1864,7 +1624,10 @@ input[type=range]::-moz-range-thumb {
 .scores {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
+  padding: var(--space-4);
+  border-radius: var(--radius-medium);
+  border: var(--border-thin);
 }
 .score {
   display: grid;
@@ -1902,8 +1665,17 @@ input[type=range]::-moz-range-thumb {
   gap: var(--space-3);
   align-items: baseline;
   flex-wrap: wrap;
-  padding-top: var(--space-3);
+  padding-top: var(--space-4);
   border-top: var(--border-thin);
+  & .cost-main {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  & .cost {
+    font: 700 clamp(28px,3vw,36px)/1 var(--font-display);
+    letter-spacing: -.04em;
+  }
 }
 .status {
   font: 600 14px/1.3 var(--font-body);
@@ -1912,6 +1684,12 @@ input[type=range]::-moz-range-thumb {
   }
   &.warn {
     color: var(--danger);
+  }
+  &.pill {
+    padding: 6px 12px;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb,currentColor 12%,transparent);
+    font-size: 13px;
   }
 }
 .dcard .btn {
@@ -1976,6 +1754,34 @@ input[type=range]::-moz-range-thumb {
   align-self: flex-start;
   margin-left: -12px;
   padding: 0 20px 0 12px;
+}
+.plan-head .head {
+  margin-bottom: 0;
+}
+.plan-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.plan-grid {
+  display: grid;
+  grid-template-columns: minmax(0,.8fr) minmax(0,1.5fr);
+  gap: var(--space-6);
+  align-items: start;
+  margin-top: var(--space-7);
+}
+.plan-side {
+  position: sticky;
+  top: var(--space-5);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.plan-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
 }
 .plan-head .actions {
   display: flex;
@@ -2078,7 +1884,7 @@ input[type=range]::-moz-range-thumb {
 }
 .mgrid {
   display: grid;
-  grid-template-columns: repeat(12,minmax(0,1fr));
+  grid-template-columns: repeat(4,minmax(0,1fr));
   gap: var(--space-2);
 }
 .mcell {
@@ -2087,8 +1893,9 @@ input[type=range]::-moz-range-thumb {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 2px;
-  height: 64px;
+  gap: 4px;
+  height: 60px;
+  white-space: nowrap;
   border-radius: var(--radius-small);
   border: var(--border);
   background: var(--surface-a78);
@@ -3638,79 +3445,6 @@ html.pl-open body {
   }
 }
 
-/* === the earth icon (marquee separator) === */
-.earth {
-  width: .62em;
-  height: .62em;
-  display: block;
-  & .eg-sea {
-    fill: var(--earth-sea);
-  }
-  & .eg-land {
-    fill: var(--earth-land);
-  }
-  & .eg-sand {
-    fill: var(--earth-sand);
-  }
-  & .eg-grid {
-    fill: none;
-    stroke: var(--white);
-    stroke-opacity: .2;
-    stroke-width: 1.2;
-  }
-  & .eg-shine {
-    fill: none;
-    stroke: var(--white);
-    stroke-opacity: .5;
-    stroke-width: 3;
-    stroke-linecap: round;
-  }
-  & .eg-ring {
-    fill: none;
-    stroke: var(--text);
-    stroke-width: 2.4;
-  }
-}
-
-/* === feature: feeling colors (core/feeling-colors.js) === */
-.now-feel {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--space-3);
-  margin-top: var(--space-5);
-  text-align: center;
-  & .chips {
-    justify-content: center;
-  }
-}
-.why-colors {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: var(--space-2) var(--space-4);
-  align-items: start;
-  max-width: 560px;
-  padding: var(--space-4);
-  border-radius: var(--radius-large);
-  border: var(--border);
-  background: var(--surface-a78);
-  & .btn {
-    grid-column: 2;
-    justify-self: start;
-  }
-  & a {
-    color: var(--accent);
-    text-underline-offset: 2px;
-  }
-}
-.wc-swatch {
-  display: block;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: conic-gradient(var(--accent) 0 120deg, var(--glow) 120deg 240deg, var(--border-color) 240deg);
-  box-shadow: 0 0 0 4px var(--surface), 0 0 0 5px var(--border-color);
-}
 
 /* === feature: planner route map === */
 .route-days {
@@ -3793,22 +3527,53 @@ html.pl-open body {
   letter-spacing: .04em;
 }
 
+
 /* === feature: engage === */
 .engage-slot:empty {
   display: none;
 }
 .nudge {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  max-width: 560px;
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-large);
-  border: var(--border);
-  border-left: var(--line-thick) solid var(--accent);
-  background: var(--surface-a78);
+  max-width: 520px;
+  padding: var(--space-5) var(--space-6);
+  border-radius: var(--radius-xlarge);
+  border: var(--border-thin);
+  background: color-mix(in srgb,var(--surface) 62%,transparent);
+  -webkit-backdrop-filter: blur(var(--blur-22)) saturate(1.3);
+  backdrop-filter: blur(var(--blur-22)) saturate(1.3);
+  box-shadow: 0 24px 60px -36px var(--text-a60);
+  overflow: hidden;
+  &::before {                                     /* a soft wash of the mood's glow in the corner */
+    content: "";
+    position: absolute;
+    inset: -40% -20% auto auto;
+    width: 60%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(closest-side,var(--glow-a22),transparent);
+    pointer-events: none;
+  }
+  & .label {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    &::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+  }
+  & .title {
+    font: 600 22px/1.25 var(--font-display);
+    letter-spacing: -.01em;
+  }
   & .row {
-    margin-top: var(--space-2);
+    margin-top: var(--space-3);
   }
 }
 .rv-exp {
@@ -4008,10 +3773,10 @@ html.pl-open body {
     flex: none;
   }
   .mgrid {
-    grid-template-columns: repeat(6,minmax(0,1fr));
+    grid-template-columns: repeat(4,minmax(0,1fr));
   }
   .pillars {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
   .pillar {
     min-height: 0;
@@ -4022,44 +3787,31 @@ html.pl-open body {
   }
 }
 @media (max-width:860px) {
-  .reveal, .two {
+  .two {
     grid-template-columns: 1fr;
     gap: var(--space-6);
   }
   .reveal {
     min-height: 0;
   }
-  .flow {
-    grid-template-columns: 1fr 1fr;
-  }
-  .summary {
-    position: static;
-  }
   .postcard {
+    grid-template-columns: minmax(0,1fr);
     max-width: 460px;
   }
-  .top {
-    grid-template-columns: auto 1fr auto;
-    gap: var(--space-3);
-  }
-  .meta {
-    display: none;
-  }
-  .stages {
-    justify-self: end;
-    gap: var(--space-3);
-  }
-  .stagebtn:not([aria-current="step"]) span {
-    display: none;
-  }
-  .stagebtn {
-    min-width: 28px;
-    min-height: 40px;
-    justify-content: center;
-  }
-  .gr {
+  .postcard .pic {
     min-height: 0;
-    padding-block: var(--space-6);
+    aspect-ratio: 16/6;
+  }
+  .summary,
+  .plan-side {
+    position: static;
+  }
+  .plan-grid {
+    grid-template-columns: minmax(0,1fr);
+    margin-top: var(--space-6);
+  }
+  .top {
+    gap: var(--space-3);
   }
   .intro {
     gap: var(--space-8);
@@ -4070,25 +3822,10 @@ html.pl-open body {
   }
 }
 @media (max-width:620px) {
-  .gp-in {
-    gap: var(--space-2) var(--space-3);
-    padding-block: 8px;
-  }
-  .gp-step {
-    padding: 0;
-    min-height: 40px;
-  }
-  .gp-l {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
+  .reveal-acts .btn-primary svg {
+    display: none;
   }
   /* numbers only; names stay for screen readers */
-  .gp-go {
-    padding: 0 var(--space-3);
-  }
   .gfoot .btn {
     width: 100%;
   }
@@ -4103,7 +3840,13 @@ html.pl-open body {
     grid-template-columns: 1fr;
   }
   .months {
-    grid-template-columns: repeat(4,minmax(0,1fr));
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  .nights {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+  }
+  .presets {
+    grid-template-columns: repeat(3,minmax(0,1fr));
   }
   .battery {
     height: 92px;
@@ -4132,7 +3875,7 @@ html.pl-open body {
   .foot.split .fine {
     text-align: left;
   }
-  .flow {
+  .pillars {
     grid-template-columns: 1fr;
   }
   .panel {
@@ -4149,13 +3892,6 @@ html.pl-open body {
   }
   .wave {
     height: 84px;
-  }
-  .picks {
-    grid-template-columns: 1fr;
-    gap: 2px;
-  }
-  .picks dd {
-    margin-bottom: var(--space-2);
   }
   .fieldbtn {
     padding: 0 12px;
@@ -4223,23 +3959,6 @@ html.pl-open body {
     }
   }
 }
-@media (max-width:1180px) {
-  /* the account and language buttons need the room: the archetype line goes first */
-  .meta {
-    display: none;
-  }
-}
-@media (max-width:1000px) {
-  /* step names: only the current one keeps its label (as on tablets) */
-  .stagebtn:not([aria-current="step"]) span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-}
 @media (max-width:680px) {
   /* then the word beside the logo (the button keeps its aria-label) */
   .wordmark {
@@ -4259,30 +3978,20 @@ html.pl-open body {
     padding: 0 8px;
   }
 }
-@media (max-width:380px) {
-  .stages .stagebtn {
-    min-width: 20px;
+@media (max-width:620px) {
+  /* phones: only the current step keeps its name (the others stay for screen readers) */
+  .stagebtn:not([aria-current="step"]) {
+    padding: 0 var(--space-2);
+    & span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
   }
 }
 @media (max-width:440px) {
-  .stagebtn {
-    min-width: 28px;
-    min-height: 40px;
-    justify-content: center;
-    padding: 0;
-  }
-  .stagebtn span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-  /* dots only; labels stay for screen readers */
-  .stages {
-    gap: 0;
-  }
   .top {
     gap: var(--space-2);
   }
@@ -4309,29 +4018,6 @@ html.pl-open body {
   .hero {
     min-height: 0;
     padding-block: var(--space-6);
-  }
-  .gr {
-    padding-block: var(--space-5);
-    min-height: 0;
-  }
-  .gp-in {
-    grid-template-columns: minmax(200px,340px) minmax(60px,1fr) auto;
-    grid-template-areas: "steps bar acts";
-    padding-block: 6px;
-  }
-  .gp-title {
-    display: none;
-  }
-  .gp-step {
-    padding: 0;
-    min-height: 36px;
-  }
-  .gp-l {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
   }
   /* numbers only; names stay for screen readers */
   .cost-big {
@@ -4364,9 +4050,6 @@ html.pl-open body {
     animation-duration: .01ms!important;
     animation-iteration-count: 1!important;
     transition-duration: .01ms!important;
-  }
-  .marquee .track {
-    transform: none!important;
   }
 }
 
@@ -5139,5 +4822,287 @@ html.creating body {
   & .err {
     color: var(--brand-warn, #b3261e);
     font-size: 14px;
+  }
+}
+
+/* === the game: one round per screen. The rounds are the rail on the right, the trip steps are the bar at the bottom === */
+html.in-game {
+  scroll-snap-type: y mandatory;
+  --gp-h: 65px;                                 /* height of the game bar */
+  scroll-padding-top: var(--gp-h);
+}
+html.in-game .shell {
+  gap: 0;
+  padding-bottom: 0;
+}
+html.in-game .top {                             /* the site header stays at the top of the page; the game bar takes over when it scrolls away */
+  scroll-snap-align: start;
+}
+.game {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-top: 0;
+}
+.game-head {                                    /* the title stays for screen readers; the rounds bar says where we are */
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.gr {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--gp-h));       /* exactly what is left under the game bar */
+  padding: var(--space-4) 0 96px;               /* ...and above the bottom bar */
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.gr-in {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(12px,3svh,32px);
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  transition: opacity var(--duration-450) ease,transform var(--duration-450) var(--ease-out);
+}
+.gr:not(.cur) .gr-in {
+  opacity: .3;
+  transform: scale(.98);
+}
+.gr-head {
+  gap: var(--space-2);
+  & .display-m {
+    font-size: clamp(24px,4.4svh,42px);
+  }
+}
+.gr-body {
+  gap: clamp(10px,2.4svh,24px);
+}
+.gfoot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3) var(--space-4);
+  padding: var(--space-5) 0 96px;               /* a slim strip under round 5, clear of the bottom bar */
+  scroll-snap-align: end;
+}
+.gnote {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: var(--border);
+  background: var(--surface);
+  color: var(--text-a80);
+  font: 500 14px/1.3 var(--font-body);
+  &::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+}
+
+/* the game bar: a band that takes the header's place when the site header scrolls away. Steps, progress and the game's own buttons live only here. */
+.gp {
+  position: sticky;
+  top: env(safe-area-inset-top,0px);
+  z-index: var(--z-sticky);
+  margin-inline: calc(50% - 50vw);
+  width: 100vw;
+  background: var(--page);
+  border-bottom: var(--border);
+}
+.gp-in {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  grid-template-areas: "title steps acts";
+  align-items: center;
+  gap: var(--space-4);
+  width: min(1240px,calc(100% - 32px));
+  margin-inline: auto;
+  padding-block: 10px;
+}
+.gp-title {
+  grid-area: title;
+  white-space: nowrap;
+}
+.gp-steps {
+  grid-area: steps;
+  display: grid;
+  grid-template-columns: repeat(5,minmax(0,1fr));
+  gap: var(--space-2);
+}
+.gp-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 var(--space-3);
+  border: var(--border);
+  border-radius: var(--radius-pill);
+  background: var(--surface);
+  color: var(--muted);
+  font: 600 13px/1 var(--font-body);
+  transition: border-color var(--duration-250),background var(--duration-250),color var(--duration-250);
+  &:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+  &.done {
+    color: var(--text);
+  }
+  &[aria-current="step"] {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--accent-text);
+  }
+}
+.gp-l {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.gp-n {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--text-a10);
+  color: var(--text);
+  font: 700 12px/1 var(--font-display);
+  transition: background var(--duration-300),color var(--duration-300);
+  & .ck {
+    display: none;
+    width: 13px;
+    height: 13px;
+  }
+}
+.gp-step {
+  &.done .gp-n {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+  &.done .gp-n .no {
+    display: none;
+  }
+  &.done .gp-n .ck {
+    display: block;
+  }
+  &[aria-current="step"] .gp-n {
+    background: var(--accent-text);
+    color: var(--accent);
+  }
+}
+.gp-acts {
+  grid-area: acts;
+  display: flex;
+  gap: var(--space-2);
+  justify-content: flex-end;
+  & .btn {
+    min-height: 38px;
+    white-space: nowrap;
+  }
+  & [hidden] {
+    display: none;
+  }
+}
+.gp-bar {                                       /* progress: a line along the bottom edge of the band */
+  position: absolute;
+  inset: auto calc(50% - 50vw) -1px;
+  height: 3px;
+  background: var(--border-color);
+  overflow: hidden;
+  & i {
+    display: block;
+    height: 100%;
+    width: calc(var(--p,0) * 100%);
+    background: var(--accent);
+    transition: width var(--duration-600) var(--ease-out);
+  }
+}
+
+/* the rail on the right edge: only the numbers, to show where we are */
+.gp-side {
+  position: fixed;
+  right: max(var(--space-3), env(safe-area-inset-right, 0px));
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: var(--z-sticky);
+  & ol {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: var(--space-1);
+    border: var(--border-thin);
+    border-radius: 28px;
+    background: var(--surface);
+  }
+}
+.gp-dot {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--muted);
+  &[aria-current="step"] {
+    color: var(--text);
+  }
+}
+.gp-dot .gp-n {
+  background: none;
+}
+.gp-dot[aria-current="step"] .gp-n {
+  background: var(--accent);
+  color: var(--accent-text);
+}
+@media (max-width:860px) {
+  html.in-game {
+    --gp-h: 105px;
+  }
+  .gp-title {
+    display: none;
+  }
+  .gp-in {
+    grid-template-columns: minmax(0,1fr);
+    grid-template-areas: "steps" "acts";
+    gap: var(--space-2);
+  }
+  .gp-acts {
+    justify-content: space-between;
+  }
+}
+@media (max-width:620px) {
+  .gp-step:not([aria-current="step"]) {
+    padding: 0 var(--space-1);
+    & .gp-l {
+      display: none;
+    }
+  }
+  .gp-dot {
+    width: 30px;
+    height: 30px;
   }
 }

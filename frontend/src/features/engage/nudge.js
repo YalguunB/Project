@@ -19,7 +19,7 @@ function whenText(t){
 }
 
 function nudgeHTML(){
-  const p = profile; if (!p) return '';
+  const p = profile; if (!p || !BE.account) return '';          // nothing personal until the traveler is signed in
   const seg = segmentOf(p), n = tripsTaken(p).length, ask = nextAsk(p);
   const label = seg === 'seasoned' ? `Seasoned traveler · ${n} trips` : seg === 'once' || p.visits > 1 ? 'Welcome back' : 'Your next trip';
   let title, body, btns = '';
@@ -54,11 +54,7 @@ function nudgeHTML(){
       + (seg === 'seasoned' ? ' You know how it works, so skip the game and go straight to your budget.' : '');
     btns = seg === 'seasoned' ? '<button class="btn btn-primary btn-sm" data-act="skip">Skip to budget</button>' : '';
   }
-  else if (p.visits > 1){
-    title = 'Good to see you again';
-    body = 'The feeling game takes about a minute, and nothing gets booked here, so plan freely.';
-  }
-  else return '';                                       // a first visit: the page itself is the welcome
+  else return '';                                       // nothing real to say (a first or plain return visit): the page itself is the welcome
   const cd = ask && ask.kind === 'upcoming' && ask.trip.day ? Math.ceil((tripStart(ask.trip) - Date.now()) / DAY_MS) : null;
   if (cd != null && cd > 0) return `<aside class="nudge nudge-count nudge-${seg}" data-seg="${seg}"><div class="cd-num" aria-hidden="true"><b>${cd}</b><span>${plural(cd, 'day', 'days')}</span></div><div class="cd-body"><p class="label accent">Countdown · ${esc(destById(ask.trip.dest).name)}</p><p class="title">${esc(title)}</p><p class="small muted">${esc(body)}</p>${btns ? `<div class="row">${btns}</div>` : ''}</div></aside>`;
   return `<aside class="nudge nudge-${seg}" data-seg="${seg}"><p class="label accent">${esc(label)}</p><p class="title">${esc(title)}</p><p class="small muted">${esc(body)}</p>${btns ? `<div class="row">${btns}</div>` : ''}</aside>`;

@@ -1,12 +1,12 @@
 /* ===================================================================
-   tokens-brand.css — MoodTrip's brand is its moods, all in earth tones: five from the window you pick and four from how you feel
-   (color psychology, see frontend/src/core/feeling-colors.js).
+   tokens-brand.css — MoodTrip's brand is its moods: one color for each window you can pick (sea, mountain, city, forest, history, desert,
+   snow, steppe), and nothing else changes the page color.
    Each mood hands the ten color roles a primitive color. The page switches
    mood with <html data-mood="…">; "start" is the default (no attribute).
    Keep visuals/gl.js MOODS in step with these.
    =================================================================== */
 @layer brand {
-:root {                         /* before the game: neutral grey and white, so the first color the traveler sees comes from their feeling */
+:root {                         /* before the window is picked: neutral grey and white, so the first color comes from the window */
   --brand-bg: var(--stone-50);
   --brand-surface: var(--white);
   --brand-ink: var(--stone-900);
@@ -19,108 +19,108 @@
   --brand-warn: var(--rust-600);
   --scheme: light;
 }
-:root[data-mood="tide"] {       /* sea-facing: lagoon stone */
-  --brand-bg: var(--lagoon-200);
-  --brand-surface: var(--lagoon-50);
-  --brand-ink: var(--lagoon-900);
-  --brand-muted: var(--lagoon-800);
-  --brand-accent: var(--lagoon-600);
-  --brand-accent-ink: var(--white);
-  --brand-glow: var(--lagoon-400);
-  --brand-line: var(--lagoon-300);
-  --brand-ok: var(--leaf-800);
-  --brand-warn: var(--rust-600);
+:root[data-mood="tide"] {       /* sea: open water, turquoise */
+  --brand-bg: #D5EBF1;
+  --brand-surface: #F1F9FB;
+  --brand-ink: #0E2C39;
+  --brand-muted: #2D5465;
+  --brand-accent: #0E6A88;
+  --brand-accent-ink: #FFFFFF;
+  --brand-glow: #5FBBD2;
+  --brand-line: #A9D3DF;
+  --brand-ok: #1F7A4D;
+  --brand-warn: #B24A2A;
   --scheme: light;
 }
-:root[data-mood="dusk"] {       /* city at night: umber and lamplight */
-  --brand-bg: var(--umber-800);
-  --brand-surface: var(--umber-600);
-  --brand-ink: var(--umber-50);
-  --brand-muted: var(--umber-100);
-  --brand-accent: var(--umber-300);
-  --brand-accent-ink: var(--umber-900);
-  --brand-glow: var(--umber-400);
-  --brand-line: var(--umber-500);
-  --brand-ok: var(--leaf-300);
-  --brand-warn: var(--rust-300);
+:root[data-mood="dusk"] {       /* city at night: midnight blue, neon */
+  --brand-bg: #0F1226;
+  --brand-surface: #1A1F3D;
+  --brand-ink: #EEF0FF;
+  --brand-muted: #B9BEDF;
+  --brand-accent: #F062B4;
+  --brand-accent-ink: #1A0B1E;
+  --brand-glow: #7A4FD6;
+  --brand-line: #343B6E;
+  --brand-ok: #7CE3B0;
+  --brand-warn: #FF9B8A;
   --scheme: dark;
 }
-:root[data-mood="ember"] {      /* mountain: fired clay */
-  --brand-bg: var(--clay-200);
-  --brand-surface: var(--clay-50);
-  --brand-ink: var(--clay-900);
-  --brand-muted: var(--clay-800);
-  --brand-accent: var(--clay-600);
-  --brand-accent-ink: var(--white);
-  --brand-glow: var(--clay-400);
-  --brand-line: var(--clay-300);
-  --brand-ok: var(--leaf-700);
-  --brand-warn: var(--rust-800);
+:root[data-mood="ember"] {       /* mountain: slate rock and thin air */
+  --brand-bg: #DFE2E8;
+  --brand-surface: #F5F6F9;
+  --brand-ink: #1D2330;
+  --brand-muted: #434C5E;
+  --brand-accent: #4A5A73;
+  --brand-accent-ink: #FFFFFF;
+  --brand-glow: #93A0B8;
+  --brand-line: #BCC4D2;
+  --brand-ok: #2E7A4F;
+  --brand-warn: #B24A2A;
   --scheme: light;
 }
-:root[data-mood="forest"] {     /* forest edge: olive grove */
-  --brand-bg: var(--olive-200);
-  --brand-surface: var(--olive-50);
-  --brand-ink: var(--olive-900);
-  --brand-muted: var(--olive-800);
-  --brand-accent: var(--olive-600);
-  --brand-accent-ink: var(--white);
-  --brand-glow: var(--olive-400);
-  --brand-line: var(--olive-300);
-  --brand-ok: var(--leaf-800);
-  --brand-warn: var(--rust-600);
+:root[data-mood="forest"] {       /* forest: deep green */
+  --brand-bg: #DAE7D4;
+  --brand-surface: #F2F8EE;
+  --brand-ink: #13301B;
+  --brand-muted: #335A3E;
+  --brand-accent: #2B7A4B;
+  --brand-accent-ink: #FFFFFF;
+  --brand-glow: #78BA89;
+  --brand-line: #B3D1B0;
+  --brand-ok: #1F7A4D;
+  --brand-warn: #B24A2A;
   --scheme: light;
 }
-:root[data-mood="sun"] {   /* feeling low or wanting lightness: warm yellow, linked with optimism */
-  --brand-bg: var(--sun-200);
-  --brand-surface: var(--sun-50);
-  --brand-ink: var(--sun-900);
-  --brand-muted: var(--sun-800);
-  --brand-accent: var(--sun-600);
-  --brand-accent-ink: var(--white);
-  --brand-glow: var(--sun-400);
-  --brand-line: var(--sun-300);
-  --brand-ok: var(--leaf-700);
-  --brand-warn: var(--rust-600);
+:root[data-mood="sun"] {       /* desert: warm sand and orange */
+  --brand-bg: #F8DDB5;
+  --brand-surface: #FFF5E2;
+  --brand-ink: #3B2008;
+  --brand-muted: #6A4116;
+  --brand-accent: #B04F0A;
+  --brand-accent-ink: #FFFFFF;
+  --brand-glow: #F0A04A;
+  --brand-line: #EBC187;
+  --brand-ok: #4F7A2E;
+  --brand-warn: #A8402E;
   --scheme: light;
 }
-:root[data-mood="calm"] {   /* stressed or wanting rest: soft blue, linked with calm */
-  --brand-bg: var(--sky-200);
-  --brand-surface: var(--sky-50);
-  --brand-ink: var(--sky-900);
-  --brand-muted: var(--sky-800);
-  --brand-accent: var(--sky-600);
-  --brand-accent-ink: var(--white);
-  --brand-glow: var(--sky-400);
-  --brand-line: var(--sky-300);
-  --brand-ok: var(--leaf-800);
-  --brand-warn: var(--rust-600);
+:root[data-mood="calm"] {       /* history: sandstone, marble and old bronze */
+  --brand-bg: #EDE2CE;
+  --brand-surface: #FAF6EC;
+  --brand-ink: #33281A;
+  --brand-muted: #5C4C35;
+  --brand-accent: #8A6420;
+  --brand-accent-ink: #FFFFFF;
+  --brand-glow: #D6BC82;
+  --brand-line: #D3C3A0;
+  --brand-ok: #4F7A2E;
+  --brand-warn: #A8402E;
   --scheme: light;
 }
-:root[data-mood="rose"] {   /* lonely or wanting closeness: warm rose */
-  --brand-bg: var(--rose-200);
-  --brand-surface: var(--rose-50);
-  --brand-ink: var(--rose-900);
-  --brand-muted: var(--rose-800);
-  --brand-accent: var(--rose-600);
-  --brand-accent-ink: var(--white);
-  --brand-glow: var(--rose-400);
-  --brand-line: var(--rose-300);
-  --brand-ok: var(--leaf-700);
-  --brand-warn: var(--rust-600);
+:root[data-mood="rose"] {       /* steppe: sunlit grass, olive gold */
+  --brand-bg: #EBEAC2;
+  --brand-surface: #FAF9E8;
+  --brand-ink: #2A2F10;
+  --brand-muted: #555B23;
+  --brand-accent: #647312;
+  --brand-accent-ink: #FFFFFF;
+  --brand-glow: #CDD052;
+  --brand-line: #D5D69A;
+  --brand-ok: #3E7A2E;
+  --brand-warn: #A8402E;
   --scheme: light;
 }
-:root[data-mood="plum"] {   /* wanting inspiration or pride: lavender, linked with imagination */
-  --brand-bg: var(--plum-200);
-  --brand-surface: var(--plum-50);
-  --brand-ink: var(--plum-900);
-  --brand-muted: var(--plum-800);
-  --brand-accent: var(--plum-600);
-  --brand-accent-ink: var(--white);
-  --brand-glow: var(--plum-400);
-  --brand-line: var(--plum-300);
-  --brand-ok: var(--leaf-800);
-  --brand-warn: var(--rust-600);
+:root[data-mood="plum"] {       /* snow: ice and northern lights */
+  --brand-bg: #E5EBF6;
+  --brand-surface: #F6F8FD;
+  --brand-ink: #1A2240;
+  --brand-muted: #444F79;
+  --brand-accent: #4A5DCB;
+  --brand-accent-ink: #FFFFFF;
+  --brand-glow: #A8B7F0;
+  --brand-line: #BFCBEA;
+  --brand-ok: #2E7A4F;
+  --brand-warn: #B24A2A;
   --scheme: light;
 }
 }

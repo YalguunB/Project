@@ -5,8 +5,7 @@ document.addEventListener('change', e => {
   const t = e.target;
   if (t.name === 'window') SFX.window(t.value);
   else if (t.name === 'sound') SFX.soundtrack(t.value);
-  else if (t.name === 'feel') SFX.feel(t.value);
-  else if (t.name === 'now') SFX.nowFeel(t.value);
+  else if (t.name === 'feel') SFX.feel(t.value);
   else if (t.name === 'bag'){ if (t.checked) SFX.pack(); else if ($$('input[name="bag"]:checked').length >= 3) SFX.full(); else SFX.unpack(); }
 });
 ACT.sound = el => {

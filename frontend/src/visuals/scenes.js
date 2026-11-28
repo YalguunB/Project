@@ -104,6 +104,13 @@ const ICON = {
   shoes:     '<path d="M4 4.5h5.5V10c0 1.6 1 2.7 2.6 3.2l4.6 1.4c2 .6 3.3 1.6 3.3 3.4V19H4z"/><path d="M4 16h16.5M7 7.2h2.5M7 9.8h2.5"/>',
   phones:    '<path d="M5 15v-3a7 7 0 0 1 14 0v3"/><rect x="3.5" y="14" width="4" height="6.5" rx="1.6"/><rect x="16.5" y="14" width="4" height="6.5" rx="1.6"/>',
   sketch:    '<path d="M4 20l1-4L16.5 4.5a2.1 2.1 0 0 1 3 3L8 19z"/><path d="M14.5 6.5l3 3"/>',
-  party:     '<path d="M8.5 4L3.5 7l2 4 2.5-1V20h8V10l2.5 1 2-4-5-3c-.5 1.6-1.9 2.5-3.5 2.5S9 5.6 8.5 4z"/>'
+  party:     '<path d="M8.5 4L3.5 7l2 4 2.5-1V20h8V10l2.5 1 2-4-5-3c-.5 1.6-1.9 2.5-3.5 2.5S9 5.6 8.5 4z"/>',
+  /* the feeling card */
+  bolt:      '<path d="M13 3L5.5 13.5H11L10 21l7.5-10.5H12z"/>',
+  bag:       '<path d="M6 8h12l1 12H5z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/>',
+  note:      '<path d="M9 18V6l10-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/>',
+  share:     '<circle cx="18" cy="5.5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="18.5" r="2.5"/><path d="M8.2 10.8l7.6-4.1M8.2 13.2l7.6 4.1"/>',
+  redo:      '<path d="M4 12a8 8 0 0 1 14-5.3L20 9"/><path d="M20 4v5h-5"/><path d="M20 12a8 8 0 0 1-14 5.3L4 15"/><path d="M4 20v-5h5"/>',
+  arrow:     '<path d="M5 12h14M13 6l6 6-6 6"/>'
 };
 const icon = id => `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[id]}</svg>`;
