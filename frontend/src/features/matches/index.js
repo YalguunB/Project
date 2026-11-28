@@ -1,6 +1,6 @@
 "use strict";
 /* features/matches/index.js — Matches: entry points. */
-VIEWS.matches = () => { const R = rank().slice(0, 3);
+VIEWS.matches = () => { const ALL = rank(), R = ALL.slice(0, 3), REST = ALL.slice(3);
     const lvlWord = ['off season', 'a good month', 'a best month'];
     return `<section aria-labelledby="h1">
     <header class="head">${backBtn()}<h1 class="display-l" id="h1" tabindex="-1" data-split>Three places that feel like you.</h1>
@@ -17,6 +17,29 @@ VIEWS.matches = () => { const R = rank().slice(0, 3);
         <p class="status pill ${over ? 'warn' : 'ok'}">${over ? `${money(diff)} over budget` : `${money(diff)} under budget`}</p></div>
       <button class="btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}" data-act="plan" data-id="${r.d.id}" data-cursor="Plan">Plan this trip</button></div></article>`; }).join('')}
     </div>
+    ${REST.length ? morePlacesHTML(REST) : ''}
     </section>`; };
+/* every other place, ranked: hidden until "See more places" */
+function morePlacesHTML(rest){
+  return `<div class="more-places" data-fade>
+    <button class="btn btn-secondary more-toggle" data-act="moreplaces" aria-expanded="false" aria-controls="moreList">See ${rest.length} more ${plural(rest.length, 'place', 'places')}</button>
+    <div id="moreList" class="more-list" hidden>
+      <h2 class="heading">Other places, ranked</h2>
+      <ol>${rest.map((r, i) => { const over = r.cost.total > S.budget;
+        return `<li class="mrow"><span class="mrank tnum">#${i + 4}</span>
+          <div class="mpic">${r.d.photo ? destPic(r.d, 320) : scene(r.d.scene)}</div>
+          <div class="minfo"><b class="title">${esc(r.d.name)}</b><span class="small muted">${esc(r.d.country)} · ${esc(r.d.blurb)}</span>
+            <span class="mbars"><span>Feeling <b class="tnum">${r.feel}</b></span><span>Month <b class="tnum">${r.month}</b></span><span>Budget <b class="tnum">${r.budget}</b></span></span></div>
+          <div class="mcost"><b class="tnum">${money(r.cost.total)}</b><span class="fine ${over ? 'warn' : ''}">${over ? 'Over budget' : 'In budget'}</span></div>
+          <div class="mpct"><b class="tnum">${r.match}%</b><span class="caption muted">match</span></div>
+          <button class="btn btn-ghost btn-sm" data-act="plan" data-id="${r.d.id}">Plan it</button></li>`; }).join('')}</ol>
+    </div></div>`;
+}
+ACT.moreplaces = el => {
+  const list = $('#moreList'), open = list.hidden; list.hidden = !open;
+  el.setAttribute('aria-expanded', String(open));
+  el.textContent = open ? 'Show fewer places' : `See ${$$('.mrow', list).length} more ${plural($$('.mrow', list).length, 'place', 'places')}`;
+  if (open) list.scrollIntoView({ behavior:'smooth', block:'start' });
+};
 ACT.report = el => openReport(el.dataset.id);
 ACT.closesheet = () => closeSheet();

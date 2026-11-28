@@ -335,6 +335,11 @@ const MN_STRINGS = {
   "{0} under budget": "төсвөөс {0} хэмнэлттэй",
   "{0} over budget": "төсвөөс {0} хэтэрсэн",
   "Plan this trip": "Энэ аяллыг төлөвлөх",
+  "Other places, ranked": "Бусад газрууд, тохирлоор",
+  "Show fewer places": "Цөөн газар харуулах",
+  "Over budget": "Төсвөөс хэтэрсэн",
+  "In budget": "Төсөвт багтсан",
+  "Plan it": "Төлөвлөх",
   "{0} is a best month here": "{0} энд хамгийн тохиромжтой сар",
   "{0} is a good month here": "{0} энд сайн сар",
   "{0} is off season here": "{0} энд улирлын бус сар",
@@ -894,7 +899,8 @@ const MN_RULES = [
   [/^of (\$[\d,]+)$/, m => `${m[1]}-аас`],
   // "Stays $735" in the cost split
   [/^([A-Za-z][A-Za-z ]+) (\$[\d,]+)$/, (m, tr) => `${tr(m[1])} ${m[2]}`],
-  // "Day 3" on a saved plan
+  // "See 2 more places" under the matches
+  [/^See (\d+) more places?$/, m => `Өөр ${m[1]} газрыг харах`],
   [/^Day (\d+)$/, m => `${m[1]}-р өдөр`],
   // "In 7 months" on a saved plan
   [/^In (\d+) months$/, m => `${m[1]} сарын дараа`],
