@@ -638,6 +638,18 @@ const MN_STRINGS = {
   "Not reviewed yet": "Үнэлээгүй",
   "Write review": "Сэтгэгдэл бичих",
   "Edit review": "Сэтгэгдэл засах",
+  "Your reviews": "Таны сэтгэгдлүүд",
+  "Arrive": "Ирэх",
+  "Review": "Үнэлэх",
+  "Edit": "Засах",
+  "Leave": "Буцах",
+  "This month": "Энэ сард",
+  "Next month": "Дараа сард",
+  "Plans": "Төлөвлөгөө",
+  "City": "Хот",
+  "Cities": "Хот",
+  "Next trip": "Дараагийн аялал",
+  "Places reviewed": "Үнэлсэн газар",
   "{0} · New review": "{0} · Шинэ сэтгэгдэл",
   "{0} · Your review": "{0} · Таны сэтгэгдэл",
   "Update review": "Сэтгэгдэл шинэчлэх",
@@ -928,6 +940,12 @@ const MN_RULES = [
   [/^of (\$[\d,]+)$/, m => `${m[1]}-аас`],
   // "Stays $735" in the cost split
   [/^([A-Za-z][A-Za-z ]+) (\$[\d,]+)$/, (m, tr) => `${tr(m[1])} ${m[2]}`],
+  // "Day 3" on a saved plan
+  [/^Day (\d+)$/, m => `${m[1]}-р өдөр`],
+  // "In 7 months" on a saved plan
+  [/^In (\d+) months$/, m => `${m[1]} сарын дараа`],
+  // "$120 on stops"
+  [/^(\$[\d,]+) on stops$/, m => `Зогсоолуудад ${m[1]}`],
   // "Day 1 · 10:00 am"
   [/^Day (\d+) · (.+)$/, (m, tr) => `${m[1]}-р өдөр · ${tr(m[2])}`],
 ];
