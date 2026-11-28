@@ -20,6 +20,7 @@ BE.init().then(async ok => {
   updateFieldCount();
   await loadProfile();                       // works without the database too (this browser only)
   avatarOnIdentity();
+  { const slot = $('#resumeSlot'); if (slot){ slot.innerHTML = resumeBtn(); FX.bind(slot); } }   // the account (if any) is known now
   if (!ok) return;
   const t = cleanTrip(await BE.loadTrip());
   if (t){ saved = t; const slot = $('#resumeSlot'); if (slot){ slot.innerHTML = resumeBtn(); FX.bind(slot); } }

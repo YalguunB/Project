@@ -122,8 +122,9 @@
   --graphite-900: #1F1F1F;
 
   /* type */
-  --font-display: 'Bricolage Grotesque','Manrope','Helvetica Neue',Arial,system-ui,sans-serif;
-  --font-body: 'DM Sans','Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  /* both carry the full Cyrillic set, Mongolian Ө and Ү included (Google Fonts cyrillic-ext) */
+  --font-display: 'Geologica','Onest','Helvetica Neue',Arial,system-ui,sans-serif;
+  --font-body: 'Onest',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
 
   /* space */
   --space-1: 4px;

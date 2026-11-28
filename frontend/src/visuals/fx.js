@@ -55,22 +55,7 @@ const FX = (() => {
     els.forEach((el, i) => { el._rise = true; el._d = (i % 4) * .06; gsap.set(el, { y:46, opacity:0 }); io.observe(el); });
   }
 
-  /* ---------- marquee that speeds up with scrolling ---------- */
-  function marquee(root){
-    const track = $('.marquee .track', root);
-    if (!track || !hasG || REDUCED) return;
-    let x = 0, last = scrollY, vel = 0;
-    const tick = () => {
-      if (!track.isConnected){ gsap.ticker.remove(tick); return; }
-      const dy = scrollY - last; last = scrollY; vel += (dy - vel) * .1;
-      x -= .55 + Math.abs(vel) * .22;
-      const w = track.scrollWidth / 2; if (x <= -w) x += w;
-      track.style.transform = `translate3d(${x}px,0,0)`;
-    };
-    gsap.ticker.add(tick);
-  }
-
-  api.bind = root => { rise(root); marquee(root); };
+  api.bind = root => { rise(root); };
 
   /* ---------- page curtain: a color block with a curved lip sweeps the screen while the view swaps ---------- */
   api.curtain = (label, bg, ink, swap) => {

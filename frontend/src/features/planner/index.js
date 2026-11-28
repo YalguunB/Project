@@ -18,8 +18,15 @@ ACT.rmstop = el => {
     const next = S.plan.days[k].stops[Math.min(i, S.plan.days[k].stops.length - 1)];
     refreshPlan(next ? `.grip[data-id="${next.id}"]` : `[data-act="adder"][data-day="${k}"]`); say(`Removed ${s.title}.`);
   };
-ACT.save = async () => {
-    const trip = { v:1, window:S.window, energy:S.energy, bag:S.bag, sound:S.sound, feel:S.feel, now:S.now, colors:S.colors, budget:S.budget, style:S.style, month:S.month, nights:S.nights, destId:S.dest.id, plan:S.plan };
+let planGateSkipped = false;           // chose "this browser only" once: do not ask again until they reload
+/* the second place that asks to sign in (the first is the feeling card): saving the finished plan, unless they skipped the game's account step already */
+ACT.save = () => {
+  if (BE.canAccount && !BE.account && !planGateSkipped){ openAuth('login', savePlan, 'plan'); return; }
+  savePlan();
+};
+ACT.savelocal = () => { planGateSkipped = true; closeSheet(); savePlan(); };
+async function savePlan(){
+    const trip = { v:1, window:S.window, energy:S.energy, bag:S.bag, sound:S.sound, feel:S.feel, budget:S.budget, style:S.style, month:S.month, nights:S.nights, destId:S.dest.id, plan:S.plan };
     const where = []; let dbErr = null;
     if (BE.account){                                        // signed in: one of the account's plans (the same one again on the next save)
       try { S.planId = await BE.savePlan({ id:S.planId, name:S.planId ? '' : `${S.dest.name} · ${MONTH_FULL[S.month]}`, trip }); where.push('your account'); } catch (e) { dbErr = e; }
@@ -30,8 +37,8 @@ ACT.save = async () => {
     const c = cleanTrip(trip); if (c && where.length){ saved = c; recordTrip(trip); }
     if (dbErr && dbErr.code === 'plans_full'){ toast(BE.explain(dbErr)); return; }
     if (where.length){ celebrate(where.includes('your account') ? 'in your account' : 'in this browser'); if (dbErr) toast('The shared database could not be reached.'); return; }
-    toast(where.length ? `Plan saved to ${where.join(' and ')}.${dbErr ? ' The shared database could not be reached.' : BE.account ? ' Find it in My plans.' : BE.canAccount ? ' Sign in to keep it in your account.' : ''}` : dbErr ? BE.explain(dbErr) : 'This browser blocks saving here. Your plan is still on screen.');
-  };
+    toast(where.length ? `Plan saved to ${where.join(' and ')}.${dbErr ? ' The shared database could not be reached.' : BE.account ? ' Find it in My plans.' : ''}` : dbErr ? BE.explain(dbErr) : 'This browser blocks saving here. Your plan is still on screen.');
+  }
 ACT.resume = () => { if (!saved) return; restoreTrip(saved); go('planner'); };
 AFTER.planner = () => { mountRouteMap(); };
 ACT.mapday = el => {

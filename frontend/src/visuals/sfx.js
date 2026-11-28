@@ -1,8 +1,8 @@
 "use strict";
 /* visuals/sfx.js — Sounds for the feeling game, made live with the Web Audio API (no sound files to download).
 
-   Every answer has a short sound that matches it: waves for the sea, wind on the mountain, birds at the forest edge, a hum for
-   the city at night; a tick that climbs with the battery; a zip when you pack; a few seconds of each soundtrack in round 4;
+   Every answer has a short sound that matches it: waves and gulls for the sea, wind and an echo on the mountain, a cuckoo in the forest, traffic for the city at night,
+   bells and footsteps for the old town, a reed flute in the desert, crunching boots in the snow, a horse-head fiddle on the steppe; a tick that climbs with the battery; a zip when you pack; a few seconds of each soundtrack in round 4;
    a chime for each feeling; and a little fanfare when a plan is saved.
    Sounds start only after a click or a key (browsers require it), stay quiet, and can be switched off with the speaker
    button in the game bar; the choice is remembered. */
@@ -47,46 +47,135 @@ const SFX = (() => {
   }
   function newScene(vol){ stopScene(.25); const g = bus(vol); scene = { g }; return g; }
 
-  /* ---------- round 1: the view from the window (about 3 seconds each) ---------- */
-  const bird = (out, t, base = 2800) => { for (let i = 0; i < 3; i++) tone(out, { f:base * (1 + Math.random() * .3), to:base * 1.6, t:t + i * .11, a:.005, hold:.02, rel:.07, peak:.05 }); };
+  /* small helpers: a value that drifts (wind), a wobble on a pitch (a voice, a string), a bell, a footstep */
+  const wander = (p, t, dur, lo, hi, n = 7) => { p.setValueAtTime(lo + (hi - lo) * Math.random(), t); for (let i = 1; i <= n; i++) p.linearRampToValueAtTime(lo + (hi - lo) * Math.random(), t + dur * i / n); };
+  const vib = (o, t, dur, rate = 5.5, depth = 5) => { const l = ctx.createOscillator(), g = ctx.createGain(); l.frequency.value = rate; g.gain.value = depth; l.connect(g); g.connect(o.frequency); l.start(t); l.stop(t + dur + .1); };
+  const wind = (out, t, dur, lo, hi, q, peak) => noise(out, { t, dur, type:'bandpass', f:lo, q, peak, a:dur * .35, rel:dur * .35, sweep:(p, s) => wander(p, s, dur, lo, hi) });
+  const bell = (out, t, f0, peak = .12, decay = 3.2) => [[.5, 1], [1, .8], [1.19, .5], [1.5, .35], [2, .45], [2.5, .25], [3, .2], [4.1, .12]].forEach(([r, a]) => tone(out, { f:f0 * r, t, a:.004, hold:0, rel:decay / (.6 + r * .5), peak:peak * a }));
+  const step = (out, t, f, peak = .09) => noise(out, { t, dur:.1, type:'bandpass', f, q:1.4, peak, a:.003, rel:.07 });
+  const gull = (out, t, peak = .05) => { const o = tone(out, { f:1700, to:2300, type:'triangle', t, a:.02, hold:.12, rel:.28, peak }); vib(o, t, .5, 28, 60); };
+  const song = (out, t, base) => [1, 1.25, 1.12, 1.5, 1.33].forEach((m, i) => tone(out, { f:base * m, to:base * m * (i % 2 ? .85 : 1.25), t:t + i * .09, a:.004, hold:.03, rel:.05, peak:.045 }));
+  const cuckoo = (out, t) => [[784, 0], [622, .38]].forEach(([f, d]) => tone(out, { f, to:f * .98, t:t + d, a:.02, hold:.18, rel:.12, peak:.08 }));
+
+  /* ---------- round 1: the view from the window (about 4-5 seconds each) ---------- */
   const WINDOW = {
-    sea(g, t){ [0, 1.3].forEach(d => noise(g, { t:t + d, dur:1.8, f:400, peak:.35, a:.8, rel:.9, sweep:(p, s) => { p.linearRampToValueAtTime(1400, s + .8); p.linearRampToValueAtTime(300, s + 1.8); } })); tone(g, { f:1900, to:1500, t:t + .5, a:.02, hold:.1, rel:.25, peak:.02 }); },
-    mountain(g, t){ noise(g, { t, dur:3, type:'bandpass', f:500, q:6, peak:.5, a:1, rel:1.2, sweep:(p, s) => { p.linearRampToValueAtTime(900, s + 1.4); p.linearRampToValueAtTime(420, s + 3); } }); tone(g, { f:1320, to:1180, t:t + 1, a:.05, hold:.3, rel:.6, peak:.025 }); },
-    city(g, t){ tone(g, { f:55, type:'sawtooth', t, a:.4, hold:2, rel:.6, peak:.04 }); noise(g, { t, dur:3, f:300, peak:.12, a:.5, rel:.8 }); tone(g, { f:392, type:'square', t:t + 1.1, a:.01, hold:.12, rel:.1, peak:.03 }); tone(g, { f:494, type:'square', t:t + 1.3, a:.01, hold:.18, rel:.1, peak:.03 }); noise(g, { t:t + 1.6, dur:1.2, type:'bandpass', f:600, q:2, peak:.12, a:.5, rel:.6, sweep:(p, s) => p.linearRampToValueAtTime(200, s + 1.2) }); },
-    forest(g, t){ noise(g, { t, dur:3, type:'highpass', f:3000, peak:.04, a:.6, rel:.8 }); bird(g, t + .2); bird(g, t + 1, 3400); bird(g, t + 1.9, 2500); tone(g, { f:660, to:560, t:t + 1.4, a:.05, hold:.15, rel:.3, peak:.04 }); },
-    lake(g, t){ for (let i = 0; i < 6; i++) noise(g, { t:t + i * .45 + Math.random() * .1, dur:.4, f:600, peak:.12, a:.08, rel:.3 }); tone(g, { f:740, to:988, t:t + .8, a:.3, hold:.5, rel:.8, peak:.05 }); },
-    desert(g, t){ noise(g, { t, dur:3, type:'bandpass', f:250, q:3, peak:.4, a:1.2, rel:1.2 }); tone(g, { f:110, t, a:1, hold:1, rel:1, peak:.05 }); tone(g, { f:165, t:t + .4, a:1, hold:.8, rel:1, peak:.03 }); },
-    snow(g, t){ noise(g, { t, dur:3, type:'highpass', f:2500, peak:.08, a:1, rel:1 }); [88, 91, 95, 100, 96].forEach((n, i) => tone(g, { f:midi(n), t:t + .3 + i * .35, a:.005, hold:.02, rel:1.2, peak:.05 })); },
-    fields(g, t){ for (let i = 0; i < 10; i++) tone(g, { f:4200, type:'triangle', t:t + i * .28, a:.005, hold:.06, rel:.05, peak:.02 }); bird(g, t + .5, 2200); bird(g, t + 1.7, 2600); }
+    /* waves that rise, break and slide back, foam hiss on top, a gull */
+    sea(g, t){
+      [0, 2.1].forEach(d => {
+        noise(g, { t:t + d, dur:2.7, f:350, q:.5, peak:.4, a:1.1, rel:1.3, sweep:(p, s) => { p.linearRampToValueAtTime(1700, s + 1.1); p.linearRampToValueAtTime(320, s + 2.7); } });
+        noise(g, { t:t + d + .7, dur:2, type:'highpass', f:3200, peak:.07, a:.7, rel:1.1 });
+      });
+      noise(g, { t, dur:4.8, f:180, peak:.08, a:.5, rel:1 });
+      gull(g, t + 2.4); gull(g, t + 3.3, .03);
+    },
+    /* thin wind in gusts, and a horn-like call that echoes across the valley */
+    mountain(g, t){
+      wind(g, t, 4.6, 380, 900, 5, .4); wind(g, t + .5, 4, 1000, 1900, 3, .1);
+      const dl = ctx.createDelay(1), fb = ctx.createGain(), lp = ctx.createBiquadFilter(), call = ctx.createGain();
+      dl.delayTime.value = .42; fb.gain.value = .38; lp.type = 'lowpass'; lp.frequency.value = 1400;
+      dl.connect(lp); lp.connect(fb); fb.connect(dl); dl.connect(g); call.connect(g); call.connect(dl);
+      [[392, 0], [523, .28]].forEach(([f, d]) => tone(call, { f, t:t + 1.2 + d, a:.04, hold:.18, rel:.3, peak:.07 }));
+    },
+    /* the street at night: traffic rumble, a car passing, a horn, the buzz of neon, a far siren */
+    city(g, t){
+      noise(g, { t, dur:4.4, f:260, peak:.16, a:.7, rel:1, sweep:(p, s) => wander(p, s, 4.4, 180, 380) });
+      tone(g, { f:50, type:'sawtooth', t, a:.5, hold:3, rel:.8, peak:.025 });
+      noise(g, { t:t + .9, dur:1.7, type:'bandpass', f:500, q:2.5, peak:.14, a:.8, rel:.8, sweep:(p, s) => { p.exponentialRampToValueAtTime(1400, s + .8); p.exponentialRampToValueAtTime(350, s + 1.7); } });
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1800; lp.connect(g);
+      [415, 523].forEach(f => tone(lp, { f, type:'square', t:t + 2.3, a:.015, hold:.22, rel:.12, peak:.025 }));
+      tone(g, { f:120, type:'sawtooth', t:t + .2, a:.3, hold:3.2, rel:.6, peak:.012 });
+      tone(g, { f:700, to:1000, t:t + 3, a:.2, hold:.8, rel:.5, peak:.012 });
+    },
+    /* leaves in the wind, a cuckoo, and songbirds answering each other */
+    forest(g, t){
+      wind(g, t, 4.6, 2200, 3200, 1.2, .07);
+      cuckoo(g, t + .3); cuckoo(g, t + 1.6);
+      song(g, t + .9, 3300); song(g, t + 2.4, 2700); song(g, t + 3.2, 3600);
+    },
+    /* bells over the roofs, slow footsteps on cobbles, a murmur of people far away */
+    history(g, t){
+      bell(g, t + .1, 196, .13); bell(g, t + 1.6, 247, .11);
+      [.4, .95, 1.55, 2.05, 2.7, 3.25].forEach((d, i) => { step(g, t + d, 900 + (i % 2) * 250); tone(g, { f:140, to:90, t:t + d, a:.002, hold:.01, rel:.07, peak:.05 }); });
+      noise(g, { t, dur:4.4, type:'bandpass', f:600, q:.9, peak:.03, a:1, rel:1.2 });
+    },
+    /* a hot dry wind with blowing sand, a low drone, and a lone reed flute */
+    desert(g, t){
+      wind(g, t, 4.6, 200, 520, 2.5, .3);
+      noise(g, { t, dur:4.6, type:'highpass', f:1800, peak:.07, a:1.8, rel:1.6 });
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200; lp.connect(g);
+      [[69, .9, .5], [67, 1.5, .4], [66, 1.95, .4], [63, 2.4, .5], [62, 2.95, 1.1]].forEach(([n, d, l]) => { const o = tone(lp, { f:midi(n), type:'triangle', t:t + d, a:.08, hold:l * .5, rel:l, peak:.05 }); vib(o, t + d, l * 1.6 + .1); });
+      tone(g, { f:midi(38), t, a:1.2, hold:2.5, rel:1, peak:.03 });
+    },
+    /* cold wind, boots crunching in snow, a few ice-bright notes */
+    snow(g, t){
+      noise(g, { t, dur:4.6, type:'highpass', f:1800, peak:.09, a:1.4, rel:1.6, sweep:(p, s) => wander(p, s, 4.6, 1500, 3200) });
+      wind(g, t, 4.6, 300, 520, 2, .12);
+      [.6, 1.15, 1.7, 2.25, 2.8, 3.35].forEach((d, i) => { const x = t + d + (i % 2) * .03; step(g, x, 2600 + (i % 3) * 300, .1); noise(g, { t:x + .03, dur:.12, type:'lowpass', f:900, peak:.07, a:.003, rel:.09 }); });
+      [96, 103, 100, 108].forEach((n, i) => tone(g, { f:midi(n), t:t + 1.2 + i * .5, a:.003, hold:.01, rel:.9, peak:.018 }));
+    },
+    /* wind through the grass, a far gallop, a horse-head fiddle (morin khuur) playing a short tune, a lark */
+    fields(g, t){
+      wind(g, t, 4.8, 600, 1400, .9, .16);
+      noise(g, { t, dur:4.8, type:'highpass', f:3500, peak:.04, a:1.5, rel:1.6 });
+      for (let k = 0; k < 3; k++) [0, .14, .28].forEach(d => { const x = t + .6 + k * .75 + d; tone(g, { f:95, to:55, t:x, a:.002, hold:.01, rel:.1, peak:.045 }); noise(g, { t:x, dur:.06, type:'lowpass', f:700, peak:.04, a:.002, rel:.04 }); });
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1500; lp.Q.value = 1; lp.connect(g);
+      [[69, 1.1, .6], [67, 1.7, .55], [64, 2.25, .6], [62, 2.85, 1.5]].forEach(([n, d, l]) => { const o = tone(lp, { f:midi(n), type:'sawtooth', t:t + d, a:.06, hold:l * .5, rel:l, peak:.05 }); vib(o, t + d, l * 1.6 + .1, 5, 4); });
+      tone(lp, { f:midi(50), type:'sawtooth', t:t + .9, a:.3, hold:2.6, rel:1, peak:.025 });
+      song(g, t + .4, 3200);
+    }
   };
   /* ---------- round 4: a few seconds of each soundtrack ---------- */
   const SOUNDTRACK = {
+    /* seaside lo-fi: soft chords, a lazy melody, a swung beat, vinyl crackle and waves underneath */
     lofi(g, t){
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1200; lp.connect(g);
-      [[57, 60, 64, 67], [53, 57, 60, 64]].forEach((ch, k) => ch.forEach(n => tone(lp, { f:midi(n), type:'triangle', t:t + k * 1.6, a:.05, hold:1.2, rel:.5, peak:.05, detune:Math.random() * 12 - 6 })));
-      noise(g, { t, dur:3.2, type:'highpass', f:5000, peak:.025, a:.1, rel:.3 });
-      for (let i = 0; i < 4; i++) tone(g, { f:70, to:45, t:t + i * .8, a:.005, hold:.02, rel:.25, peak:.25 });
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1500; lp.connect(g);
+      [[53, 57, 60, 64], [52, 55, 59, 62]].forEach((ch, k) => ch.forEach(n => {
+        tone(lp, { f:midi(n), type:'triangle', t:t + k * 2.2, a:.02, hold:.3, rel:1.8, peak:.05, detune:Math.random() * 10 - 5 });
+        tone(lp, { f:midi(n + 12), t:t + k * 2.2, a:.01, hold:.05, rel:.9, peak:.015 });
+      }));
+      [[72, 0], [69, .55], [67, 1.1], [64, 1.9], [67, 2.75], [71, 3.3], [69, 3.9]].forEach(([n, d]) => tone(lp, { f:midi(n), t:t + d, a:.01, hold:.08, rel:.7, peak:.055 }));
+      [0, 1.65, 2.2, 3.85].forEach(d => tone(g, { f:90, to:45, t:t + d, a:.004, hold:.02, rel:.25, peak:.3 }));
+      [.55, 1.1, 2.75, 3.3, 4.4].forEach(d => noise(g, { t:t + d, dur:.16, type:'bandpass', f:1800, q:.8, peak:.1, a:.003, rel:.12 }));
+      for (let i = 0; i < 16; i++) noise(g, { t:t + i * .275, dur:.05, type:'highpass', f:7000, peak:.035, a:.002, rel:.04 });
+      noise(g, { t, dur:4.8, type:'highpass', f:6000, peak:.02, a:.3, rel:.5 });
+      [.2, 2.6].forEach(d => noise(g, { t:t + d, dur:2.3, f:300, q:.5, peak:.13, a:1, rel:1.1, sweep:(p, s) => { p.linearRampToValueAtTime(1300, s + 1); p.linearRampToValueAtTime(300, s + 2.3); } }));
     },
+    /* a street brass band: tuba on the beat, chord stabs off it, trumpet on top, snare and a closing roll */
     brass(g, t){
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200; lp.Q.value = 2; lp.connect(g);
-      [[60, 64, 67], [62, 65, 69], [64, 67, 71], [65, 69, 72]].forEach((ch, k) => ch.forEach(n => tone(lp, { f:midi(n), type:'sawtooth', t:t + k * .45, a:.03, hold:.15 + (k === 3) * .6, rel:.2, peak:.05 })));
-      for (let i = 0; i < 6; i++) noise(g, { t:t + i * .45, dur:.12, type:'highpass', f:1500, peak:.1, a:.005, rel:.1 });
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2400; lp.Q.value = 1.5; lp.connect(g);
+      const bs = ctx.createBiquadFilter(); bs.type = 'lowpass'; bs.frequency.value = 420; bs.connect(g);
+      const b = .4;
+      [41, 48, 41, 48, 43, 50, 43, 50, 41, 48, 38, 43].forEach((n, i) => tone(bs, { f:midi(n), type:'sawtooth', t:t + i * b, a:.015, hold:.1, rel:.2, peak:.2 }));
+      for (let i = 0; i < 12; i++){
+        if (i % 2) [[60, 64, 67], [62, 65, 69]][Math.floor(i / 4) % 2].forEach(n => tone(lp, { f:midi(n), type:'sawtooth', t:t + i * b, a:.01, hold:.08, rel:.14, peak:.035 }));
+        if (i % 2) noise(g, { t:t + i * b, dur:.14, type:'bandpass', f:2200, q:.8, peak:.1, a:.003, rel:.1 });
+        else tone(g, { f:100, to:50, t:t + i * b, a:.004, hold:.02, rel:.2, peak:.28 });
+      }
+      const tp = ctx.createBiquadFilter(); tp.type = 'bandpass'; tp.frequency.value = 1500; tp.Q.value = .8; tp.connect(g);
+      [[72, 0, .35], [76, .4, .35], [79, .8, .35], [81, 1.2, .55], [79, 1.9, .2], [76, 2.2, .2], [74, 2.5, .35], [72, 2.9, .9]].forEach(([n, d, h]) => { const o = tone(tp, { f:midi(n), type:'sawtooth', t:t + d, a:.03, hold:h, rel:.15, peak:.11 }); vib(o, t + d, h, 5.5, 5); });
+      for (let i = 0; i < 8; i++) noise(g, { t:t + 3.9 + i * .1, dur:.1, type:'bandpass', f:2000, q:.8, peak:.1 + i * .01, a:.002, rel:.07 });
     },
+    /* rain on old streets: a temple bell, a few plucked notes on a pentatonic scale, drops */
     rain(g, t){
-      noise(g, { t, dur:3.2, f:2500, peak:.18, a:.5, rel:.8 });
-      for (let i = 0; i < 40; i++) tone(g, { f:1800 + Math.random() * 2600, to:900, t:t + Math.random() * 3, a:.002, hold:.005, rel:.04, peak:.03 });
-      tone(g, { f:70, t:t + 1.2, a:.6, hold:.4, rel:1.2, peak:.06 });            // distant thunder
+      noise(g, { t, dur:4.8, type:'bandpass', f:3200, q:.6, peak:.17, a:.6, rel:1 });
+      noise(g, { t, dur:4.8, f:600, peak:.05, a:.6, rel:1 });
+      for (let i = 0; i < 46; i++) tone(g, { f:1800 + Math.random() * 2600, to:900, t:t + Math.random() * 4.6, a:.002, hold:.005, rel:.04, peak:.03 });
+      bell(g, t + .1, 196, .13, 4);
+      [[74, .5], [79, 1.1], [76, 1.6], [81, 2.3], [79, 2.8], [83, 3.5], [81, 4.1]].forEach(([n, d]) => { tone(g, { f:midi(n), type:'triangle', t:t + d, a:.003, hold:0, rel:1, peak:.1 }); tone(g, { f:midi(n + 12), t:t + d, a:.002, hold:0, rel:.4, peak:.03 }); });
+      bell(g, t + 3.4, 262, .06, 3);
     },
+    /* aurora synths: slow wide chords opening up, shimmering notes in an echo, a deep drone, thin wind */
     synth(g, t){
-      const dl = ctx.createDelay(); dl.delayTime.value = .3; const fb = ctx.createGain(); fb.gain.value = .35; dl.connect(fb); fb.connect(dl); dl.connect(g);
-      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(600, t); lp.frequency.linearRampToValueAtTime(2600, t + 3); lp.connect(g); lp.connect(dl);
-      [57, 64, 69, 72, 76, 72, 69, 64, 55, 62, 67, 71].forEach((n, i) => tone(lp, { f:midi(n), type:'sawtooth', t:t + i * .2, a:.005, hold:.06, rel:.12, peak:.06 }));
-      tone(g, { f:midi(33), type:'sawtooth', t, a:.1, hold:2.2, rel:.4, peak:.05 });
+      const dl = ctx.createDelay(1); dl.delayTime.value = .38; const fb = ctx.createGain(); fb.gain.value = .45; dl.connect(fb); fb.connect(dl); dl.connect(g);
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(500, t); lp.frequency.linearRampToValueAtTime(2400, t + 3.2); lp.frequency.linearRampToValueAtTime(900, t + 4.8); lp.connect(g);
+      [[57, 60, 64, 71], [53, 57, 60, 64]].forEach((ch, k) => ch.forEach(n => [-8, 8].forEach(dt => tone(lp, { f:midi(n), type:'sawtooth', t:t + k * 2.2, a:1.2, hold:.8, rel:1.6, peak:.018, detune:dt }))));
+      [[81, 1], [84, 1.4], [88, 1.8], [91, 2.2], [88, 2.9], [84, 3.3], [86, 3.7], [83, 4.1]].forEach(([n, d]) => { const o = tone(g, { f:midi(n), t:t + d, a:.01, hold:.05, rel:1.1, peak:.05 }); const s = ctx.createGain(); s.gain.value = .6; o.connect(s); s.connect(dl); });
+      tone(g, { f:midi(33), t, a:.8, hold:3.4, rel:1, peak:.09 });
+      wind(g, t, 4.8, 1800, 3200, 4, .03);
     }
   };
   /* ---------- round 5: one chime per feeling (major and bright for "alive", soft and low for "rested") ---------- */
   const FEEL_NOTES = { rested:[60, 64, 67], inspired:[62, 66, 69, 73], free:[67, 71, 74, 79], close:[60, 63, 67, 70], alive:[64, 68, 71, 76], lighter:[72, 76, 79, 84], curious:[62, 65, 69, 72], proud:[55, 62, 67, 71] };
-  const NOW_NOTE = { low:57, stressed:59, tired:55, lonely:58, restless:61, okay:64, good:67 };
 
   const api = {
     get on(){ return on; },
@@ -99,7 +188,6 @@ const SFX = (() => {
     window(id){ if (!audio() || !WINDOW[id]) return; WINDOW[id](newScene(.9), now() + .02); },
     soundtrack(id){ if (!audio() || !SOUNDTRACK[id]) return; SOUNDTRACK[id](newScene(.8), now() + .02); },
     feel(id){ if (!audio()) return; const g = bus(.8), t = now(); (FEEL_NOTES[id] || [60, 64, 67]).forEach((n, i) => { tone(g, { f:midi(n), t:t + i * .07, a:.005, hold:.05, rel:1.4, peak:.07 }); tone(g, { f:midi(n + 12), t:t + i * .07, a:.005, hold:.02, rel:.6, peak:.015 }); }); },
-    nowFeel(id){ if (!audio()) return; tone(bus(), { f:midi(NOW_NOTE[id] || 64), type:'triangle', a:.005, hold:.04, rel:.35, peak:.12 }); },
     /* the battery: a tick every 5%, higher as the level climbs, plus a little zap at the top */
     _lastStep: -1,
     battery(v){

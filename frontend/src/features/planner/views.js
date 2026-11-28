@@ -12,35 +12,38 @@ function plannerHTML(){
     : `${MONTH_FULL[S.month]} is off season for ${d.name}${br ? `. Best time: ${br}` : ''}.`;
   return `
   <div class="plan-head">
-    <div class="head" style="margin:0">
-      <button class="btn btn-ghost btn-sm btn-back" data-act="tomatches">← Back to matches</button>
-      <p class="label accent" data-fade>Step 4 of 4 · your plan</p>
+    <div class="head">
+      ${backBtn()}
       <h1 class="display-l" id="h1" tabindex="-1" data-split>${d.name}, ${d.country}</h1>
-      <p class="body-l muted" data-fade>${n} ${n === 1 ? 'night' : 'nights'} · ${MONTH_FULL[S.month]} · ${A.name} · ${A.lvl.label.toLowerCase()} energy · ${A.lvl.per} stops a day</p>
+      <div class="plan-tags" data-fade><span class="tag">${n} ${n === 1 ? 'night' : 'nights'}</span><span class="tag">${MONTH_FULL[S.month]}</span><span class="tag">${A.name}</span><span class="tag">${A.lvl.per} stops a day</span></div>
     </div>
-    <div class="actions" data-fade><button class="btn btn-secondary btn-sm" data-act="reset">Reset</button><button class="btn btn-secondary btn-sm" data-act="addday">Add a day</button>${BE.account ? '<button class="btn btn-ghost btn-sm" data-act="myplans">My plans</button>' : ''}<button class="btn btn-primary btn-sm" data-act="save">${S.planId ? 'Save changes' : 'Save plan'}</button></div>
+    <div class="actions" data-fade><button class="btn btn-secondary btn-sm" data-act="reset">Reset</button>${BE.account ? '<button class="btn btn-ghost btn-sm" data-act="myplans">My plans</button>' : ''}<button class="btn btn-primary btn-sm" data-act="save">${S.planId ? 'Save changes' : 'Save plan'}</button></div>
   </div>
-  <div style="display:flex;flex-direction:column;gap:16px;margin-top:32px">
-    <div class="panel" data-pop>
-      <div class="cost-top"><div><p class="label muted">Estimated cost · per person</p><p class="cost-big">${money(C.total)} <span>of ${money(S.budget)}</span></p></div>
-        <p class="status ${over ? 'warn' : 'ok'}" role="status">${over ? `Over budget · ${money(-left)} over` : tight ? `Within budget, but tight · ${money(left)} left` : `Within budget · ${money(left)} left`}</p></div>
-      <div class="cost-bar-wrap"><div class="cbar" role="img" aria-label="Cost split: ${COST_PARTS.map(([l, k]) => `${l} ${money(C[k])}`).join(', ')}">
-        ${COST_PARTS.map(([l, k, c]) => `<i style="width:${C[k] / scale * 100}%;background:${c}"></i>`).join('')}
-        <span class="mark ${markPct > 92 ? 'end' : ''}" style="left:calc(${markPct}% - 1px)"></span></div></div>
-      <div class="legend">${COST_PARTS.map(([l, k, c]) => `<span><i style="background:${c}"></i>${l} <b>${money(C[k])}</b></span>`).join('')}</div>
-      <p class="fine">Flights not included. Stops are priced for the “${STYLE[styleIdx()].name}” style. Prototype data is illustrative.</p>
-    </div>
-    <div class="panel" data-pop>
-      <div class="cost-top"><div><p class="label muted">Best time to go · ${d.name}</p><p class="title" style="margin-top:4px">${verdict}</p></div><p class="small muted">Tap a month to try it</p></div>
-      <div class="mgrid" role="radiogroup" aria-label="Travel month">
-      ${MONTHS.map((m, i) => { const l = mlevel(d.months[i]); return `<button class="mcell ${['off', 'good', 'best'][l]} ${i === S.month ? 'sel' : ''}" role="radio" aria-checked="${i === S.month}" data-act="month" data-m="${i}" aria-label="${MONTH_FULL[i]}, ${['off season', 'good', 'best'][l]}">${m}<small>${['Off', 'Good', 'Best'][l]}</small></button>`; }).join('')}
+  <div class="plan-grid">
+    <aside class="plan-side">
+      <div class="panel" data-pop>
+        <div class="cost-top"><div><p class="label muted">Estimated cost · per person</p><p class="cost-big">${money(C.total)} <span>of ${money(S.budget)}</span></p></div></div>
+        <p class="status pill ${over ? 'warn' : 'ok'}" role="status">${over ? `Over budget · ${money(-left)} over` : tight ? `Within budget, but tight · ${money(left)} left` : `Within budget · ${money(left)} left`}</p>
+        <div class="cost-bar-wrap"><div class="cbar" role="img" aria-label="Cost split: ${COST_PARTS.map(([l, k]) => `${l} ${money(C[k])}`).join(', ')}">
+          ${COST_PARTS.map(([l, k, c]) => `<i style="width:${C[k] / scale * 100}%;background:${c}"></i>`).join('')}
+          <span class="mark ${markPct > 92 ? 'end' : ''}" style="left:calc(${markPct}% - 1px)"></span></div></div>
+        <div class="legend">${COST_PARTS.map(([l, k, c]) => `<span><i style="background:${c}"></i>${l} <b>${money(C[k])}</b></span>`).join('')}</div>
+        <p class="fine">Flights not included. Stops are priced for the “${STYLE[styleIdx()].name}” style. Prototype data is illustrative.</p>
       </div>
-    </div>
-    <div class="panel" data-pop id="crowdPanel">${crowdPanelHTML(d)}</div>
-    ${routePanelHTML()}
-    <div class="days">
-      ${P.days.map(dayHTML).join('')}
-      <button class="add-day" data-act="addday">＋ Add a day</button>
+      <div class="panel" data-pop>
+        <div class="cost-top"><div><p class="label muted">Best time to go · ${d.name}</p><p class="title">${verdict}</p></div></div>
+        <div class="mgrid" role="radiogroup" aria-label="Travel month">
+        ${MONTHS.map((m, i) => { const l = mlevel(d.months[i]); return `<button class="mcell ${['off', 'good', 'best'][l]} ${i === S.month ? 'sel' : ''}" role="radio" aria-checked="${i === S.month}" data-act="month" data-m="${i}" aria-label="${MONTH_FULL[i]}, ${['off season', 'good', 'best'][l]}">${m}<small>${['Off', 'Good', 'Best'][l]}</small></button>`; }).join('')}
+        </div>
+      </div>
+    </aside>
+    <div class="plan-main">
+      ${routePanelHTML()}
+      <div class="days">
+        ${P.days.map(dayHTML).join('')}
+        <button class="add-day" data-act="addday">＋ Add a day</button>
+      </div>
+      <div class="panel" data-pop id="crowdPanel">${crowdPanelHTML(d)}</div>
     </div>
   </div>`;
 }

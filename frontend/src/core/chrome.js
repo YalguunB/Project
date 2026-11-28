@@ -2,7 +2,7 @@
 /* core/chrome.js — Chrome: mood, 3D scene sync, stage nav, render and go(). */
 /* ---------- chrome: mood, 3D scene sync, stage nav ---------- */
 function moodFor(stage){
-  return stage === 'intro' ? 'start' : stage === 'field' ? 'dusk' : stage === 'game' ? (picked || S.now || touched.has(5) ? archetype().mood : 'start') : archetype().mood;
+  return stage === 'intro' ? 'start' : stage === 'field' ? 'dusk' : picked ? archetype().mood : 'start';    // the page color is the chosen window's
 }
 /* re-color the page (and the 3D scene) for the current answers; the traveler cheers when the colors are lifting a low mood */
 function applyMood(stage = S.stage){
@@ -20,7 +20,7 @@ function gameAnchor(){
   // pinned to the screen (no scroll drift), so the traveler never slides under the round's cards
   return gRound === 2 ? { x:a.x, y:a.y, s:a.s * (.72 + S.energy / 100 * .5), pin:true } : { ...a, pin:true };
 }
-const bagOn = stage => stage === 'game' ? gRound >= 3 : BAG_STAGES.has(stage);
+const bagOn = stage => BAG_STAGES.has(stage);
 function pushTraits(){ if (GL.ok) GL.setTraits({ window:S.window, energy:S.energy, sound:S.sound, feel:S.feel }); }
 function syncGL(stage){
   if (!GL.ok) return;
@@ -28,7 +28,7 @@ function syncGL(stage){
   pushTraits();
   GL.setBag(bagOn(stage) ? S.bag : []);
   GL.setAnchor(stage === 'game' ? gameAnchor() : anchorFor(stage));
-  GL.setOrbVisible(stage !== 'field');
+  GL.setOrbVisible(stage !== 'field' && stage !== 'game' && stage !== 'card');   // no traveler on the game page or the card
   GL.setFieldMode(stage === 'field');
   GL.kick(.8);
 }
@@ -39,13 +39,12 @@ function paintHorizon(){          // CSS fallback scenery, used only when WebGL 
 }
 function paintChrome(){
   const g = GROUP[S.stage];
-  $('#stages').innerHTML = STAGE_NAMES.map((n, i) => {
+  const rail = $('#stages'); rail.hidden = g < 0;       // the step rail (right side) belongs to the trip screens only
+  rail.innerHTML = g < 0 ? '' : STAGE_NAMES.map((n, i) => {
     const ok = i <= S.reached && (i !== 3 || S.plan);
     return `<button class="stagebtn ${i < g ? 'done' : ''}" data-nav="${i}" ${ok ? '' : 'disabled'} ${i === g ? 'aria-current="step"' : ''}><i></i><span>${n}</span></button>`;
   }).join('');
-  $('#meta').textContent = S.stage === 'intro' ? 'Prototype · five places, made-up prices' : S.stage === 'field' ? 'Live · anonymous'
-    : S.stage === 'game' ? `${touched.size} of 5 answered` : archetype().name;
-  const fb = $('#fieldBtn'); if (S.stage === 'field') fb.setAttribute('aria-current', 'page'); else fb.removeAttribute('aria-current');
+  [['#fieldBtn', 'field']].forEach(([id, st]) => { const b = $(id); if (S.stage === st) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   FX.bind($('.top'));
 }
 function updateFieldCount(){

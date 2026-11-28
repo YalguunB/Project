@@ -1,15 +1,15 @@
 "use strict";
-/* ============ GL: Three.js scene behind the UI (the traveler, shader backdrop, dust, satellites, feeling field) ============ */
+/* ============ GL: Three.js scene behind the UI (the traveler, shader backdrop, satellites, feeling field) ============ */
 const MOODS = {
   start:  { bg:'#F4F4F2', surface:'#FFFFFF', ink:'#1C1C1B', accent:'#2E2E2C', accentInk:'#FFFFFF', glow:'#CFCFCB', orb:['#EBCB9F','#A9653A','#D6A46C'] },
-  tide:   { bg:'#E1E7DF', surface:'#F4F6F0', ink:'#1C2E2B', accent:'#356660', accentInk:'#FFFFFF', glow:'#9CB9AE', orb:['#D3E0D8','#5A857C','#9CB9AE'] },
-  dusk:   { bg:'#241B14', surface:'#34291F', ink:'#F3E9DA', accent:'#E0A96E', accentInk:'#20170F', glow:'#8C5A33', orb:['#8C5A33','#3B2A1E','#E0A96E'] },
-  ember:  { bg:'#EFDCC6', surface:'#FBF3EA', ink:'#3A2216', accent:'#9C3F1C', accentInk:'#FFFFFF', glow:'#DB9566', orb:['#F0C9A4','#B05A30','#DB9566'] },
-  sun:    { bg:'#F6ECCB', surface:'#FFFBEF', ink:'#3A2E12', accent:'#8A5A00', accentInk:'#FFFFFF', glow:'#F2C44E', orb:['#F7DE8E','#C9922A','#F2C44E'] },
-  calm:   { bg:'#E2EAF0', surface:'#F5F8FA', ink:'#1C2A36', accent:'#335C7A', accentInk:'#FFFFFF', glow:'#9DBAD0', orb:['#D5E2EC','#5E819C','#9DBAD0'] },
-  rose:   { bg:'#F4E1DA', surface:'#FCF5F2', ink:'#3A2220', accent:'#9C4053', accentInk:'#FFFFFF', glow:'#E7A9A0', orb:['#F2CFC6','#B86A6E','#E7A9A0'] },
-  plum:   { bg:'#E7E1EC', surface:'#F8F5FA', ink:'#2A2133', accent:'#664884', accentInk:'#FFFFFF', glow:'#B7A3CC', orb:['#DDD3E7','#7E6896','#B7A3CC'] },
-  forest: { bg:'#E2E1CB', surface:'#F5F4E8', ink:'#262A18', accent:'#52622A', accentInk:'#FFFFFF', glow:'#ADB57A', orb:['#DCDDB4','#7A8444','#ADB57A'] }
+  tide:   { bg:'#D5EBF1', surface:'#F1F9FB', ink:'#0E2C39', accent:'#0E6A88', accentInk:'#FFFFFF', glow:'#5FBBD2', orb:['#CBE8F0','#1B7FA0','#5FBBD2'] },
+  dusk:   { bg:'#0F1226', surface:'#1A1F3D', ink:'#EEF0FF', accent:'#F062B4', accentInk:'#1A0B1E', glow:'#7A4FD6', orb:['#7A4FD6','#1A1F3D','#F062B4'] },
+  ember:  { bg:'#DFE2E8', surface:'#F5F6F9', ink:'#1D2330', accent:'#4A5A73', accentInk:'#FFFFFF', glow:'#93A0B8', orb:['#DCE1EA','#56688A','#93A0B8'] },
+  sun:    { bg:'#F8DDB5', surface:'#FFF5E2', ink:'#3B2008', accent:'#B04F0A', accentInk:'#FFFFFF', glow:'#F0A04A', orb:['#F8D08E','#D9741C','#F0A04A'] },
+  calm:   { bg:'#EDE2CE', surface:'#FAF6EC', ink:'#33281A', accent:'#8A6420', accentInk:'#FFFFFF', glow:'#D6BC82', orb:['#F0E3C6','#A98A4A','#D6BC82'] },
+  rose:   { bg:'#EBEAC2', surface:'#FAF9E8', ink:'#2A2F10', accent:'#647312', accentInk:'#FFFFFF', glow:'#CDD052', orb:['#E4E9B3','#7E9A2A','#CDD052'] },
+  plum:   { bg:'#E5EBF6', surface:'#F6F8FD', ink:'#1A2240', accent:'#4A5DCB', accentInk:'#FFFFFF', glow:'#A8B7F0', orb:['#DDE5F7','#6C7FD6','#A8B7F0'] },
+  forest: { bg:'#DAE7D4', surface:'#F2F8EE', ink:'#13301B', accent:'#2B7A4B', accentInk:'#FFFFFF', glow:'#78BA89', orb:['#CDE5CA','#3A8856','#78BA89'] }
 };
 
 const GL = (() => {
@@ -130,35 +130,6 @@ const GL = (() => {
   const sats = [];
   const bagGroup = new T.Group(); scene.add(bagGroup);
 
-  /* ---------- dust ---------- */
-  const DUST = REDUCED ? 140 : 420;
-  const dGeo = new T.BufferGeometry();
-  const dPos = new Float32Array(DUST * 3), dSeed = new Float32Array(DUST * 4);
-  for (let i = 0; i < DUST; i++){
-    dPos[i*3] = Math.random()*2 - 1; dPos[i*3+1] = Math.random()*2 - 1; dPos[i*3+2] = Math.random()*2 - 1;
-    for (let k = 0; k < 4; k++) dSeed[i*4+k] = Math.random();
-  }
-  dGeo.setAttribute('position', new T.BufferAttribute(dPos, 3));
-  dGeo.setAttribute('aSeed', new T.BufferAttribute(dSeed, 4));
-  const dustMat = new T.ShaderMaterial({
-    uniforms:{ uTime:time, uView:{ value:new T.Vector2(1, 1) }, uColor:{ value:new T.Color() }, uDpr:{ value:1 } },
-    vertexShader:`attribute vec4 aSeed; uniform float uTime,uDpr; uniform vec2 uView; varying float vA;
-      void main(){
-        vec3 p=position;
-        p.x+=sin(uTime*.12*(.4+aSeed.x)+aSeed.y*6.28)*.05;
-        p.y=mod(p.y+1.+uTime*.006*(.3+aSeed.z)*2.,2.)-1.;
-        vec2 w=p.xy*uView;
-        vec4 mv=viewMatrix*vec4(w,p.z*1.5,1.);
-        gl_Position=projectionMatrix*mv;
-        gl_PointSize=(1.5+aSeed.w*4.5)*uDpr*(8./-mv.z);
-        vA=.25+.45*aSeed.w;
-      }`,
-    fragmentShader:`uniform vec3 uColor; varying float vA;
-      void main(){ float d=length(gl_PointCoord-.5); float a=smoothstep(.5,.15,d)*vA; if(a<.01) discard; gl_FragColor=vec4(uColor,a); }`,
-    transparent:true, depthWrite:false, depthTest:false
-  });
-  const dust = new T.Points(dGeo, dustMat); dust.frustumCulled = false; dust.renderOrder = -5; scene.add(dust);
-
   /* ---------- feeling field ---------- */
   const fieldGroup = new T.Group(); fieldGroup.visible = false; scene.add(fieldGroup);
   const fieldGeo = new T.SphereGeometry(1, 30, 22);
@@ -177,7 +148,7 @@ const GL = (() => {
   let bagIds = [], energy = .35, scrollY = 0, activeUntil = 0, hidden = false;
 
   const WIN_FX = { sea:{ freq:1, amp:.17, speed:.32, ridge:0 }, mountain:{ freq:1.5, amp:.27, speed:.1, ridge:.95 }, city:{ freq:2.1, amp:.15, speed:.85, ridge:.3 }, forest:{ freq:1.3, amp:.2, speed:.2, ridge:.4 },
-                   lake:{ freq:.8, amp:.12, speed:.18, ridge:.2 }, desert:{ freq:.9, amp:.22, speed:.25, ridge:.1 }, snow:{ freq:1.6, amp:.2, speed:.12, ridge:.8 }, fields:{ freq:1.1, amp:.18, speed:.3, ridge:.15 } };
+                   history:{ freq:.8, amp:.12, speed:.18, ridge:.2 }, desert:{ freq:.9, amp:.22, speed:.25, ridge:.1 }, snow:{ freq:1.6, amp:.2, speed:.12, ridge:.8 }, fields:{ freq:1.1, amp:.18, speed:.3, ridge:.15 } };
   const SOUND_FX = { lofi:{ pulse:.035, rate:1.7, sharp:1, ripple:0 }, brass:{ pulse:.1, rate:4.4, sharp:5, ripple:0 }, rain:{ pulse:.012, rate:2.2, sharp:1, ripple:1 }, synth:{ pulse:.06, rate:2.9, sharp:2, ripple:0 } };
   const FEEL_FX = { rested:{ amp:.8, speed:.75, gloss:.5 }, inspired:{ amp:1.1, speed:1.1, gloss:1.3 }, free:{ amp:1, speed:1.4, gloss:.9 }, close:{ amp:.9, speed:.8, gloss:.7 },
                     alive:{ amp:1.25, speed:1.5, gloss:1.1 }, lighter:{ amp:.75, speed:1.1, gloss:1 }, curious:{ amp:1, speed:1, freq:1.35, gloss:.9 }, proud:{ amp:1.05, speed:.9, gloss:1.1, scale:1.1 } };
@@ -189,7 +160,6 @@ const GL = (() => {
     camera.aspect = w / h; camera.updateProjectionMatrix();
     V.w = w; V.h = h; V.wh = 2 * Math.tan(T.MathUtils.degToRad(camera.fov / 2)) * camera.position.z; V.ww = V.wh * camera.aspect;
     bgMat.uniforms.uRes.value.set(w * dpr, h * dpr);
-    dustMat.uniforms.uView.value.set(V.ww / 2, V.wh / 2); dustMat.uniforms.uDpr.value = dpr;
     layoutField();
     api.invalidate();
   }
@@ -200,7 +170,6 @@ const GL = (() => {
   api.setMood = (name, instant) => {
     const m = MOODS[name] || MOODS.start;
     tgt.bg.set(m.bg); tgt.glow.set(m.glow); tgt.accent.set(m.accent); tgt.A.set(m.orb[0]); tgt.B.set(m.orb[1]); tgt.C.set(m.orb[2]); tgt.dark = name === 'dusk' ? 1 : 0;
-    dustMat.uniforms.uColor.value.set(m.accent);
     bagMat.uniforms.uA.value.set(m.orb[0]); bagMat.uniforms.uB.value.set(m.orb[1]); bagMat.uniforms.uC.value.set(m.orb[2]);
     if (instant || REDUCED){ cur.bg.copy(tgt.bg); cur.glow.copy(tgt.glow); cur.accent.copy(tgt.accent); cur.A.copy(tgt.A); cur.B.copy(tgt.B); cur.C.copy(tgt.C); cur.dark = tgt.dark; }
     api.invalidate();
@@ -328,7 +297,7 @@ const GL = (() => {
     /* orb placement (anchor -> world), spring-eased */
     const vmin = Math.min(V.ww, V.wh), px = V.wh / V.h;
     orbS.tx = (anchor.x - .5) * V.ww;
-    orbS.ty = (.5 - anchor.y) * V.wh + (anchor.pin ? 0 : scrollY * px * .45);
+    orbS.ty = (.5 - anchor.y) * V.wh + (anchor.pin ? 0 : scrollY * px);
     orbS.ts = anchor.s * vmin * .5 * (1 + (energy - .35) * .3) * feelScale * orbS.vis;
     const ko = REDUCED ? 1 : ease(dt, 3.2);
     orbS.x += (orbS.tx - orbS.x) * ko; orbS.y += (orbS.ty - orbS.y) * ko; orbS.s += (orbS.ts - orbS.s) * ease(dt, REDUCED ? 30 : 2.4);

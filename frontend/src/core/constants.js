@@ -25,6 +25,6 @@ const ANCHOR = {                       // where the traveler floats on each scre
   planner: [[.95, .2, .28],  [.86, .15, .32]],
   plans:   [[.95, .2, .3],   [.86, .15, .32]]
 };
-const BAG_STAGES = new Set(['card']); // the game shows the bag from round 3 on (see bagOn)
+const BAG_STAGES = new Set();   // the bag's satellites circle the traveler, who is hidden in the game and on the card
 let picked = false; // has the traveler chosen a window yet (round 1 shifts the whole mood)
 let prevStage = 'intro';

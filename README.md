@@ -26,7 +26,7 @@ backend/             Node.js + Express: serves the frontend and the /api
 db/                  schema.sql (the tables), seed/ (hand-written example data). moodtrip.sqlite is created on first start and is not committed
 wrangler.jsonc       the one Cloudflare config (JSON with comments; Wrangler cannot read a .js) (also used by Cloudflare's Git builds, which run at the repo root)
 package.json         root npm scripts for Cloudflare: dev, setup, deploy, logs, db:local, seed:local (wrangler)
-.dev.vars.example    copy to .dev.vars for `npm run dev` (Google key, admin token)
+.dev.vars.example    copy to .dev.vars for `npm run dev:cf` (Google key, admin token)
 ```
 
 Flow: browser -> `frontend/` (static files) and `/api/...` -> routes -> services -> repositories -> `db/`.
@@ -54,7 +54,8 @@ npm run deploy       # later deploys (or push to GitHub if Cloudflare's Git buil
 ```
 
 - Before every `dev` and `deploy`, wrangler runs `backend/scripts/make-spots.mjs`, which writes `backend/spots.json` (not committed) from `db/seed/catalog.json`.
-- Locally on Cloudflare's runtime: `copy .dev.vars.example .dev.vars`, `npm run db:local`, `npm run dev` (http://localhost:8787), optional `npm run seed:local`.
+- Everyday work (Express + SQLite, restarts itself when the backend changes; frontend edits need only a page refresh): `npm run dev` (http://localhost:3000).
+- Locally on Cloudflare's runtime: `copy .dev.vars.example .dev.vars`, `npm run db:local`, `npm run dev:cf` (http://localhost:8787), optional `npm run seed:local`.
 - Google key: enable billing and Places API (New), create a key restricted to that API, set a daily quota and a budget alert, then `npx wrangler secret put GOOGLE_PLACES_API_KEY`. Without a key the site works and each venue keeps an "Open on Google Maps" button. Google content is never stored or cached.
 - Moderation: `npx wrangler secret put ADMIN_TOKEN` (16+ characters), then delete a review with `curl -X DELETE -H "Authorization: Bearer <token>" https://<site>/api/db/reviews/<traveler id>`.
 - Branch previews have no database on purpose (see `wrangler.jsonc`), so a half-finished branch can never touch the live data.

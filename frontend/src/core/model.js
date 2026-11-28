@@ -3,42 +3,42 @@
 const MONTHS = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONTH_FULL = ['January','February','March','April','May','June','July','August','September','October','November','December'];
 
-const WIN = [                     /* photo: a Pexels photo id (free to use), shown from images.pexels.com; by/page credit the photographer */
-  { id:'sea',      name:'Sea-facing',    sub:'Salt air, slow mornings',    mood:'tide',   noun:'tide',  trait:'Salt air',    word:'salty', photo:106132, by:'', page:'photo-of-sea-on-sunrise-106132' },
-  { id:'mountain', name:'Mountain',      sub:'Thin air, big views',        mood:'ember',  noun:'ridge', trait:'Thin air',    word:'high-air', photo:2835436, by:'Francesco Ungaro', page:'photo-of-snow-capped-mountains-during-dawn-2835436' },
-  { id:'city',     name:'City at night', sub:'Neon, noise, late dinners',  mood:'dusk',   noun:'neon',  trait:'Night lights',word:'neon-lit', photo:11340705, by:'Céline', page:'city-during-nighttime-11340705' },
-  { id:'forest',   name:'Forest edge',   sub:'Birdsong, green quiet',      mood:'forest', noun:'moss',  trait:'Green quiet', word:'green', photo:1494639, by:'Ray Bilcliff', page:'trees-in-the-forest-1494639' },
-  { id:'lake',     name:'Lakeside cabin', sub:'Still water, woodsmoke',  mood:'calm',   noun:'lake',  trait:'Still water', word:'lakeside', photo:28971101, by:'Ahmet Yüksek', page:'tranquil-cabin-by-autumn-lake-in-styria-28971101' },
-  { id:'desert',   name:'Desert dunes',  sub:'Wide sky, warm sand',        mood:'sun',    noun:'dune',  trait:'Wide horizon',word:'sun-baked', photo:18672830, by:'', page:'sand-dunes-in-the-desert-18672830' },
-  { id:'snow',     name:'Snowy north',   sub:'Crisp air, northern lights', mood:'plum',   noun:'frost', trait:'Crisp air',   word:'snow-lit', photo:1933320, by:'stein egil liland', page:'northern-lights-1933320' },
-  { id:'fields',   name:'Countryside',   sub:'Vineyards, long lunches',    mood:'rose',   noun:'meadow',trait:'Open fields', word:'country', photo:20543241, by:'Wolfgang Weiser', page:'vineyard-in-countryside-20543241' }
+const WIN = [                     /* photo: a Pexels photo id (free to use), shown from images.pexels.com */
+  { id:'sea',      name:'Sea', mood:'tide',   noun:'tide',  trait:'Salt air',    word:'salty', photo:29607525 },
+  { id:'mountain', name:'Mountain', mood:'ember',  noun:'ridge', trait:'Thin air',    word:'high-air', photo:14200014 },
+  { id:'city',     name:'City', mood:'dusk',   noun:'neon',  trait:'Night lights',word:'neon-lit', photo:18834566 },
+  { id:'forest',   name:'Forest', mood:'forest', noun:'moss',  trait:'Green quiet', word:'green', photo:4500038 },
+  { id:'history', name:'History', mood:'calm',   noun:'stone', trait:'Old streets', word:'storied', photo:772698 },
+  { id:'desert',   name:'Desert', mood:'sun',    noun:'dune',  trait:'Wide horizon',word:'sun-baked', photo:459319 },
+  { id:'snow',     name:'Snow', mood:'plum',   noun:'frost', trait:'Crisp air',   word:'snow-lit', photo:11037055 },
+  { id:'fields',   name:'Steppe', mood:'rose',   noun:'steppe',trait:'Open steppe', word:'steppe', photo:39839229 }
 ];
 const winPhoto = (w, width = 640) => `https://images.pexels.com/photos/${w.photo}/pexels-photo-${w.photo}.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=${width}&h=${Math.round(width * 1.15)}`;
 const winPic = (w, width) => `<img src="${winPhoto(w, width)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
 const BAG = [
-  { id:'journal',   name:'Journal',     hint:'Quiet hours' },
-  { id:'swim',      name:'Swimsuit',    hint:'Salt & sun' },
-  { id:'paperback', name:'Paperback',   hint:'One slow read' },
-  { id:'camera',    name:'Camera',      hint:'Catch moments' },
-  { id:'shoes',     name:'Trail shoes', hint:'Move a lot' },
-  { id:'phones',    name:'Headphones',  hint:'Own soundtrack' },
-  { id:'sketch',    name:'Sketchbook',  hint:'Look closely' },
-  { id:'party',     name:'Party shirt', hint:'Meet people' }
+  { id:'journal',   name:'Journal' },
+  { id:'swim',      name:'Swimsuit' },
+  { id:'paperback', name:'Paperback' },
+  { id:'camera',    name:'Camera' },
+  { id:'shoes',     name:'Trail shoes' },
+  { id:'phones',    name:'Headphones' },
+  { id:'sketch',    name:'Sketchbook' },
+  { id:'party',     name:'Party shirt' }
 ];
 const SOUND = [
-  { id:'lofi',  name:'Low-tide lo-fi',    hint:'Soft loops, slow waves',      bars:[.35,.5,.62,.5,.38,.3,.42,.58,.7,.58,.44,.34,.4,.54,.64,.5,.38,.3] },
-  { id:'brass', name:'Street-band brass', hint:'Loud, warm, spontaneous',     bars:[.5,.9,.4,.8,.95,.45,.85,.6,1,.5,.9,.4,.75,.95,.5,.8,.45,.7] },
-  { id:'rain',  name:'Rain on the roof',  hint:'Quiet, close, cosy',          bars:[.22,.3,.18,.34,.2,.28,.16,.32,.24,.36,.18,.3,.22,.34,.16,.28,.2,.26] },
-  { id:'synth', name:'Night-drive synths',hint:'Neon and an open road',       bars:[.28,.34,.4,.46,.52,.58,.66,.74,.82,.9,.82,.74,.66,.58,.5,.44,.38,.32] }
+  { id:'lofi',  name:'Seaside lo-fi', bars:[.35,.5,.62,.5,.38,.3,.42,.58,.7,.58,.44,.34,.4,.54,.64,.5,.38,.3] },
+  { id:'brass', name:'Street brass band', bars:[.5,.9,.4,.8,.95,.45,.85,.6,1,.5,.9,.4,.75,.95,.5,.8,.45,.7] },
+  { id:'rain',  name:'Rain and bells', bars:[.22,.3,.18,.34,.2,.28,.16,.32,.24,.36,.18,.3,.22,.34,.16,.28,.2,.26] },
+  { id:'synth', name:'Aurora synths', bars:[.28,.34,.4,.46,.52,.58,.66,.74,.82,.9,.82,.74,.66,.58,.5,.44,.38,.32] }
 ];
 const FEEL = [
   { id:'rested',   label:'Rested',            role:'seeker' },
   { id:'inspired', label:'Inspired',          role:'dreamer' },
-  { id:'free',     label:'Free',              role:'wanderer' },
-  { id:'close',    label:'Close to someone',  role:'companion' },
-  { id:'alive',    label:'Alive',             role:'chaser' },
-  { id:'lighter',  label:'Lighter',           role:'drifter' },
-  { id:'curious',  label:'Curious',           role:'explorer' },
+  { id:'free',     label:'Liberated',         role:'wanderer' },
+  { id:'close',    label:'Connected',         role:'companion' },
+  { id:'alive',    label:'Revived',           role:'chaser' },
+  { id:'lighter',  label:'Relieved',          role:'drifter' },
+  { id:'curious',  label:'Intrigued',         role:'explorer' },
   { id:'proud',    label:'Proud',             role:'climber' }
 ];
 const STYLE = [
@@ -48,7 +48,7 @@ const STYLE = [
 ];
 
 /* ----- Five made-up destinations, from the database (tables destinations, trip_days, stops). Prices and best months are illustrative. -----
-   win:   affinity 0-100 for [sea, mountain, city, forest, lake, desert, snow, fields]
+   win:   affinity 0-100 for [sea, mountain, city, forest, history, desert, snow, steppe]
    feel:  affinity for [rested, inspired, free, close, alive, lighter, curious, proud]
    sound: affinity for [lofi, brass, rain, synth]
    bag:   affinity for [journal, swim, paperback, camera, shoes, phones, sketch, party]
@@ -63,13 +63,12 @@ const CROWD = {};
 
 /* ----- State ----- */
 /* what an unanswered round falls back to (the game page can be left half-finished) */
-const ANSWER_DEFAULTS = { window:'sea', energy:35, bag:['journal','swim','paperback'], sound:'lofi', feel:'rested', now:null };   // now: how you feel right now (core/feeling-colors.js)
+const ANSWER_DEFAULTS = { window:'sea', energy:35, bag:['journal','swim','paperback'], sound:'lofi', feel:'rested' };
 const S = {
   stage:'intro', reached:-1, cardSeen:false,
   ...ANSWER_DEFAULTS, bag:ANSWER_DEFAULTS.bag.slice(),
   budget:1800, style:'comfy', month:2, nights:7,
   dest:null, plan:null, adder:null, planId:null,  // planId: which of the account's saved plans is on screen
-  colors:'feeling'                                 // 'feeling': colors follow how you feel; 'window': the window's own colors
 };
 const ORDER = ['intro','game','card','budget','matches','planner'];
 
@@ -84,7 +83,7 @@ function energyLevel(e = S.energy){
        : e < 70 ? { key:'mid',  per:3, pace:'Steady', adj:'easy',   trait:'Easygoing',  label:'Steady' }
        :          { key:'high', per:4, pace:'Bright', adj:'lively', trait:'Full of go', label:'High' };
 }
-const energyWord = e => e < 15 ? 'Drained' : e < 45 ? 'Running low' : e < 70 ? 'Steady' : e < 90 ? 'Charged up' : 'Buzzing';
+const energyWord = e => e < 15 ? 'Exhausted' : e < 45 ? 'Tired' : e < 70 ? 'Okay' : e < 90 ? 'Good' : 'Full of energy';
 
 function archetype(){
   const w = WIN.find(x => x.id === S.window), f = FEEL.find(x => x.id === S.feel), lvl = energyLevel();
