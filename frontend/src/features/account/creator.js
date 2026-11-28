@@ -56,7 +56,8 @@ function openCreator(first = false){
   const el = document.createElement('div'); el.id = 'creator'; el.className = 'creator'; el.innerHTML = crHTML();
   document.body.appendChild(el); document.documentElement.classList.add('creating');
   applyAvatar(crDraft);
-  if (GL.ok){ GL.setAnchor(crAnchor()); if (GL.setSpin) GL.setSpin(0); GL.kick(1.2); }
+  /* the creator is about the traveler alone: show it even on pages that hide it (Field, the game, the card), and hide the field's bubbles */
+  if (GL.ok){ GL.setFieldMode(false); GL.setOrbVisible(true); GL.setBag([]); GL.setAnchor(crAnchor()); if (GL.setSpin) GL.setSpin(0); GL.kick(1.2); }
   if (FX.on && !FX.reduced) gsap.fromTo('.cr-panel', { x:60, opacity:0 }, { x:0, opacity:1, duration:.6, ease:'power4.out' });
   bindCreatorDrag(); $('#crTitle').focus();
   if (first) SFX.allDone();
