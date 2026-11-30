@@ -149,7 +149,8 @@ const GL = (() => {
 
   const WIN_FX = { sea:{ freq:1, amp:.17, speed:.32, ridge:0 }, mountain:{ freq:1.5, amp:.27, speed:.1, ridge:.95 }, city:{ freq:2.1, amp:.15, speed:.85, ridge:.3 }, forest:{ freq:1.3, amp:.2, speed:.2, ridge:.4 },
                    history:{ freq:.8, amp:.12, speed:.18, ridge:.2 }, desert:{ freq:.9, amp:.22, speed:.25, ridge:.1 }, snow:{ freq:1.6, amp:.2, speed:.12, ridge:.8 }, fields:{ freq:1.1, amp:.18, speed:.3, ridge:.15 } };
-  const SOUND_FX = { lofi:{ pulse:.035, rate:1.7, sharp:1, ripple:0 }, brass:{ pulse:.1, rate:4.4, sharp:5, ripple:0 }, rain:{ pulse:.012, rate:2.2, sharp:1, ripple:1 }, synth:{ pulse:.06, rate:2.9, sharp:2, ripple:0 } };
+  const SOUND_FX = { lofi:{ pulse:.035, rate:1.7, sharp:1, ripple:0 }, brass:{ pulse:.1, rate:4.4, sharp:5, ripple:0 }, rain:{ pulse:.012, rate:2.2, sharp:1, ripple:1 }, synth:{ pulse:.06, rate:2.9, sharp:2, ripple:0 },
+    guitar:{ pulse:.03, rate:2.2, sharp:2, ripple:0 }, jazz:{ pulse:.04, rate:2.6, sharp:1, ripple:0 }, drums:{ pulse:.12, rate:4, sharp:5, ripple:0 }, piano:{ pulse:.015, rate:1.4, sharp:1, ripple:1 } };
   const FEEL_FX = { rested:{ amp:.8, speed:.75, gloss:.5 }, inspired:{ amp:1.1, speed:1.1, gloss:1.3 }, free:{ amp:1, speed:1.4, gloss:.9 }, close:{ amp:.9, speed:.8, gloss:.7 },
                     alive:{ amp:1.25, speed:1.5, gloss:1.1 }, lighter:{ amp:.75, speed:1.1, gloss:1 }, curious:{ amp:1, speed:1, freq:1.35, gloss:.9 }, proud:{ amp:1.05, speed:.9, gloss:1.1, scale:1.1 } };
   let feelScale = 1;

@@ -55,6 +55,6 @@ function addDay(){
   const picks = catalog(S.dest).filter(c => !used.has(c.id)).slice(0, energyLevel().per).map(({ id, part, title, cost }) => ({ id, part, title, cost }));
   picks.sort((a, b) => PARTS.indexOf(a.part) - PARTS.indexOf(b.part));
   P.days.push({ title:'Open day', stops:picks });
-  refreshPlan(`.day[data-day="${P.days.length - 1}"] [data-act="adder"]`);
+  refreshPlan(`.day[data-day="${P.days.length - 1}"] .day-title`);
   say(`Added day ${P.days.length}.`);
 }

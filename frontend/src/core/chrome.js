@@ -49,7 +49,7 @@ function syncGL(stage){
   pushTraits();
   GL.setBag(bagOn(stage) ? S.bag : []);
   GL.setAnchor(stage === 'game' ? gameAnchor() : anchorFor(stage));
-  GL.setOrbVisible(stage !== 'field' && stage !== 'game' && stage !== 'card');   // no traveler on the game page or the card
+  GL.setOrbVisible(stage !== 'field' && stage !== 'game' && stage !== 'card' && stage !== 'planner');   // no traveler on the game page, the card or the plan
   GL.setFieldMode(stage === 'field');
   GL.kick(.8);
 }
