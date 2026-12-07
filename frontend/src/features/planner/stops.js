@@ -39,6 +39,7 @@ function refreshPlan(focusSel){
   root.innerHTML = plannerHTML();
   FX.bind(root);
   mountRouteMap();
+  initDayPager();
   if (focusSel){ const el = $(focusSel, root); if (el) el.focus({ preventScroll:true }); }
 }
 function locate(id){ for (let k = 0; k < S.plan.days.length; k++){ const i = S.plan.days[k].stops.findIndex(s => s.id === id); if (i >= 0) return [k, i]; } return null; }
@@ -48,13 +49,22 @@ function insertByPart(day, stop){
   day.stops.forEach((s, i) => { if (s.part && PARTS.indexOf(s.part) <= pi) at = i + 1; });
   day.stops.splice(at, 0, stop); return at;
 }
+/* phones: one day per page, swiped or with ‹ › (core/pager.js); the map follows the day in view */
+let planDay = 0;
+function initDayPager(){
+  const n = () => S.plan.days.length;
+  if (planDay > n() - 1) planDay = n() - 1;
+  pager($('#daysTrack'), $('#dayNav'), { start:planDay,
+    label:(i) => i < n() ? `Day ${i + 1} of ${n()}` : 'Add a day',
+    onChange:i => { planDay = Math.min(i, n() - 1); if (matchMedia('(max-width:760px)').matches && i < n() && typeof ACT.mapday === 'function' && $('.rday')) ACT.mapday({ dataset:{ day:String(i) } }); } });
+}
 function addDay(){
   const P = S.plan;
   if (P.days.length >= 14){ toast('That’s the longest trip this prototype plans: 14 days.'); return; }
   const used = new Set(P.days.flatMap(x => x.stops.map(s => s.id)));
   const picks = catalog(S.dest).filter(c => !used.has(c.id)).slice(0, energyLevel().per).map(({ id, part, title, cost }) => ({ id, part, title, cost }));
   picks.sort((a, b) => PARTS.indexOf(a.part) - PARTS.indexOf(b.part));
-  P.days.push({ title:'Open day', stops:picks });
+  P.days.push({ title:'Open day', stops:picks }); planDay = P.days.length - 1;
   refreshPlan(`.day[data-day="${P.days.length - 1}"] .day-title`);
   say(`Added day ${P.days.length}.`);
 }

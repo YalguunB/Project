@@ -5,6 +5,7 @@ VIEWS.matches = () => { const ALL = rank(), R = ALL.slice(0, 3), REST = ALL.slic
     return `<section aria-labelledby="h1">
     <header class="head">${backBtn()}<h1 class="display-l" id="h1" tabindex="-1" data-split>Three places that feel like you.</h1>
       <div class="formula" aria-label="How the match is weighed" data-fade><span class="tag">50% feeling</span><span class="tag">25% month</span><span class="tag">25% budget</span></div></header>
+    ${pagerNavHTML('mNav', '<span class="pg-hint">Swipe for the next match</span>')}
     <div class="cards">
     ${R.map((r, i) => { const over = r.cost.total > S.budget, diff = Math.abs(S.budget - r.cost.total), br = bestRange(r.d);
       const score = (name, v) => `<div class="score"><span>${name}</span><div class="bar"><i style="width:${v}%"></i></div><span class="tnum">${v}</span></div>`;
@@ -42,4 +43,7 @@ ACT.moreplaces = el => {
   if (open) list.scrollIntoView({ behavior:'smooth', block:'start' });
 };
 ACT.report = el => openReport(el.dataset.id);
+/* phones: one match at a time, swiped (core/pager.js) */
+let mIdx = 0;
+AFTER.matches = keep => { if (!keep) mIdx = 0; pager($('#stage .cards'), $('#mNav'), { start:mIdx, label:(i, n) => `Match ${i + 1} of ${n}`, onChange:i => { mIdx = i; } }); };
 ACT.closesheet = () => closeSheet();

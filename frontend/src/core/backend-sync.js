@@ -8,7 +8,7 @@ BE.on(() => {
   const sig = sigOf();
   if (S.stage === 'field') paintField();
   else if (S.stage === 'matches' && sig !== crowdSig){
-    const y = scrollY; stageEl.innerHTML = VIEWS.matches(); FX.bind(stageEl); scrollTo(0, y);
+    const y = scrollY; stageEl.innerHTML = VIEWS.matches(); FX.bind(stageEl); scrollTo(0, y); if (AFTER.matches) AFTER.matches(true);
   }
   else if (S.stage === 'planner' && sig !== crowdSig){
     const p = $('#crowdPanel'); if (p){ p.innerHTML = crowdPanelHTML(S.dest); }

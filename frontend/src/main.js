@@ -36,6 +36,7 @@
   'src/core/i18n.js',
   'src/features/feel/state.js',
   'src/core/utils.js',
+  'src/core/pager.js',
   'src/core/saved-trip.js',
   'src/core/profile.js',
   'src/core/avatar.js',

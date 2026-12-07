@@ -335,6 +335,9 @@ const MN_STRINGS = {
   "{0} under budget": "төсвөөс {0} хэмнэлттэй",
   "{0} over budget": "төсвөөс {0} хэтэрсэн",
   "Plan this trip": "Энэ аяллыг төлөвлөх",
+  "Swipe for the next match": "Дараагийн газрыг харах бол хажуу тийш гүйлгэнэ үү",
+  "Previous": "Өмнөх",
+  "Next": "Дараах",
   "Home": "Нүүр",
   "Trip": "Аялал",
   "Continue with Google": "Google-ээр үргэлжлүүлэх",
@@ -933,6 +936,9 @@ const MN_RULES = [
   [/^You will be @(.+)\.$/, m => `Та @${m[1]} болно.`],
   // "Opening Google…"
   [/^Opening (Google|GitHub)…$/, m => `${m[1]} нээж байна…`],
+  // "Match 2 of 3", "Day 2 of 7" in the phone pager
+  [/^Match (\d+) of (\d+)$/, m => `Газар ${m[1]} / ${m[2]}`],
+  [/^Day (\d+) of (\d+)$/, m => `Өдөр ${m[1]} / ${m[2]}`],
   // "See 2 more places" under the matches
   [/^See (\d+) more places?$/, m => `Өөр ${m[1]} газрыг харах`],
   [/^Day (\d+)$/, m => `${m[1]}-р өдөр`],

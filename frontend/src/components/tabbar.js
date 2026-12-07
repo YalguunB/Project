@@ -12,3 +12,22 @@ COMPONENTS['tabbar'] = () => `<nav class="tabbar" id="tabbar" aria-label="App">
   ${[['home', 'Home', 'home'], ['trip', 'Trip', 'tabtrip'], ['field', 'Field', 'tabfield'], ['plans', 'Plans', 'myplans'], ['profile', 'Profile', 'account']].map(([id, label, act]) =>
     `<button type="button" class="tab" data-tab="${id}" data-act="${act}"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${TAB_ICONS[id]}</svg><span>${label}</span>${id === 'field' ? '<b class="tab-n" id="tabFieldN" hidden></b>' : ''}</button>`).join('')}
 </nav>`;
+
+/* Phones: the on-screen keyboard. iOS does not shrink the page for it, so a sheet pinned to the bottom ends up under the keys.
+   --kb is the height the keyboard covers and --vvh the height that is left; the sheet sits above the keyboard and the field
+   being typed in is scrolled into view. */
+(() => {
+  const vv = window.visualViewport; if (!vv) return;
+  const root = document.documentElement;
+  const sync = () => {
+    const kb = Math.max(0, innerHeight - vv.height - vv.offsetTop);
+    root.style.setProperty('--kb', kb > 80 ? kb + 'px' : '0px');
+    root.style.setProperty('--vvh', vv.height + 'px');
+    root.classList.toggle('kb-open', kb > 80);
+  };
+  vv.addEventListener('resize', sync); vv.addEventListener('scroll', sync); sync();
+  document.addEventListener('focusin', e => {
+    const f = e.target; if (!f.matches || !f.matches('.sheet input, .sheet textarea')) return;
+    setTimeout(() => { sync(); f.scrollIntoView({ block:'center', behavior:'smooth' }); }, 320);
+  });
+})();

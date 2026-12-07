@@ -3085,14 +3085,14 @@ html.pl-open body {
     opacity: .9;
   }
 }
-.pc-main {
+.plan-card .pc-main {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
   min-width: 0;
   padding: var(--space-5) var(--space-6);
 }
-.pc-top {
+.plan-card .pc-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -3210,7 +3210,7 @@ html.pl-open body {
     }
   }
 }
-.pc-meter {
+.plan-card .pc-meter {
   height: 5px;
   margin-top: 4px;
   border-radius: 999px;
@@ -3951,13 +3951,13 @@ html.pl-open body {
   .pc-photo {
     min-height: 190px;
   }
-  .pc-main {
+  .plan-card .pc-main {
     padding: var(--space-4);
   }
   .pc-stats {
     grid-template-columns: repeat(2,1fr);
   }
-  .pc-top {
+  .plan-card .pc-top {
     flex-direction: column;
     gap: 0;
     & time {
@@ -5664,5 +5664,143 @@ html.in-game .top {                             /* the site header stays at the 
 @media (max-width:760px) and (display-mode: standalone) {
   .brand .wordmark {
     font-size: 18px;
+  }
+}
+
+/* ---------- pager nav (core/pager.js): hidden on wide screens ---------- */
+.pg-nav {
+  display: none;
+}
+@media (max-width:760px) {
+  /* ---- the game: smaller choices, more on screen ---- */
+  .gr-head .display-m, .gr-head .display-l, .gr-head h2 { font-size: clamp(22px, 6.4vw, 26px); }
+  .gr-head .body-l, .gr-head .small { font-size: 14px; }
+  .gp-side { display: none; }                         /* the rounds bar at the top already does this */
+  .gp-step { min-height: 40px; }
+  .arches {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .arch .face { border-radius: 50% 50% 16px 16px/26% 26% 16px 16px; }
+  .arch .pic { aspect-ratio: 3/4.2; }
+  .arch .nm { font-size: 14px; }
+  .tiles {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 92px;
+    gap: 8px;
+  }
+  .tile .face { padding: 8px 6px; gap: 6px; border-radius: 18px; }
+  .tile .gl { width: 30px; height: 30px; }
+  .tile .gl svg { width: 16px; height: 16px; }
+  .tile .nm { font-size: 13px; line-height: 1.15; }
+  .sounds {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 104px;
+    gap: 8px;
+  }
+  .sound .face { padding: 12px; gap: 8px; border-radius: 18px; }
+  .sound .wave { height: 34px; }
+  .sound .nm { font-size: 14px; line-height: 1.2; }
+  .chips { gap: 8px; }
+  .chip .face { min-height: 40px; padding: 0 16px; font-size: 14px; }
+  .battery { height: 76px; }
+
+  /* ---- the feeling card: tighter ---- */
+  .postcard { padding: 10px; gap: 10px; }
+  .pc-list { gap: 14px; padding: 14px 6px 6px; }
+  .pc-item { gap: 12px; }
+  .pc-ic { width: 38px; height: 38px; }
+  .pc-v { font-size: 15px; }
+  .reveal .display-l, .postcard .display-l { font-size: 32px; }
+
+  /* ---- one match, one day at a time: a swipeable row ---- */
+  .cards, .days {
+    display: flex !important;
+    flex-direction: row;
+    gap: 12px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    margin-inline: -16px;
+    padding: 4px 16px 8px;
+    scroll-padding-inline: 16px;
+    &::-webkit-scrollbar { display: none; }
+    & > * {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      scroll-snap-stop: always;
+    }
+  }
+  .days > .add-day {
+    min-height: 220px;
+  }
+  .pg-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 4px 0;
+  }
+  .pg-arrow {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font: 600 24px/1 var(--font-body);
+    display: grid;
+    place-items: center;
+    padding-bottom: 3px;
+    &:disabled { opacity: .3; }
+  }
+  .pg-mid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+  }
+  .pg-lbl {
+    font: 700 15px/1 var(--font-body);
+  }
+  .pg-hint {
+    color: var(--muted);
+    font: 500 12px/1 var(--font-body);
+  }
+  .pg-dots {
+    display: flex;
+    gap: 6px;
+  }
+  .pg-dot {
+    width: 7px;
+    height: 7px;
+    padding: 0;
+    border: 0;
+    border-radius: 4px;
+    background: var(--text-a10);
+    transition: width .25s, background .25s;
+    &[aria-current="true"] { width: 20px; background: var(--accent); }
+  }
+  #mNav { margin: -4px 0 -6px; }
+  .dcard .pic { aspect-ratio: 16/9; }
+
+  /* ---- the keyboard: the sheet sits above it (core/viewport in features/account/index.js sets --kb) ---- */
+  .sheet-wrap {
+    padding-bottom: var(--kb, 0px);
+    transition: padding-bottom .15s;
+  }
+  .sheet {
+    max-height: calc(var(--vvh, 100dvh) - 16px - env(safe-area-inset-top, 0px));
+  }
+  html.kb-open .sheet {
+    border-radius: 22px 22px 0 0;
+  }
+  .tfield .tinput, .tfield textarea {
+    color: var(--text);
+    -webkit-text-fill-color: var(--text);
+    caret-color: var(--accent);
   }
 }

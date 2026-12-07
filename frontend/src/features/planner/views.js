@@ -39,7 +39,8 @@ function plannerHTML(){
     </aside>
     <div class="plan-main">
       ${routePanelHTML()}
-      <div class="days">
+      ${pagerNavHTML('dayNav')}
+      <div class="days" id="daysTrack">
         ${P.days.map(dayHTML).join('')}
         <button class="add-day" data-act="addday">＋ Add a day</button>
       </div>

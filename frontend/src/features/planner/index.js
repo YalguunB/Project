@@ -50,7 +50,7 @@ async function savePlan(){
     toast(where.length ? `Plan saved to ${where.join(' and ')}.${dbErr ? ' The shared database could not be reached.' : BE.account ? ' Find it in My plans.' : ''}` : dbErr ? BE.explain(dbErr) : 'This browser blocks saving here. Your plan is still on screen.');
   }
 ACT.resume = () => { if (!saved) return; restoreTrip(saved); go('planner'); };
-AFTER.planner = () => { mountRouteMap(); };
+AFTER.planner = () => { planDay = 0; mountRouteMap(); initDayPager(); };
 ACT.mapday = el => {
   mapDay = +el.dataset.day;
   $$('.rday').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.day === mapDay)));
