@@ -18,7 +18,7 @@ document.addEventListener('change', e => {
   }
 
   else if (t.name === 'sound'){ S.sound = t.value; touch(4); if (GL.ok){ pushTraits(); GL.kick(1.4); } }
-  else if (t.name === 'feel'){ S.feel = t.value; touch(5); const pw = $('#pillWord'); pw.textContent = FEEL.find(f => f.id === t.value).label.toLowerCase(); pw.classList.remove('empty'); applyMood('game'); if (GL.ok){ pushTraits(); GL.kick(1.2); } }
+  else if (t.name === 'feel'){ S.feel = t.value; touch(5); const pw = $('#pillWord'); pw.textContent = FEEL.find(f => f.id === t.value).label.toLowerCase(); pw.classList.remove('empty'); applyMood('game'); if (GL.ok){ pushTraits(); GL.kick(1.2); } setTimeout(() => { const c = $('#gCta'); if (c && S.stage === 'game') c.scrollIntoView({ behavior:FX.reduced ? 'auto' : 'smooth', block:'center' }); }, 350); }
   else if (t.id === 'pfile'){ const f = t.files && t.files[0]; t.value = ''; pickPhoto(f); }
   else if (t.name === 'style'){ S.style = t.value; paintBudget(); }
   else if (t.name === 'month'){ S.month = +t.value; paintBudget(); }

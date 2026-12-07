@@ -29,7 +29,11 @@ const SOUND = [
   { id:'lofi',  name:'Seaside lo-fi', bars:[.35,.5,.62,.5,.38,.3,.42,.58,.7,.58,.44,.34,.4,.54,.64,.5,.38,.3] },
   { id:'brass', name:'Street brass band', bars:[.5,.9,.4,.8,.95,.45,.85,.6,1,.5,.9,.4,.75,.95,.5,.8,.45,.7] },
   { id:'rain',  name:'Rain and bells', bars:[.22,.3,.18,.34,.2,.28,.16,.32,.24,.36,.18,.3,.22,.34,.16,.28,.2,.26] },
-  { id:'synth', name:'Aurora synths', bars:[.28,.34,.4,.46,.52,.58,.66,.74,.82,.9,.82,.74,.66,.58,.5,.44,.38,.32] }
+  { id:'synth', name:'Aurora synths', bars:[.28,.34,.4,.46,.52,.58,.66,.74,.82,.9,.82,.74,.66,.58,.5,.44,.38,.32] },
+  { id:'guitar', name:'Campfire guitar', bars:[.3,.55,.4,.6,.35,.5,.45,.65,.38,.52,.3,.58,.42,.6,.34,.5,.4,.32] },
+  { id:'jazz',  name:'Late-night jazz', bars:[.4,.3,.55,.35,.7,.4,.5,.3,.62,.38,.58,.32,.66,.4,.48,.34,.56,.36] },
+  { id:'drums', name:'Festival drums', bars:[.9,.3,.7,.35,.95,.3,.6,.4,.85,.3,.75,.35,.9,.4,.65,.3,1,.45] },
+  { id:'piano', name:'Quiet piano', bars:[.2,.26,.34,.3,.4,.36,.28,.44,.5,.38,.3,.26,.4,.48,.34,.28,.22,.18] }
 ];
 const FEEL = [
   { id:'rested',   label:'Rested',            role:'seeker' },
@@ -50,7 +54,7 @@ const STYLE = [
 /* ----- Five made-up destinations, from the database (tables destinations, trip_days, stops). Prices and best months are illustrative. -----
    win:   affinity 0-100 for [sea, mountain, city, forest, history, desert, snow, steppe]
    feel:  affinity for [rested, inspired, free, close, alive, lighter, curious, proud]
-   sound: affinity for [lofi, brass, rain, synth]
+   sound: affinity for [lofi, brass, rain, synth] (the other four tracks count as neutral, 50)
    bag:   affinity for [journal, swim, paperback, camera, shoes, phones, sketch, party]
    cost:  [backpacker, comfortable, treat] per night / per day, USD per person
    months: fit by month, Jan..Dec, 0-100 (>=75 best, >=45 good)
@@ -63,7 +67,8 @@ const CROWD = {};
 
 /* ----- State ----- */
 /* what an unanswered round falls back to (the game page can be left half-finished) */
-const ANSWER_DEFAULTS = { window:'sea', energy:35, bag:['journal','swim','paperback'], sound:'lofi', feel:'rested' };
+const ANSWER_DEFAULTS = { window:'sea', energy:35, bag:[], sound:'lofi', feel:'rested' };   // the bag starts empty in the game
+const SKIP_BAG = ['journal','swim','paperback'];   // what skipping the game packs
 const S = {
   stage:'intro', reached:-1, cardSeen:false,
   ...ANSWER_DEFAULTS, bag:ANSWER_DEFAULTS.bag.slice(),
@@ -133,10 +138,10 @@ function planCost(d, plan){
 /* ----- Scoring: 50% feeling, 25% month, 25% budget ----- */
 function feelScore(d){
   const wi = WIN.findIndex(x => x.id === S.window), fi = FEEL.findIndex(x => x.id === S.feel), so = SOUND.findIndex(x => x.id === S.sound);
-  const bagVals = S.bag.map(b => d.bag[BAG.findIndex(x => x.id === b)]);
+  const bagVals = S.bag.map(b => { const v = d.bag[BAG.findIndex(x => x.id === b)]; return v == null ? 50 : v; });
   const bag = bagVals.length ? bagVals.reduce((a, b) => a + b, 0) / bagVals.length : 50;
   const en = Math.max(0, 100 - Math.abs(S.energy - d.energy) * 1.3);
-  const raw = .4 * d.win[wi] + .25 * en + .2 * d.feel[fi] + .1 * d.sound[so] + .05 * bag;
+  const raw = .4 * d.win[wi] + .25 * en + .2 * d.feel[fi] + .1 * (d.sound[so] == null ? 50 : d.sound[so]) + .05 * bag;
   return Math.round(40 + .6 * raw);
 }
 /* Traveler reports blend in: the more people report, the more weight (never above 50%). */

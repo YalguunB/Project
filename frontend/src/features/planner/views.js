@@ -53,7 +53,7 @@ function crowdPanelHTML(d){
 function dayHTML(day, k){
   const n = day.stops.length;
   return `<section class="day" data-day="${k}" aria-label="Day ${k + 1}: ${esc(day.title)}">
-    <div class="day-head"><div><p class="label muted">Day ${k + 1}</p><h3 class="title">${esc(day.title)}</h3></div>
+    <div class="day-head"><div><p class="label muted">Day ${k + 1}</p><h3 class="title day-title" contenteditable="plaintext-only" spellcheck="false" data-day="${k}" aria-label="Day ${k + 1} name">${esc(day.title)}</h3></div>
       <button class="icon-btn" data-act="rmday" data-day="${k}" aria-label="Remove day ${k + 1}" ${S.plan.days.length < 2 ? 'disabled' : ''}>×</button></div>
     <ol class="stops" data-day="${k}">${n ? day.stops.map((s, i) => stopHTML(s, i, n)).join('') : '<li class="empty">No stops yet. Add one below, or drag one in.</li>'}</ol>
     <button class="btn btn-secondary btn-sm" data-act="adder" data-day="${k}" aria-expanded="${S.adder === k}">＋ Add a stop</button>

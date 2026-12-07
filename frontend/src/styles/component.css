@@ -1759,6 +1759,17 @@ input[type=range]::-moz-range-thumb {
 .plan-head .head {
   margin-bottom: 0;
 }
+.day-title {
+  min-width: 6ch;
+  border-bottom: 1px dashed var(--border-color);
+  outline: none;
+  cursor: text;
+  transition: border-color var(--duration-200);
+  &:hover,
+  &:focus {
+    border-bottom-color: var(--accent);
+  }
+}
 .plan-tags {
   display: flex;
   flex-wrap: wrap;

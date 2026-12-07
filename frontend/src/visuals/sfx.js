@@ -172,6 +172,35 @@ const SFX = (() => {
       [[81, 1], [84, 1.4], [88, 1.8], [91, 2.2], [88, 2.9], [84, 3.3], [86, 3.7], [83, 4.1]].forEach(([n, d]) => { const o = tone(g, { f:midi(n), t:t + d, a:.01, hold:.05, rel:1.1, peak:.05 }); const s = ctx.createGain(); s.gain.value = .6; o.connect(s); s.connect(dl); });
       tone(g, { f:midi(33), t, a:.8, hold:3.4, rel:1, peak:.09 });
       wind(g, t, 4.8, 1800, 3200, 4, .03);
+    },
+    /* campfire guitar: two strummed chords, a plucked melody and a few crackles */
+    guitar(g, t){
+      const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 3200; lp.connect(g);
+      [[52, 59, 64, 67], [48, 55, 60, 64]].forEach((ch, k) => ch.forEach((n, i) => tone(lp, { f:midi(n), type:'triangle', t:t + k * 2.4 + i * .06, a:.003, hold:.02, rel:1.4, peak:.07 })));
+      [[76, .6], [74, 1], [71, 1.5], [72, 3], [69, 3.5], [71, 4]].forEach(([n, d]) => tone(lp, { f:midi(n), type:'triangle', t:t + d, a:.003, hold:.02, rel:.8, peak:.06 }));
+      for (let i = 0; i < 14; i++) noise(g, { t:t + Math.random() * 4.6, dur:.03, type:'highpass', f:4000, peak:.04, a:.001, rel:.03 });
+    },
+    /* late-night jazz: a walking bass, a swung ride, soft piano chords */
+    jazz(g, t){
+      const bs = ctx.createBiquadFilter(); bs.type = 'lowpass'; bs.frequency.value = 500; bs.connect(g);
+      [38, 41, 43, 45, 43, 41, 40, 43].forEach((n, i) => tone(bs, { f:midi(n), type:'triangle', t:t + i * .6, a:.01, hold:.2, rel:.3, peak:.16 }));
+      [0, .6, .9, 1.2, 1.8, 2.1, 2.4, 3, 3.3, 3.6, 4.2].forEach(d => noise(g, { t:t + d, dur:.12, type:'highpass', f:6500, peak:.05, a:.002, rel:.1 }));
+      [[[62, 65, 69, 72], .3], [[67, 71, 74, 77], 1.5], [[62, 65, 69, 72], 2.7], [[67, 71, 74, 77], 3.9]].forEach(([ch, d]) => ch.forEach(n => tone(g, { f:midi(n), type:'triangle', t:t + d, a:.005, hold:.05, rel:.9, peak:.04 })));
+    },
+    /* festival drums: low and high drums in a rolling pattern, a shaker, claps */
+    drums(g, t){
+      [[0, 150], [.4, 110], [.8, 150], [1, 110], [1.6, 90], [2, 150], [2.4, 110], [2.8, 90], [3.2, 150], [3.4, 110], [3.6, 90], [4, 70]].forEach(([d, f]) => tone(g, { f, to:f / 2, t:t + d, a:.004, hold:.02, rel:.3, peak:.3 }));
+      for (let i = 0; i < 24; i++) noise(g, { t:t + i * .2, dur:.05, type:'highpass', f:6000, peak:.04, a:.002, rel:.04 });
+      [1.2, 2.8, 4.4].forEach(d => noise(g, { t:t + d, dur:.14, type:'bandpass', f:1800, q:.8, peak:.12, a:.003, rel:.1 }));
+    },
+    /* quiet piano: a few slow notes with a soft echo */
+    piano(g, t){
+      const dl = ctx.createDelay(1); dl.delayTime.value = .3; const fb = ctx.createGain(); fb.gain.value = .4; dl.connect(fb); fb.connect(dl); dl.connect(g);
+      [[72, 0], [67, .9], [64, 1.8], [67, 2.4], [71, 3.2], [69, 4]].forEach(([n, d]) => {
+        tone(g, { f:midi(n), type:'triangle', t:t + d, a:.005, hold:.05, rel:2.2, peak:.08 });
+        tone(dl, { f:midi(n), type:'triangle', t:t + d, a:.005, hold:.05, rel:2.2, peak:.04 });
+        tone(g, { f:midi(n - 24), t:t + d, a:.01, hold:.05, rel:2, peak:.03 });
+      });
     }
   };
   /* ---------- round 5: one chime per feeling (major and bright for "alive", soft and low for "rested") ---------- */

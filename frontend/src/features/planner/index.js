@@ -4,6 +4,16 @@ VIEWS.planner = () => `<section aria-labelledby="h1"><div id="plan">${plannerHTM
 ACT.plan = el => { S.dest = destById(el.dataset.id); S.plan = genPlan(S.dest, S.nights, energyLevel().per); S.adder = null; S.planId = null; go('planner'); };
 ACT.reset = () => { S.plan = genPlan(S.dest, S.nights, energyLevel().per); S.adder = null; refreshPlan(); toast('Plan reset to the suggested itinerary.'); };
 ACT.addday = () => addDay();
+/* a day's name is edited in place: Enter or leaving the field saves it */
+document.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('day-title')) e.target.dataset.before = e.target.textContent; });
+document.addEventListener('focusout', e => {
+  const t = e.target; if (!t.classList || !t.classList.contains('day-title') || !S.plan) return;
+  const k = +t.dataset.day, day = S.plan.days[k], name = t.textContent.replace(/\s+/g, ' ').trim().slice(0, 40);
+  if (!day || t.textContent === t.dataset.before) return;
+  if (name) day.title = name;
+  t.textContent = day.title;
+});
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.classList && e.target.classList.contains('day-title')){ e.preventDefault(); e.target.blur(); } });
 ACT.rmday = el => { const k = +el.dataset.day; if (S.plan.days.length < 2) return; S.plan.days.splice(k, 1); S.adder = null; refreshPlan(); say(`Removed day ${k + 1}.`); };
 ACT.month = el => { S.month = +el.dataset.m; refreshPlan(`.mcell[data-m="${S.month}"]`); };
 ACT.adder = el => { const k = +el.dataset.day; S.adder = S.adder === k ? null : k; refreshPlan(`[data-act="adder"][data-day="${k}"]`); };
