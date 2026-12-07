@@ -17,6 +17,7 @@ import SCHEMA from '../db/schema.sql';
 import SPOTS from './spots.json';
 import CATALOG from '../db/seed/catalog.json';
 import { adminService } from './src/admin.js';
+import { oauthService } from './src/oauth.js';
 import { catalogRows, upsertSQL, valuesOf, READ_SQL, buildCatalog, MIGRATIONS, CLEAR_SQL } from './src/catalog.js';
 
 const ALLOWED = new Set(SPOTS);                      // the API key only ever asks Google about these places
@@ -396,6 +397,20 @@ async function auth(request, env, url, t) {
     if (request.method !== 'GET') return json({ error:'method_not_allowed' }, 405);
     const s = await session(t, request);
     return s ? json(s) : json({ error:'signed_out' }, 401);
+  }
+  /* "Continue with Google / GitHub": the shared service in backend/src/oauth.js */
+  if (what === 'providers' || what === 'identities' || what === 'oauth') {
+    const oauth = oauthService({
+      dbx:{ all: async (sql, args = []) => (await t.q(sql, ...args).all()).results, batch: async ops => { await t.batch(ops.map(([sql, args]) => t.q(sql, ...args))); } },
+      cfg:{ googleClientId:env.GOOGLE_CLIENT_ID || '', githubClientId:env.GITHUB_CLIENT_ID || '', githubClientSecret:env.GITHUB_CLIENT_SECRET || '' },
+      owns:(id, key) => owns(t, id, key, true, null), newSession:(id, name) => newSession(t, id, name) });
+    const send = r => json(r.body, r.status);
+    if (what === 'providers') return send(oauth.providers());
+    if (what === 'identities') return send(await oauth.identities(await session(t, request)));
+    if (request.method !== 'POST') return json({ error:'method_not_allowed' }, 405);
+    if (await tooMany(t, request, 'auth', LOGINS_PER_MINUTE)) return json({ error:'rate_limited' }, 429, { 'retry-after':'60' });
+    let body; try { body = JSON.parse(await request.text()); } catch (e) { return json({ error:'bad_json' }, 400); }
+    return send(await oauth.enter(body, await session(t, request), url.origin));
   }
   if (request.method !== 'POST') return json({ error:'method_not_allowed' }, 405);
   if (what === 'logout') {

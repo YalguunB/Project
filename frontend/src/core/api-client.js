@@ -100,6 +100,19 @@
         freshWho(); return signIn(await call('POST', 'auth/signup', { username, password, id:who.id, key:who.key }));
       }
     },
+    /* "Continue with Google / GitHub": which are switched on, leaving for the provider, and coming back */
+    providers:() => provP || (provP = call('GET', 'auth/providers').catch(() => ({}))),
+    identities:() => sess ? call('GET', 'auth/identities').catch(() => null) : Promise.resolve(null),
+    async startOAuth(provider, extra = {}){
+      const p = await auth.providers(), client = p && p[provider]; if (!client) throw { code:'provider_off' };
+      const state = hex(16), nonce = hex(16), back = location.origin + '/';
+      try { sessionStorage.setItem(OAUTH_KEY, JSON.stringify({ provider, state, nonce, at:Date.now(), ...extra })); } catch (e) {}
+      const q = provider === 'google'
+        ? 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id:client, redirect_uri:back, response_type:'id_token', scope:'openid email profile', nonce, state, prompt:'select_account' })
+        : 'https://github.com/login/oauth/authorize?' + new URLSearchParams({ client_id:client, redirect_uri:back, scope:'read:user', state, allow_signup:'true' });
+      location.assign(q);
+    },
+    oauthReturn:() => oauthDone,
     async logout(){
       try { if (sess) await call('POST', 'auth/logout'); } catch (e) {}
       sess = null; keep('mt.session.v1', null); freshWho(); changedId();
@@ -110,5 +123,21 @@
       catch (e) { if (e.code === 'signed_out'){ sess = null; keep('mt.session.v1', null); freshWho(); changedId(); } return auth.current(); }
     }
   };
+  /* back from Google (#id_token=…&state=…) or GitHub (?code=…&state=…): clean the address, check the state, sign in */
+  const OAUTH_KEY = 'mt.oauth.v1';
+  let provP = null;
+  const oauthDone = (async () => {
+    const hash = new URLSearchParams(location.hash.slice(1)), query = new URLSearchParams(location.search);
+    const got = hash.get('state') ? hash : query.get('state') ? query : null;
+    if (!got) return null;
+    let want = null; try { want = JSON.parse(sessionStorage.getItem(OAUTH_KEY) || 'null'); sessionStorage.removeItem(OAUTH_KEY); } catch (e) {}
+    history.replaceState(null, '', location.pathname);
+    if (!want || want.state !== got.get('state') || Date.now() - want.at > 15 * 60e3) return { error:'oauth_state', want };
+    if (got.get('error')) return { error:got.get('error') === 'access_denied' ? 'oauth_cancelled' : 'provider_denied', want };
+    const body = want.provider === 'google' ? { provider:'google', credential:got.get('id_token'), nonce:want.nonce }
+                                           : { provider:'github', code:got.get('code'), redirect_uri:location.origin + '/' };
+    try { const out = await call('POST', 'auth/oauth', { ...body, id:who.id, key:who.key }); signIn(out); return { ...out, want }; }
+    catch (e) { return { error:e.code || 'provider_error', want }; }
+  })();
   window.claude = { use: async name => name === 'db' ? db : name === 'user' ? user : name === 'auth' ? auth : null };
 })();

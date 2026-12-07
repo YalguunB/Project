@@ -38,6 +38,16 @@ CREATE TABLE IF NOT EXISTS sessions (  -- a signed-in browser: a hash of its tok
 );
 CREATE INDEX IF NOT EXISTS sessions_by_id ON sessions (id);
 
+CREATE TABLE IF NOT EXISTS identities (  -- "Continue with Google / GitHub": a provider's user, linked to one account
+  provider TEXT    NOT NULL,           -- google | github
+  sub      TEXT    NOT NULL,           -- the provider's id for that person (never changes)
+  name     TEXT    NOT NULL,           -- accounts.name it signs in to
+  email    TEXT,                       -- verified email, when the provider gave one
+  created  INTEGER NOT NULL,
+  PRIMARY KEY (provider, sub)
+);
+CREATE INDEX IF NOT EXISTS identities_by_name ON identities (name);
+
 CREATE TABLE IF NOT EXISTS places (   -- every stop a trip can use: MoodTrip's own hand-written ones and open data (OpenTripMap / OpenStreetMap)
   id       TEXT PRIMARY KEY,          -- 'mt:<dest>:<stop title>' or 'otm:<OpenTripMap xid>'
   dest     TEXT    NOT NULL,          -- hoian | kyoto | lisbon | oaxaca | reykjavik

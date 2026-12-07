@@ -23,5 +23,8 @@ export const config = {
   placesBase: (process.env.PLACES_BASE || 'https://places.googleapis.com/v1').replace(/\/+$/, ''),
   googleKey: process.env.GOOGLE_PLACES_API_KEY || '',
   adminToken: process.env.ADMIN_TOKEN || '',
+  googleClientId: process.env.GOOGLE_CLIENT_ID || '',                              // "Continue with Google" (an OAuth client id, Web application)
+  githubClientId: process.env.GITHUB_CLIENT_ID || '',                              // "Continue with GitHub" (an OAuth app)
+  githubClientSecret: process.env.GITHUB_CLIENT_SECRET || '',
   trustProxy: process.env.TRUST_PROXY === '1'                                       // set to 1 behind a reverse proxy so rate limits see the visitor address
 };
