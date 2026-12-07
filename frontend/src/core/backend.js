@@ -101,7 +101,13 @@ const BE = (() => {
     if (c === 'unsupported_type' || c === 'invalid_request') return 'That file could not be used as a photo. Try a JPEG or PNG.';
     if (c === 'quota_or_state') return 'The shared storage is full, so the photo could not be added. You can post the review without it.';
     if (c === 'rate_limited') return 'Too many requests at once. Give it a moment and try again.';
-    if (c === 'wrong_login') return 'That username and password do not match.';
+    if (c === 'wrong_login') return 'That username and password do not match. If you joined with Google or GitHub, use that button instead.';
+    if (c === 'provider_off') return 'That sign-in option is not switched on for this site yet.';
+    if (c === 'oauth_cancelled') return 'Sign-in was cancelled. Nothing changed.';
+    if (c === 'oauth_state') return 'That sign-in link expired or came from another tab. Try again.';
+    if (c === 'provider_denied') return 'The provider did not confirm who you are. Try again.';
+    if (c === 'provider_error') return 'Could not reach the sign-in provider just now. Try again in a moment.';
+    if (c === 'identity_in_use') return 'That account is already connected to a different MoodTrip account.';
     if (c === 'name_taken') return 'That username is taken. Try another one.';
     if (c === 'bad_username') return 'Use 3 to 24 letters, numbers, dots, dashes or underscores.';
     if (c === 'bad_password') return 'Use a password of at least 8 characters.';
@@ -254,6 +260,11 @@ const BE = (() => {
     async login(u, p){ if (!st.auth) throw { code:'capability_disabled' }; await st.auth.login(u, p); },
     async signup(u, p){ if (!st.auth) throw { code:'capability_disabled' }; await st.auth.signup(u, p); },
     async logout(){ if (st.auth) await st.auth.logout(); },
+    /* "Continue with Google / GitHub" (core/api-client.js) */
+    async providers(){ return st.auth && st.auth.providers ? (await st.auth.providers()) || {} : {}; },
+    async identities(){ return st.auth && st.auth.identities ? st.auth.identities() : null; },
+    async startOAuth(p, extra){ if (!st.auth || !st.auth.startOAuth) throw { code:'provider_off' }; await st.auth.startOAuth(p, extra); },
+    oauthReturn(){ return window.claude && window.claude.use ? window.claude.use('auth').then(a => a && a.oauthReturn ? a.oauthReturn() : null) : Promise.resolve(null); },
 
     /* ---------- comments and helpful votes on reviews; a review is <author id>~<place id> ---------- */
     reviewKey:x => x.uid + '~' + x.pid,
