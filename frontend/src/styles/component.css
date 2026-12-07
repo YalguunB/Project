@@ -5385,3 +5385,284 @@ html.in-game .top {                             /* the site header stays at the 
     margin-right: 8px;
   }
 }
+
+/* =====================================================================================================================
+   Phone: an app, not a shrunken website (under 760px wide).
+   A frosted header that stays at the top, the trip steps as a slim strip under it, a tab bar at the bottom,
+   sheets that slide up from the bottom, and a type scale sized for a phone. The tab bar is hidden on wider screens.
+   ===================================================================================================================== */
+.tabbar {
+  display: none;
+}
+@media (max-width:760px) {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    --app-top: calc(56px + env(safe-area-inset-top, 0px));
+    --app-tabs: calc(62px + env(safe-area-inset-bottom, 0px));
+  }
+  body {
+    padding-top: 0;
+    padding-bottom: 0;
+    overscroll-behavior-y: none;
+  }
+  button, .btn, .tab {
+    touch-action: manipulation;
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input, textarea, select, .tinput {
+    font-size: 16px;                               /* below 16px iOS zooms the page when a field gets focus */
+  }
+
+  /* ---- type: one step smaller everywhere ---- */
+  .display-xxl { font-size: clamp(34px, 9.6vw, 42px); line-height: 1; }
+  .display-l   { font-size: clamp(28px, 8vw, 34px); line-height: 1.04; letter-spacing: -.035em; }
+  .display-m   { font-size: clamp(24px, 6.8vw, 28px); line-height: 1.08; }
+  .heading     { font-size: clamp(21px, 6vw, 24px); line-height: 1.12; letter-spacing: -.025em; }
+  .num         { font-size: clamp(56px, 16vw, 72px); }
+  .title       { font-size: 17px; }
+  .body-l      { font-size: 15.5px; line-height: 1.5; }
+  .small       { font-size: 13.5px; }
+  .label       { font-size: 11px; letter-spacing: .08em; }
+  .sheet .heading { font-size: 24px; }
+  .dcard .pct b, .pct b { font-size: 34px; }
+  .dhead .heading { font-size: 24px; }
+  .cost-line .cost, .cost-main .cost { font-size: 26px; }
+  .mpct b { font-size: 24px; }
+  .plan-name { font-size: 21px; }
+  .pc-place { font-size: 24px; }
+  .plans-view .head h1 { font-size: clamp(28px, 8vw, 34px); }
+  .big-money { font-size: 46px; }
+  .cost-big { font-size: 32px; }
+  .stagebtn:not([aria-current="step"]) span { position: static; width: auto; height: auto; overflow: visible; clip: auto; }
+
+  /* ---- the header: frosted, pinned to the top, under the status bar ---- */
+  .shell {
+    gap: var(--space-5);
+    padding-top: var(--app-top);
+    padding-bottom: calc(var(--app-tabs) + var(--space-6));
+  }
+  html:has(#stages:not([hidden])) .shell {
+    padding-top: calc(var(--app-top) + 44px);
+    padding-bottom: calc(var(--app-tabs) + var(--space-6));
+  }
+  .top {
+    position: fixed;
+    z-index: calc(var(--z-sticky) + 2);
+    top: 0;
+    left: 0;
+    right: 0;
+    min-height: 0;
+    height: var(--app-top);
+    padding: env(safe-area-inset-top, 0px) max(16px, env(safe-area-inset-right, 0px)) 0 max(16px, env(safe-area-inset-left, 0px));
+    background: color-mix(in srgb, var(--page) 78%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
+  }
+  .brand .wordmark {
+    display: inline;
+    font-size: 19px;
+  }
+  .logo {
+    width: 24px;
+    height: 24px;
+  }
+  .top-r {
+    gap: var(--space-2);
+  }
+  #fieldBtn, #acctBtn {
+    display: none !important;                      /* both live in the tab bar on a phone */
+  }
+  .langbtn {
+    min-height: 34px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+
+  /* ---- the trip steps: a slim strip under the header instead of a floating pill ---- */
+  .stages {
+    top: var(--app-top);
+    bottom: auto;
+    left: 0;
+    right: 0;
+    transform: none;
+    justify-content: center;
+    gap: 0;
+    height: 44px;
+    padding: 0 max(8px, env(safe-area-inset-right, 0px)) 0 max(8px, env(safe-area-inset-left, 0px));
+    border: 0;
+    border-bottom: 1px solid color-mix(in srgb, var(--text) 8%, transparent);
+    border-radius: 0;
+    background: color-mix(in srgb, var(--page) 78%, transparent);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: none;
+  }
+  .stagebtn {
+    flex: 1;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 4px;
+    font-size: 12.5px;
+    border-radius: 0;
+    position: relative;
+    & span {
+      display: inline !important;
+    }
+    &[aria-current="step"]::after {
+      content: "";
+      position: absolute;
+      left: 22%;
+      right: 22%;
+      bottom: 0;
+      height: 3px;
+      border-radius: 3px 3px 0 0;
+      background: var(--accent);
+    }
+    &[aria-current="step"] {
+      background: none;
+      color: var(--text);
+      font-weight: 700;
+    }
+  }
+
+  /* ---- the tab bar ---- */
+  .tabbar {
+    position: fixed;
+    z-index: calc(var(--z-sticky) + 2);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    height: var(--app-tabs);
+    padding: 0 max(4px, env(safe-area-inset-right, 0px)) env(safe-area-inset-bottom, 0px) max(4px, env(safe-area-inset-left, 0px));
+    background: color-mix(in srgb, var(--surface) 82%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(1.5);
+    backdrop-filter: blur(20px) saturate(1.5);
+    border-top: 1px solid color-mix(in srgb, var(--text) 9%, transparent);
+  }
+  .tab {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border: 0;
+    background: none;
+    color: var(--muted);
+    font: 600 10.5px/1 var(--font-body);
+    letter-spacing: .01em;
+    transition: color .2s, transform .15s;
+    & svg {
+      width: 23px;
+      height: 23px;
+      transition: transform .25s cubic-bezier(.2,.8,.2,1);
+    }
+    &:active svg {
+      transform: scale(.86);
+    }
+    &[aria-current="page"] {
+      color: var(--accent);
+      & svg {
+        transform: translateY(-1px);
+        fill: color-mix(in srgb, var(--accent) 18%, transparent);
+      }
+    }
+  }
+  .tab-n {
+    position: absolute;
+    top: 7px;
+    left: calc(50% + 6px);
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    border-radius: 8px;
+    background: var(--accent);
+    color: var(--accent-text);
+    font: 700 10px/16px var(--font-body);
+    text-align: center;
+  }
+  /* full-screen moments have no bars */
+  html.in-game .tabbar, html.creating .tabbar, html.pl-open .tabbar {
+    display: none;
+  }
+  /* the game keeps its own bar (rounds 1–5): the site header scrolls away above it, as on a computer */
+  html.in-game .shell {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+  html.in-game .top {
+    position: relative;
+    height: auto;
+    min-height: 52px;
+    padding: env(safe-area-inset-top, 0px) 0 0;
+    background: none;
+    border: 0;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  html.in-game .stages {
+    display: none;
+  }
+
+  /* ---- sheets slide up from the bottom, like an app ---- */
+  .sheet-wrap {
+    place-items: end stretch;
+    padding: env(safe-area-inset-top, 0px) 0 0;
+  }
+  .sheet {
+    max-width: none;
+    max-height: calc(100dvh - 24px - env(safe-area-inset-top, 0px));
+    border-radius: 26px 26px 0 0;
+    border-bottom: 0;
+    padding: var(--space-5) max(var(--space-5), env(safe-area-inset-right, 0px)) calc(var(--space-5) + env(safe-area-inset-bottom, 0px)) max(var(--space-5), env(safe-area-inset-left, 0px));
+    gap: var(--space-4);
+    &::before {
+      content: "";
+      flex: none;
+      align-self: center;
+      width: 40px;
+      height: 5px;
+      margin: -6px 0 2px;
+      border-radius: 3px;
+      background: var(--border-color);
+    }
+  }
+  #shBody {
+    gap: var(--space-4);
+  }
+  .sheet-foot {
+    flex-direction: column-reverse;
+    align-items: stretch;
+    gap: var(--space-2);
+    & .btn {
+      width: 100%;
+      min-height: 50px;
+    }
+  }
+
+  /* ---- buttons: big thumbs-first targets for the main actions ---- */
+  .intro .row .btn, .hero .row .btn {
+    min-height: 52px;
+  }
+  .btn {
+    min-height: 46px;
+  }
+  .btn:active {
+    transform: scale(.97);
+  }
+
+  /* ---- toast above the tab bar ---- */
+  #toast {
+    bottom: calc(var(--app-tabs) + 12px);
+  }
+}
+@media (max-width:760px) and (display-mode: standalone) {
+  .brand .wordmark {
+    font-size: 18px;
+  }
+}

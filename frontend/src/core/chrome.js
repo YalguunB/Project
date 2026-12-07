@@ -66,10 +66,17 @@ function paintChrome(){
     return `<button class="stagebtn ${i < g ? 'done' : ''}" data-nav="${i}" ${ok ? '' : 'disabled'} ${i === g ? 'aria-current="step"' : ''}><i></i><span>${n}</span></button>`;
   }).join('');
   [['#fieldBtn', 'field']].forEach(([id, st]) => { const b = $(id); if (S.stage === st) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  /* the phone's tab bar: which tab this screen belongs to */
+  const tab = S.stage === 'intro' ? 'home' : S.stage === 'field' ? 'field' : S.stage === 'plans' ? 'plans' : GROUP[S.stage] >= 0 ? 'trip' : '';
+  $$('.tab').forEach(b => { if (b.dataset.tab === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  const pt = $('.tab[data-tab="profile"] span'); if (pt) pt.textContent = BE.account ? 'Profile' : 'Sign in';
+  /* the phone's status bar takes the page color */
+  requestAnimationFrame(() => { const m = $('meta[name="theme-color"]'); if (m) m.content = getComputedStyle(document.body).backgroundColor; });
   FX.bind($('.top'));
 }
 function updateFieldCount(){
   const b = $('#fieldCount'); b.hidden = !BE.ready; if (BE.ready) b.textContent = BE.cards().length;
+  const tn = $('#tabFieldN'); if (tn){ tn.hidden = !BE.ready || !BE.cards().length; tn.textContent = BE.ready ? Math.min(99, BE.cards().length) : ''; }
   $('#fieldBtn').setAttribute('aria-label', BE.ready ? `The field, ${BE.cards().length} ${plural(BE.cards().length, 'card', 'cards')} floating` : 'The field');
 }
 /* render a screen (inside the page curtain when there is one); returns the paused entrance timeline */

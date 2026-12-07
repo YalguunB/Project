@@ -20,10 +20,10 @@ const ANCHOR = {                       // where the traveler floats on each scre
   r4:      [[.93, .84, .3],  [.9, .9, .26]],
   r5:      [[.93, .84, .3],  [.9, .9, .26]],
   card:    [[.9, .24, .36],  [.5, .2, .55]],
-  budget:  [[.93, .22, .4],  [.84, .15, .38]],
-  matches: [[.95, .2, .3],   [.86, .15, .34]],
-  planner: [[.95, .2, .28],  [.86, .15, .32]],
-  plans:   [[.95, .2, .3],   [.86, .15, .32]]
+  budget:  [[.93, .22, .4],  [.9, .165, .17]],
+  matches: [[.95, .2, .3],   [.9, .165, .17]],
+  planner: [[.95, .2, .28],  [.9, .165, .17]],
+  plans:   [[.95, .2, .3],   [.9, .165, .17]]
 };
 const BAG_STAGES = new Set();   // the bag's satellites circle the traveler, who is hidden in the game and on the card
 let picked = false; // has the traveler chosen a window yet (round 1 shifts the whole mood)

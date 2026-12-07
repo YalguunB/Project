@@ -10,6 +10,7 @@
   'src/components/backdrop.js',
   'src/components/brand.js',
   'src/components/top-right.js',
+  'src/components/tabbar.js',
   'src/components/tooltip.js',
   'src/components/sheet.js',
   'src/components/place-panel.js',

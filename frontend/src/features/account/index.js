@@ -35,3 +35,15 @@ BE.oauthReturn().then(r => {
 });
 ACT.logout = async () => { closeSheet(true); await BE.logout(); toast('Signed out. This browser is a new anonymous traveler now.'); if (S.stage === 'plans') go('intro'); };
 BE.on(paintAccountBtn);
+BE.on(() => { const pt = $('.tab[data-tab="profile"] span'); if (pt) pt.textContent = BE.account ? 'Profile' : 'Sign in'; });
+/* the phone's tab bar (components/tabbar.js) */
+ACT.home = () => go('intro');
+ACT.tabfield = () => go('field');
+ACT.tabtrip = () => {
+  if (GROUP[S.stage] >= 0) return;                          // already on a trip screen
+  if (S.reached >= 3 && S.dest && S.plan) go('planner');
+  else if (S.reached >= 2) go('matches');
+  else if (S.reached >= 1) go('budget');
+  else if (typeof saved !== 'undefined' && saved) ACT.resume();
+  else go('game');
+};

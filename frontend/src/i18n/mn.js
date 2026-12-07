@@ -335,6 +335,8 @@ const MN_STRINGS = {
   "{0} under budget": "төсвөөс {0} хэмнэлттэй",
   "{0} over budget": "төсвөөс {0} хэтэрсэн",
   "Plan this trip": "Энэ аяллыг төлөвлөх",
+  "Home": "Нүүр",
+  "Trip": "Аялал",
   "Continue with Google": "Google-ээр үргэлжлүүлэх",
   "Continue with GitHub": "GitHub-аар үргэлжлүүлэх",
   "or with a username": "эсвэл хэрэглэгчийн нэрээр",
